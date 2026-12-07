@@ -1,0 +1,77 @@
+"""What the scheduled GitHub job runs: make the next route's Short, optionally upload it,
+and record progress in routes.json.
+
+Environment:
+  ROUTE             route number to make (blank = next 'todo' route in the list)
+  AUTO_UPLOAD       'true' to upload to YouTube; anything else only renders
+  PUBLISH_TIME_IST  time the upload goes public, e.g. 19:30 (blank = public immediately)
+"""
+import datetime as dt
+import os
+import sys
+
+from .common import ROOT, load_routes, save_routes
+from .make_video import make
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def summary(text):
+    print(text)
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as f: f.write(text + "\n")
+
+
+def publish_at():
+    hhmm = (os.environ.get("PUBLISH_TIME_IST") or "").strip()
+    if not hhmm: return None
+    h, m = map(int, hhmm.split(":"))
+    now = dt.datetime.now(IST)
+    when = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    if when - now < dt.timedelta(minutes=20): return None  # too late today: go public now
+    return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def main():
+    routes = load_routes()
+    want = (os.environ.get("ROUTE") or "").strip()
+    if want:
+        n = int(want.lstrip("#"))
+    else:
+        todo = [r for r in routes if r["status"] == "todo"]
+        if not todo:
+            summary("All routes are done. Add new ones to routes.json."); return 0
+        n = todo[0]["n"]
+    res = make(n, ROOT / "out")
+    mp4, meta = res
+    today = dt.datetime.now(IST).date().isoformat()
+    do_upload = (os.environ.get("AUTO_UPLOAD") or "").strip().lower() == "true"
+    lines = [f"## #{n}: {meta['title']}", "", f"**File:** `{mp4.name}` (download it from this run's Artifacts)", "",
+             "**Description**", "", "```", meta["description"], "```"]
+    if meta["estimated_time"]:
+        lines += ["", f"> ⚠️ Flight time ({meta['flight_min']} min) is estimated from distance. "
+                      "Check it and set `flight_min` for this route in routes.json if it's off."]
+    r = next(x for x in routes if x["n"] == n)
+    allow_est = (os.environ.get("ALLOW_ESTIMATED_TIMES") or "").strip().lower() == "true"
+    if do_upload and meta["estimated_time"] and not allow_est:
+        do_upload = False
+        lines += ["", "Not uploaded automatically because the flight time is an estimate. "
+                      "Check it, then upload this file yourself or fix `flight_min` and re-run this route."]
+    if do_upload:
+        from .upload import upload
+        when = publish_at()
+        vid = upload(mp4, meta, when)
+        r.update(status="posted", posted_on=today, video_id=vid)
+        if when: r["publish_at"] = when
+        lines += ["", f"**Uploaded:** https://youtube.com/shorts/{vid}" + (f" · goes public {when}" if when else "")]
+    else:
+        r.update(status="rendered", rendered_on=today)
+        lines += ["", "Auto-upload is off, so this video was only rendered. Upload it in YouTube Studio."]
+    save_routes(routes)
+    summary("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

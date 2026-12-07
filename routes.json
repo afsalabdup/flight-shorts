@@ -1,0 +1,373 @@
+[
+ {
+  "n": 1,
+  "group": "Kerala to the Gulf",
+  "origin": "COK",
+  "dest": "DXB",
+  "flight_min": 250,
+  "flight_time_source": "verified",
+  "subtitle": "ARABIAN SEA CROSSING",
+  "status": "posted",
+  "posted_on": "2026-11-07"
+ },
+ {
+  "n": 2,
+  "group": "Kerala to the Gulf",
+  "origin": "CCJ",
+  "dest": "JED",
+  "flight_min": 370,
+  "flight_time_source": "https://www.flightconnections.com/flights-from-ccj-to-jed",
+  "subtitle": "TO THE RED SEA COAST",
+  "status": "posted",
+  "posted_on": "2026-11-09"
+ },
+ {
+  "n": 3,
+  "group": "Kerala to the Gulf",
+  "origin": "CNN",
+  "dest": "AUH",
+  "flight_min": 240,
+  "flight_time_source": "https://in.directflightsfrom.com/cnn-auh",
+  "subtitle": "MALABAR TO THE UAE CAPITAL",
+  "status": "posted",
+  "posted_on": "2026-11-11"
+ },
+ {
+  "n": 4,
+  "group": "Kerala to the Gulf",
+  "origin": "TRV",
+  "dest": "DOH",
+  "flight_min": 290,
+  "flight_time_source": "https://www.airportoverview.com/routes/TRV/DOH",
+  "subtitle": "SOUTH KERALA TO QATAR",
+  "status": "posted",
+  "posted_on": "2026-11-13"
+ },
+ {
+  "n": 5,
+  "group": "Kerala to the Gulf",
+  "origin": "COK",
+  "dest": "MCT",
+  "flight_min": 220,
+  "flight_time_source": "https://www.airportoverview.com/routes/COK/MCT",
+  "subtitle": "KERALA TO OMAN",
+  "status": "posted",
+  "posted_on": "2026-11-15"
+ },
+ {
+  "n": 6,
+  "group": "Kerala to the Gulf",
+  "origin": "CCJ",
+  "dest": "DXB",
+  "flight_min": 240,
+  "flight_time_source": "https://in.directflightsfrom.com/ccj-dxb",
+  "subtitle": "MALABAR TO THE CITY OF GOLD",
+  "status": "posted",
+  "posted_on": "2026-11-17"
+ },
+ {
+  "n": 7,
+  "group": "Kerala to the Gulf",
+  "origin": "CNN",
+  "dest": "DXB",
+  "flight_min": 255,
+  "flight_time_source": "https://www.airportoverview.com/routes/CNN/DXB",
+  "subtitle": "KANNUR TO THE CITY OF GOLD",
+  "status": "posted",
+  "posted_on": "2026-11-19"
+ },
+ {
+  "n": 8,
+  "group": "Kerala to the Gulf",
+  "origin": "TRV",
+  "dest": "SHJ",
+  "flight_min": 250,
+  "flight_time_source": "https://www.airportoverview.com/routes/TRV/SHJ",
+  "subtitle": "SOUTH KERALA TO SHARJAH",
+  "status": "posted",
+  "posted_on": "2026-11-21"
+ },
+ {
+  "n": 9,
+  "group": "Kerala to the Gulf",
+  "origin": "COK",
+  "dest": "BAH",
+  "flight_min": 300,
+  "flight_time_source": "https://www.airportoverview.com/routes/COK/BAH",
+  "subtitle": "KOCHI TO THE ISLAND KINGDOM",
+  "status": "posted",
+  "posted_on": "2026-11-23"
+ },
+ {
+  "n": 10,
+  "group": "Kerala to the Gulf",
+  "origin": "COK",
+  "dest": "KWI",
+  "flight_min": 335,
+  "flight_time_source": "https://www.airportoverview.com/routes/COK/KWI",
+  "subtitle": "KERALA TO KUWAIT",
+  "status": "todo"
+ },
+ {
+  "n": 11,
+  "group": "Kerala to the Gulf",
+  "origin": "CCJ",
+  "dest": "RUH",
+  "flight_min": 330,
+  "flight_time_source": "https://www.flightconnections.com/flights-from-ccj-to-ruh",
+  "subtitle": "MALABAR TO RIYADH",
+  "status": "todo"
+ },
+ {
+  "n": 12,
+  "group": "Kerala to the Gulf",
+  "origin": "COK",
+  "dest": "DMM",
+  "flight_min": 300,
+  "flight_time_source": "https://www.flightconnections.com/flights-from-cok-to-dmm",
+  "subtitle": "TO SAUDI'S GULF COAST",
+  "status": "todo"
+ },
+ {
+  "n": 13,
+  "group": "Indian cities to the Gulf",
+  "origin": "BOM",
+  "dest": "DXB",
+  "flight_min": 185,
+  "flight_time_source": "verified",
+  "subtitle": "ARABIAN SEA CROSSING",
+  "status": "posted",
+  "posted_on": "2026-11-07"
+ },
+ {
+  "n": 14,
+  "group": "Indian cities to the Gulf",
+  "origin": "DEL",
+  "dest": "DXB",
+  "flight_min": 240,
+  "flight_time_source": "https://www.emirates.com/english/destinations/del/dxb/flights-from-delhi-to-dubai",
+  "subtitle": "THE CAPITAL TO DUBAI",
+  "status": "todo"
+ },
+ {
+  "n": 15,
+  "group": "Indian cities to the Gulf",
+  "origin": "HYD",
+  "dest": "JED",
+  "flight_min": 390,
+  "flight_time_source": "https://www.airindia.com/en-sa/book-flights/hyderabad-to-jeddah-flights",
+  "subtitle": "CITY OF PEARLS TO JEDDAH",
+  "status": "todo"
+ },
+ {
+  "n": 16,
+  "group": "Indian cities to the Gulf",
+  "origin": "BLR",
+  "dest": "DXB",
+  "flight_min": 250,
+  "flight_time_source": "https://www.emirates.com/english/destinations/DXB/BLR/flights-from-dubai-to-bengaluru",
+  "subtitle": "GARDEN CITY TO DUBAI",
+  "status": "todo"
+ },
+ {
+  "n": 17,
+  "group": "Indian cities to the Gulf",
+  "origin": "LKO",
+  "dest": "DXB",
+  "flight_min": 275,
+  "flight_time_source": "https://www.airindia.com/en-us/book-flights/lucknow-to-dubai-flights",
+  "subtitle": "CITY OF NAWABS TO DUBAI",
+  "status": "todo"
+ },
+ {
+  "n": 18,
+  "group": "Indian cities to the Gulf",
+  "origin": "DEL",
+  "dest": "JED",
+  "flight_min": 370,
+  "flight_time_source": "https://www.trip.com/hot/flight-time-from-delhi-to-dubai",
+  "subtitle": "DELHI TO THE RED SEA",
+  "status": "todo"
+ },
+ {
+  "n": 19,
+  "group": "Scenic India",
+  "origin": "COK",
+  "dest": "AGX",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "ISLAND HOP TO LAKSHADWEEP",
+  "status": "todo"
+ },
+ {
+  "n": 20,
+  "group": "Scenic India",
+  "origin": "DEL",
+  "dest": "SXR",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "INTO THE KASHMIR VALLEY",
+  "status": "todo"
+ },
+ {
+  "n": 21,
+  "group": "Scenic India",
+  "origin": "DEL",
+  "dest": "IXL",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "OVER THE HIMALAYAS",
+  "status": "todo"
+ },
+ {
+  "n": 22,
+  "group": "Scenic India",
+  "origin": "BOM",
+  "dest": "GOI",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "THE BEACH RUN",
+  "status": "todo"
+ },
+ {
+  "n": 23,
+  "group": "Scenic India",
+  "origin": "MAA",
+  "dest": "IXZ",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "ACROSS THE BAY OF BENGAL",
+  "status": "todo"
+ },
+ {
+  "n": 24,
+  "group": "Scenic India",
+  "origin": "DEL",
+  "dest": "BOM",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "INDIA'S BUSIEST ROUTE",
+  "status": "todo"
+ },
+ {
+  "n": 25,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "COK",
+  "dest": "MLE",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "TO THE MALDIVES",
+  "status": "todo"
+ },
+ {
+  "n": 26,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "TRV",
+  "dest": "CMB",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "QUICK HOP TO SRI LANKA",
+  "status": "todo"
+ },
+ {
+  "n": 27,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "DEL",
+  "dest": "KTM",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "DELHI TO NEPAL",
+  "status": "todo"
+ },
+ {
+  "n": 28,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "COK",
+  "dest": "SIN",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "KERALA TO SINGAPORE",
+  "status": "todo"
+ },
+ {
+  "n": 29,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "MAA",
+  "dest": "KUL",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "CHENNAI TO MALAYSIA",
+  "status": "todo"
+ },
+ {
+  "n": 30,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "DEL",
+  "dest": "BKK",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "DELHI TO THAILAND",
+  "status": "todo"
+ },
+ {
+  "n": 31,
+  "group": "Long-haul icons",
+  "origin": "DXB",
+  "dest": "LHR",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "THE GULF TO EUROPE",
+  "status": "todo"
+ },
+ {
+  "n": 32,
+  "group": "Long-haul icons",
+  "origin": "BOM",
+  "dest": "LHR",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "MUMBAI TO LONDON",
+  "status": "todo"
+ },
+ {
+  "n": 33,
+  "group": "Long-haul icons",
+  "origin": "DEL",
+  "dest": "JFK",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "OVER THE TOP OF THE WORLD",
+  "status": "todo"
+ },
+ {
+  "n": 34,
+  "group": "Long-haul icons",
+  "origin": "SIN",
+  "dest": "SYD",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "ACROSS THE EQUATOR",
+  "status": "todo"
+ },
+ {
+  "n": 35,
+  "group": "Long-haul icons",
+  "origin": "DOH",
+  "dest": "AKL",
+  "flight_min": null,
+  "flight_time_source": "estimate",
+  "subtitle": "ACROSS THE INDIAN OCEAN",
+  "status": "todo"
+ },
+ {
+  "n": 36,
+  "group": "Long-haul icons",
+  "origin": "SIN",
+  "dest": "JFK",
+  "flight_min": 1120,
+  "flight_time_source": "https://www.airportoverview.com/routes/SIN/JFK",
+  "subtitle": "WORLD'S LONGEST FLIGHT",
+  "status": "posted",
+  "posted_on": "2026-11-08"
+ }
+]

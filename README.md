@@ -1,0 +1,100 @@
+# Flight Shorts
+
+Makes vertical flight-route Shorts (map animation, cabin announcements, engine sound) and posts them to YouTube on a schedule with GitHub Actions. No computer of yours needs to be on.
+
+Each run:
+
+1. Picks the next route marked `todo` in `routes.json` (or the route number you give it).
+2. Renders the video. Routes between India and the Gulf use the flat regional map (24 s); everything else uses the 3D globe (30 s), including a North Pole moment when the route crosses it.
+3. Makes the soundtrack: captain and crew announcements (Piper neural voices), chimes, engines, touchdown.
+4. Writes the title, description, hashtags and tags.
+5. Uploads to YouTube, scheduled to go public at 7:30 PM IST, if auto-upload is on. Otherwise the video waits in the run's **Artifacts** for you to download.
+6. Marks the route done in `routes.json`.
+
+The schedule is Monday, Wednesday and Friday. The job starts at 2:00 PM IST, so cron delays don't matter. To change it, edit the `cron` line in `.github/workflows/post-short.yml`.
+
+---
+
+## One-time setup
+
+### 1. Google Cloud project (about 15 minutes)
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com), sign in with the Google account that owns your YouTube channel, and create a project (for example "Flight Shorts").
+2. **APIs & Services → Library**: search for **YouTube Data API v3** and click **Enable**.
+3. **Google Auth Platform → Branding / Audience** (called "OAuth consent screen" in older menus):
+   - User type: **External**. App name: Flight Shorts. Add your email as the support and developer contact.
+   - **Data access → Add scopes**: add `https://www.googleapis.com/auth/youtube.upload`.
+   - **Audience → Publish app**, so the status reads **In production**. This step matters: while the app is in *Testing*, Google's login tokens expire after 7 days and uploads would stop.
+4. **Clients → Create client**:
+   - Type: **Web application**.
+   - Authorized redirect URI: `https://developers.google.com/oauthplayground`
+   - Save, and copy the **Client ID** and **Client secret**.
+
+### 2. Get a refresh token (about 5 minutes, no software needed)
+
+Do this *after* the app shows **In production**.
+
+1. Open [developers.google.com/oauthplayground](https://developers.google.com/oauthplayground).
+2. Click the ⚙️ gear (top right), tick **Use your own OAuth credentials**, and paste your Client ID and Client secret.
+3. In **Step 1**, type `https://www.googleapis.com/auth/youtube.upload` into the box and click **Authorize APIs**.
+4. Sign in with your channel's Google account. Google warns that the app isn't verified; that's expected for your own private app. Click **Advanced → Go to Flight Shorts (unsafe)**, then **Allow**. If your channel is a Brand Account, pick the channel when asked.
+5. In **Step 2**, click **Exchange authorization code for tokens** and copy the **Refresh token**.
+
+(If you prefer, `tools/get_token.py` does the same on your laptop with a *Desktop app* client.)
+
+### 3. Add the secrets to this repo
+
+**Settings → Secrets and variables → Actions → New repository secret**, three times:
+
+| Secret | Value |
+|---|---|
+| `YT_CLIENT_ID` | the Client ID |
+| `YT_CLIENT_SECRET` | the Client secret |
+| `YT_REFRESH_TOKEN` | the refresh token |
+
+Then, on the **Variables** tab of the same page:
+
+| Variable | Value | Meaning |
+|---|---|---|
+| `AUTO_UPLOAD` | `false` for now | `true` uploads to YouTube; `false` only renders |
+| `PUBLISH_TIME_IST` | `19:30` | when uploads go public (blank = immediately) |
+
+### 4. Ask YouTube to audit the project
+
+Videos uploaded through a new, unaudited API project are locked to **private**. Submit the free [YouTube API Services Audit and Quota Extension Form](https://support.google.com/youtube/contact/yt_api_form). Describe it plainly: an internal tool that uploads your own original animated videos to your own channel, about three uploads a week, with no other users. Approval can take a few weeks.
+
+**Until approval:** keep `AUTO_UPLOAD` set to `false`. The job still renders each video on schedule, and you download it from the run and upload it in YouTube Studio.
+**After approval:** set `AUTO_UPLOAD` to `true`. From then on it posts by itself.
+
+You can test the upload before approval: run the workflow by hand with *upload* set to `true`. The video arrives on your channel as private, which confirms the login works.
+
+---
+
+## Everyday use
+
+- **Run now:** **Actions → Post flight Short → Run workflow**. Leave *route* blank for the next one, or type a number such as `14`.
+- **Get the video:** open the finished run. The title and description are on the summary page, and the video is under **Artifacts** (a zip).
+- **Pause:** **Actions → Post flight Short → ⋯ → Disable workflow**.
+- **See what's done:** `routes.json` records `status` (`todo` / `rendered` / `posted`), dates and YouTube video IDs.
+
+## Adding or fixing routes
+
+- Airports are in `airports.json` (display name, spoken name, coordinates, country, hashtags).
+- Routes are in `routes.json`. Set `flight_min` to the real scheduled flight time in minutes. If it is `null`, the time is estimated from distance: the video is still made, but it is **not uploaded automatically** (the run summary says so) until you set `flight_min`. To allow estimates anyway, add the variable `ALLOW_ESTIMATED_TIMES` = `true`.
+- To make a route again, set its `status` back to `todo`, or run the workflow with its number.
+
+## Running on your own computer
+
+```bash
+pip install -r requirements.txt          # plus ffmpeg on your PATH
+python -m shorts.make_video 14            # writes out/14_delhi_to_dubai.mp4 (+ .json, .txt)
+python -m shorts.make_video 14 --stills 2 12 23   # preview frames only
+```
+
+The first run builds the map, globe texture and voice files into `.cache/` (about a minute, roughly 4 GB of memory).
+
+## Costs and limits
+
+- **GitHub Actions:** private repos get 2,000 free minutes a month. A map video takes about 8 minutes and a globe video about 20, so three a week stays well inside that.
+- **YouTube API:** the default quota covers 100 uploads a day.
+- **Fonts:** Inter (SIL Open Font License), included in `fonts/`.

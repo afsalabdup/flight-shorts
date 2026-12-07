@@ -1,0 +1,383 @@
+{
+ "COK": {
+  "display": "KOCHI",
+  "name": "Kochi",
+  "lat": 10.152,
+  "lon": 76.402,
+  "country": "India",
+  "tags": [
+   "Kochi",
+   "Cochin",
+   "Kerala"
+  ]
+ },
+ "CCJ": {
+  "display": "KOZHIKODE",
+  "name": "Kozhikode",
+  "lat": 11.137,
+  "lon": 75.955,
+  "country": "India",
+  "tags": [
+   "Kozhikode",
+   "Calicut",
+   "Kerala"
+  ]
+ },
+ "CNN": {
+  "display": "KANNUR",
+  "name": "Kannur",
+  "lat": 11.918,
+  "lon": 75.547,
+  "country": "India",
+  "tags": [
+   "Kannur",
+   "Kerala",
+   "Malabar"
+  ]
+ },
+ "TRV": {
+  "display": "TRIVANDRUM",
+  "name": "Trivandrum",
+  "lat": 8.482,
+  "lon": 76.92,
+  "country": "India",
+  "tags": [
+   "Trivandrum",
+   "Thiruvananthapuram",
+   "Kerala"
+  ]
+ },
+ "BOM": {
+  "display": "MUMBAI",
+  "name": "Mumbai",
+  "lat": 19.09,
+  "lon": 72.866,
+  "country": "India",
+  "tags": [
+   "Mumbai"
+  ]
+ },
+ "DEL": {
+  "display": "DELHI",
+  "name": "Delhi",
+  "lat": 28.556,
+  "lon": 77.1,
+  "country": "India",
+  "tags": [
+   "Delhi"
+  ]
+ },
+ "HYD": {
+  "display": "HYDERABAD",
+  "name": "Hyderabad",
+  "lat": 17.24,
+  "lon": 78.429,
+  "country": "India",
+  "tags": [
+   "Hyderabad"
+  ]
+ },
+ "BLR": {
+  "display": "BENGALURU",
+  "name": "Bengaluru",
+  "lat": 13.199,
+  "lon": 77.706,
+  "country": "India",
+  "tags": [
+   "Bengaluru",
+   "Bangalore"
+  ]
+ },
+ "MAA": {
+  "display": "CHENNAI",
+  "name": "Chennai",
+  "lat": 12.99,
+  "lon": 80.169,
+  "country": "India",
+  "tags": [
+   "Chennai"
+  ]
+ },
+ "LKO": {
+  "display": "LUCKNOW",
+  "name": "Lucknow",
+  "lat": 26.761,
+  "lon": 80.889,
+  "country": "India",
+  "tags": [
+   "Lucknow"
+  ]
+ },
+ "SXR": {
+  "display": "SRINAGAR",
+  "name": "Srinagar",
+  "lat": 33.987,
+  "lon": 74.774,
+  "country": "India",
+  "tags": [
+   "Srinagar",
+   "Kashmir"
+  ]
+ },
+ "IXL": {
+  "display": "LEH",
+  "name": "Leh",
+  "lat": 34.136,
+  "lon": 77.546,
+  "country": "India",
+  "tags": [
+   "Leh",
+   "Ladakh"
+  ]
+ },
+ "GOI": {
+  "display": "GOA",
+  "name": "Goa",
+  "lat": 15.381,
+  "lon": 73.831,
+  "country": "India",
+  "tags": [
+   "Goa"
+  ]
+ },
+ "AGX": {
+  "display": "AGATTI",
+  "name": "Agatti",
+  "lat": 10.824,
+  "lon": 72.176,
+  "country": "India",
+  "tags": [
+   "Agatti",
+   "Lakshadweep"
+  ]
+ },
+ "IXZ": {
+  "display": "PORT BLAIR",
+  "name": "Port Blair",
+  "lat": 11.641,
+  "lon": 92.73,
+  "country": "India",
+  "tags": [
+   "PortBlair",
+   "Andaman"
+  ]
+ },
+ "DXB": {
+  "display": "DUBAI",
+  "name": "Dubai",
+  "lat": 25.253,
+  "lon": 55.364,
+  "country": "UAE",
+  "tags": [
+   "Dubai",
+   "UAE"
+  ]
+ },
+ "AUH": {
+  "display": "ABU DHABI",
+  "name": "Abu Dhabi",
+  "lat": 24.433,
+  "lon": 54.651,
+  "country": "UAE",
+  "tags": [
+   "AbuDhabi",
+   "UAE"
+  ]
+ },
+ "SHJ": {
+  "display": "SHARJAH",
+  "name": "Sharjah",
+  "lat": 25.329,
+  "lon": 55.517,
+  "country": "UAE",
+  "tags": [
+   "Sharjah",
+   "UAE"
+  ]
+ },
+ "DOH": {
+  "display": "DOHA",
+  "name": "Doha",
+  "lat": 25.273,
+  "lon": 51.608,
+  "country": "Qatar",
+  "tags": [
+   "Doha",
+   "Qatar"
+  ]
+ },
+ "MCT": {
+  "display": "MUSCAT",
+  "name": "Muscat",
+  "lat": 23.593,
+  "lon": 58.284,
+  "country": "Oman",
+  "tags": [
+   "Muscat",
+   "Oman"
+  ]
+ },
+ "BAH": {
+  "display": "BAHRAIN",
+  "name": "Bahrain",
+  "lat": 26.271,
+  "lon": 50.634,
+  "country": "Bahrain",
+  "tags": [
+   "Bahrain",
+   "Manama"
+  ]
+ },
+ "KWI": {
+  "display": "KUWAIT",
+  "name": "Kuwait",
+  "lat": 29.227,
+  "lon": 47.969,
+  "country": "Kuwait",
+  "tags": [
+   "Kuwait"
+  ]
+ },
+ "JED": {
+  "display": "JEDDAH",
+  "name": "Jeddah",
+  "lat": 21.68,
+  "lon": 39.157,
+  "country": "Saudi Arabia",
+  "tags": [
+   "Jeddah",
+   "SaudiArabia"
+  ]
+ },
+ "RUH": {
+  "display": "RIYADH",
+  "name": "Riyadh",
+  "lat": 24.958,
+  "lon": 46.699,
+  "country": "Saudi Arabia",
+  "tags": [
+   "Riyadh",
+   "SaudiArabia"
+  ]
+ },
+ "DMM": {
+  "display": "DAMMAM",
+  "name": "Dammam",
+  "lat": 26.471,
+  "lon": 49.798,
+  "country": "Saudi Arabia",
+  "tags": [
+   "Dammam",
+   "SaudiArabia"
+  ]
+ },
+ "MLE": {
+  "display": "MALÉ",
+  "name": "Malé",
+  "lat": 4.192,
+  "lon": 73.529,
+  "country": "Maldives",
+  "tags": [
+   "Maldives",
+   "Male"
+  ]
+ },
+ "CMB": {
+  "display": "COLOMBO",
+  "name": "Colombo",
+  "lat": 7.181,
+  "lon": 79.884,
+  "country": "Sri Lanka",
+  "tags": [
+   "Colombo",
+   "SriLanka"
+  ]
+ },
+ "KTM": {
+  "display": "KATHMANDU",
+  "name": "Kathmandu",
+  "lat": 27.697,
+  "lon": 85.359,
+  "country": "Nepal",
+  "tags": [
+   "Kathmandu",
+   "Nepal"
+  ]
+ },
+ "SIN": {
+  "display": "SINGAPORE",
+  "name": "Singapore",
+  "lat": 1.364,
+  "lon": 103.991,
+  "country": "Singapore",
+  "tags": [
+   "Singapore"
+  ]
+ },
+ "KUL": {
+  "display": "KUALA LUMPUR",
+  "name": "Kuala Lumpur",
+  "lat": 2.745,
+  "lon": 101.71,
+  "country": "Malaysia",
+  "tags": [
+   "KualaLumpur",
+   "Malaysia"
+  ]
+ },
+ "BKK": {
+  "display": "BANGKOK",
+  "name": "Bangkok",
+  "lat": 13.69,
+  "lon": 100.75,
+  "country": "Thailand",
+  "tags": [
+   "Bangkok",
+   "Thailand"
+  ]
+ },
+ "LHR": {
+  "display": "LONDON",
+  "name": "London",
+  "lat": 51.47,
+  "lon": -0.454,
+  "country": "United Kingdom",
+  "tags": [
+   "London",
+   "UK"
+  ]
+ },
+ "JFK": {
+  "display": "NEW YORK",
+  "name": "New York",
+  "lat": 40.641,
+  "lon": -73.778,
+  "country": "USA",
+  "tags": [
+   "NewYork",
+   "USA"
+  ]
+ },
+ "SYD": {
+  "display": "SYDNEY",
+  "name": "Sydney",
+  "lat": -33.94,
+  "lon": 151.175,
+  "country": "Australia",
+  "tags": [
+   "Sydney",
+   "Australia"
+  ]
+ },
+ "AKL": {
+  "display": "AUCKLAND",
+  "name": "Auckland",
+  "lat": -37.008,
+  "lon": 174.785,
+  "country": "New Zealand",
+  "tags": [
+   "Auckland",
+   "NewZealand"
+  ]
+ }
+}

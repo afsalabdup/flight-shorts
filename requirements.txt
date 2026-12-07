@@ -1,0 +1,7 @@
+numpy>=2.0
+scipy>=1.13
+pillow>=10.0
+global-land-mask==1.0.0
+piper-tts==1.9.0
+google-api-python-client>=2.100
+google-auth>=2.20
