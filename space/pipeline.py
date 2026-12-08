@@ -19,6 +19,9 @@ from .make import make
 def main():
     eps = load_episodes()
     want = (os.environ.get("EPISODE") or "").strip()
+    today = dt.datetime.now(IST).date().isoformat()
+    if not want and any(e.get("posted_on") == today for e in eps):
+        summary("An episode was already posted today, so this run did nothing."); return 0
     if want:
         n = int(want.lstrip("#"))
     else:
@@ -27,7 +30,6 @@ def main():
             summary("All Space Facts episodes are done. Add new ones to space_episodes.json."); return 0
         n = todo[0]["n"]
     mp4, meta = make(n, ROOT / "out")
-    today = dt.datetime.now(IST).date().isoformat()
     do_upload = (os.environ.get("AUTO_UPLOAD") or "").strip().lower() == "true"
     lines = [f"## Space Facts #{n}: {meta['title']}", "", f"**File:** `{mp4.name}` (download it from this run's Artifacts)", "",
              "**Description**", "", "```", meta["description"], "```"]
