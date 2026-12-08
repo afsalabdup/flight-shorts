@@ -30,11 +30,13 @@ def _req(url, token, data=None, headers=None, body=None, method=None):
         with urllib.request.urlopen(req, timeout=600) as r:
             return json.loads(r.read().decode() or "{}")
     except urllib.error.HTTPError as e:
+        raw = e.read().decode(errors="replace")
         try:
-            err = json.loads(e.read().decode()).get("error", {})
-            msg = f"{err.get('type', '')} {err.get('code', '')}: {err.get('message', '')}"
+            j = json.loads(raw)
+            err = j.get("error") or j.get("debug_info") or j
+            msg = f"HTTP {e.code} {err.get('type', '')} {err.get('code', '')}: {err.get('message', '') or raw[:300]}"
         except Exception:
-            msg = str(e)
+            msg = f"HTTP {e.code}: {raw[:300]}"
         raise MetaError(f"{url.split('?')[0].replace(token, '***')} -> {msg}") from None
 
 

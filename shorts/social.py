@@ -35,7 +35,10 @@ def todays_item():
         if not p.exists(): continue
         data = _load(p)
         for item in data:
-            if item.get("posted_on") == today and item.get("gh_run") and not item.get("shared_on"):
+            if item.get("posted_on") != today or not item.get("gh_run"): continue
+            stories = (os.environ.get("META_STORIES") or "true").strip().lower() != "false"
+            missing_story = stories and not (item.get("fb_story_id") and item.get("ig_story_id")) and item.get("story_tries", 0) < 2
+            if not item.get("shared_on") or missing_story:
                 return p, data, item
     return None, None, None
 
@@ -118,6 +121,7 @@ def main():
                 item["fb_story_id"] = facebook_story(page, token, mp4); lines.append("- Facebook story: posted ✅")
             except Exception as e:
                 lines.append(f"- Facebook story: failed ❌ {e}")
+        item["story_tries"] = item.get("story_tries", 0) + 1
         if ig and not item.get("ig_story_id"):
             try:
                 item["ig_story_id"] = instagram_story(ig, token, mp4); lines.append("- Instagram story: posted ✅")
