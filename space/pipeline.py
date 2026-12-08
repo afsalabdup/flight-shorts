@@ -20,7 +20,8 @@ def main():
     eps = load_episodes()
     want = (os.environ.get("EPISODE") or "").strip()
     today = dt.datetime.now(IST).date().isoformat()
-    if not want and any(e.get("posted_on") == today for e in eps):
+    # the schedule fires several times a day as a backup; only the first run does anything
+    if not want and any(today in (e.get("posted_on"), e.get("rendered_on")) for e in eps):
         summary("An episode was already posted today, so this run did nothing."); return 0
     if want:
         n = int(want.lstrip("#"))

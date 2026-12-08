@@ -11,7 +11,7 @@ Each run:
 5. Uploads to YouTube, scheduled to go public at 7:30 PM IST, if auto-upload is on. Otherwise the video waits in the run's **Artifacts** for you to download.
 6. Marks the route done in `routes.json`.
 
-The flight schedule is Monday, Wednesday and Friday (Space Facts runs Tuesday, Thursday and Saturday; see below). The job starts at 2:00 PM IST, so cron delays don't matter. To change it, edit the `cron` line in `.github/workflows/post-short.yml`.
+The flight schedule is Monday, Wednesday and Friday (Space Facts runs Tuesday, Thursday and Saturday; see below). GitHub can start scheduled runs late or skip them when busy, so each workflow is scheduled three times a day, two hours apart. The first run that starts does the work and the others stop at once, and the video always goes public at 7:30 PM IST. To change the days or times, edit the `cron` lines in the workflow files.
 
 ---
 

@@ -36,6 +36,10 @@ def publish_at():
 def main():
     routes = load_routes()
     want = (os.environ.get("ROUTE") or "").strip()
+    today = dt.datetime.now(IST).date().isoformat()
+    # the schedule fires several times a day as a backup; only the first run does anything
+    if not want and any(today in (r.get("posted_on"), r.get("rendered_on")) for r in routes):
+        summary("A route was already done today, so this run did nothing."); return 0
     if want:
         n = int(want.lstrip("#"))
     else:

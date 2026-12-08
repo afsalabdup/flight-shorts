@@ -2,9 +2,14 @@ name: Post flight Short
 
 on:
   schedule:
-    # 08:30 UTC = 2:00 PM IST on Monday, Wednesday and Friday.
-    # The video is uploaded early and set to go public at PUBLISH_TIME_IST (default 19:30).
-    - cron: "30 8 * * 1,3,5"
+    # GitHub may start scheduled runs late, or skip them when it's busy, so the job is
+    # scheduled three times (11:47 AM, 1:47 PM and 3:47 PM IST). The first run that starts
+    # makes and uploads the video; the later ones see it's done and stop straight away.
+    # The video still goes public at PUBLISH_TIME_IST (default 19:30).
+    - cron: "17 6 * * 1,3,5"
+    - cron: "17 8 * * 1,3,5"
+    - cron: "17 10 * * 1,3,5"
+
   workflow_dispatch:
     inputs:
       route:
