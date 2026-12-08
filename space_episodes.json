@@ -1465,7 +1465,7 @@
   "n": 9,
   "body": "sun",
   "slug": "the_sun_holds_99_percent_of_the_solar_system",
-  "status": "todo",
+  "status": "rendered",
   "title": "The Sun Is 99.8% of the Solar System?! ☀️ #shorts #space",
   "hook": [
    [
@@ -1633,6 +1633,7 @@
    "scene": "hook",
    "lon": 20
   },
-  "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "rendered_on": "2026-12-08"
  }
 ]
