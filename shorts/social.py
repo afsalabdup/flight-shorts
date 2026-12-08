@@ -110,6 +110,19 @@ def main():
             item["ig_media_id"] = instagram_reel(ig, token, mp4, cap); lines.append("- Instagram: posted ✅")
         except Exception as e:
             errors.append(f"Instagram: {e}"); lines.append(f"- Instagram: failed ❌ {e}")
+    # Stories too (unless META_STORIES is set to false). A failed story never blocks the Reels.
+    if (os.environ.get("META_STORIES") or "true").strip().lower() != "false":
+        from .meta import facebook_story, instagram_story
+        if not item.get("fb_story_id"):
+            try:
+                item["fb_story_id"] = facebook_story(page, token, mp4); lines.append("- Facebook story: posted ✅")
+            except Exception as e:
+                lines.append(f"- Facebook story: failed ❌ {e}")
+        if ig and not item.get("ig_story_id"):
+            try:
+                item["ig_story_id"] = instagram_story(ig, token, mp4); lines.append("- Instagram story: posted ✅")
+            except Exception as e:
+                lines.append(f"- Instagram story: failed ❌ {e} (Instagram only allows API stories for Business accounts)")
     if item.get("fb_video_id") and (item.get("ig_media_id") or not ig):
         item["shared_on"] = dt.datetime.now(IST).date().isoformat()
     _save(p, data)

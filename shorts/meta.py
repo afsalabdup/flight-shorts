@@ -77,3 +77,27 @@ def instagram_reel(ig_user_id, token, mp4, caption):
     else:
         raise MetaError("Instagram took too long to process the video")
     return _req(f"{GRAPH}/{ig_user_id}/media_publish", token, data={"creation_id": cid})["id"]
+
+
+def facebook_story(page_id, token, mp4):
+    start = _req(f"{GRAPH}/{page_id}/video_stories", token, data={"upload_phase": "start"})
+    vid = start["video_id"]
+    _upload(start.get("upload_url") or f"https://rupload.facebook.com/video-upload/{API}/{vid}", token, mp4)
+    r = _req(f"{GRAPH}/{page_id}/video_stories", token, data={"upload_phase": "finish", "video_id": vid})
+    return r.get("post_id") or vid
+
+
+def instagram_story(ig_user_id, token, mp4):
+    """Instagram only allows Stories through the API for Business accounts (not Creator)."""
+    c = _req(f"{GRAPH}/{ig_user_id}/media", token, data={"media_type": "STORIES", "upload_type": "resumable"})
+    cid = c["id"]
+    _upload(f"https://rupload.facebook.com/ig-api-upload/{API}/{cid}", token, mp4)
+    for _ in range(90):
+        st = _req(f"{GRAPH}/{cid}?fields=status_code,status", token)
+        code = st.get("status_code")
+        if code == "FINISHED": break
+        if code in ("ERROR", "EXPIRED"): raise MetaError(f"Instagram story processing failed: {st.get('status')}")
+        time.sleep(10)
+    else:
+        raise MetaError("Instagram took too long to process the story")
+    return _req(f"{GRAPH}/{ig_user_id}/media_publish", token, data={"creation_id": cid})["id"]

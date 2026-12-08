@@ -79,7 +79,7 @@ You can test the upload before approval: run the workflow by hand with *upload* 
 
 ## Facebook Page and Instagram
 
-The **Share to Facebook and Instagram** workflow (`.github/workflows/share-meta.yml`) runs at about 7:33 PM IST, Monday to Saturday, with backups at 8:03 PM and 8:43 PM. It takes the video that went up on YouTube that day (flight or Space Facts) and posts it as a Reel to the Facebook Page and the Instagram account, using the same title and description with `#shorts` removed. Each video is shared once only.
+The **Share to Facebook and Instagram** workflow (`.github/workflows/share-meta.yml`) runs at about 7:33 PM IST, Monday to Saturday, with backups at 8:03 PM and 8:43 PM. It takes the video that went up on YouTube that day (flight or Space Facts) and posts it as a Reel to the Facebook Page and the Instagram account, using the same title and description with `#shorts` removed, and also adds it as a Story on both (set the repository variable `META_STORIES` to `false` to turn Stories off). Instagram only allows Stories through the API for Business accounts. Each video is shared once only.
 
 It needs three repository secrets:
 
