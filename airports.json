@@ -9,7 +9,8 @@
    "Kochi",
    "Cochin",
    "Kerala"
-  ]
+  ],
+  "fact": "Kochi's airport was the world's first to run fully on solar power."
  },
  "CCJ": {
   "display": "KOZHIKODE",
@@ -21,7 +22,8 @@
    "Kozhikode",
    "Calicut",
    "Kerala"
-  ]
+  ],
+  "fact": "Vasco da Gama landed near Kozhikode in 1498."
  },
  "CNN": {
   "display": "KANNUR",
@@ -33,7 +35,8 @@
    "Kannur",
    "Kerala",
    "Malabar"
-  ]
+  ],
+  "fact": "Kannur is known as the land of looms and lores."
  },
  "TRV": {
   "display": "TRIVANDRUM",
@@ -45,7 +48,8 @@
    "Trivandrum",
    "Thiruvananthapuram",
    "Kerala"
-  ]
+  ],
+  "fact": "Thiruvananthapuram is home to the Padmanabhaswamy Temple."
  },
  "BOM": {
   "display": "MUMBAI",
@@ -55,7 +59,8 @@
   "country": "India",
   "tags": [
    "Mumbai"
-  ]
+  ],
+  "fact": "Mumbai is India's financial capital and the home of Bollywood."
  },
  "DEL": {
   "display": "DELHI",
@@ -65,7 +70,8 @@
   "country": "India",
   "tags": [
    "Delhi"
-  ]
+  ],
+  "fact": "Delhi's Qutub Minar, at about 73 m, is the world's tallest brick minaret."
  },
  "HYD": {
   "display": "HYDERABAD",
@@ -117,7 +123,8 @@
   "tags": [
    "Srinagar",
    "Kashmir"
-  ]
+  ],
+  "fact": "Srinagar is famous for the houseboats and shikaras of Dal Lake."
  },
  "IXL": {
   "display": "LEH",
@@ -128,7 +135,8 @@
   "tags": [
    "Leh",
    "Ladakh"
-  ]
+  ],
+  "fact": "Leh's airport sits about 3,256 m above sea level, one of the highest commercial airports in the world."
  },
  "GOI": {
   "display": "GOA",
@@ -138,7 +146,8 @@
   "country": "India",
   "tags": [
    "Goa"
-  ]
+  ],
+  "fact": "Goa is India's smallest state by area."
  },
  "AGX": {
   "display": "AGATTI",
@@ -149,7 +158,8 @@
   "tags": [
    "Agatti",
    "Lakshadweep"
-  ]
+  ],
+  "fact": "Agatti has the only airstrip in the Lakshadweep islands."
  },
  "IXZ": {
   "display": "PORT BLAIR",
@@ -160,7 +170,8 @@
   "tags": [
    "PortBlair",
    "Andaman"
-  ]
+  ],
+  "fact": "Port Blair, now officially Sri Vijaya Puram, is home to the historic Cellular Jail."
  },
  "DXB": {
   "display": "DUBAI",
@@ -171,7 +182,8 @@
   "tags": [
    "Dubai",
    "UAE"
-  ]
+  ],
+  "fact": "Dubai is home to the Burj Khalifa, the world's tallest building at 828 m."
  },
  "AUH": {
   "display": "ABU DHABI",
@@ -182,7 +194,8 @@
   "tags": [
    "AbuDhabi",
    "UAE"
-  ]
+  ],
+  "fact": "Abu Dhabi is the UAE's capital, home to the Sheikh Zayed Grand Mosque."
  },
  "SHJ": {
   "display": "SHARJAH",
@@ -193,7 +206,8 @@
   "tags": [
    "Sharjah",
    "UAE"
-  ]
+  ],
+  "fact": "Sharjah was named UNESCO World Book Capital for 2019."
  },
  "DOH": {
   "display": "DOHA",
@@ -204,7 +218,8 @@
   "tags": [
    "Doha",
    "Qatar"
-  ]
+  ],
+  "fact": "Doha hosted the FIFA World Cup in 2022, the first held in the Middle East."
  },
  "MCT": {
   "display": "MUSCAT",
@@ -215,7 +230,8 @@
   "tags": [
    "Muscat",
    "Oman"
-  ]
+  ],
+  "fact": "Muscat sits between the Hajar Mountains and the Gulf of Oman."
  },
  "BAH": {
   "display": "BAHRAIN",
@@ -226,7 +242,8 @@
   "tags": [
    "Bahrain",
    "Manama"
-  ]
+  ],
+  "fact": "Bahrain is made up of more than 30 islands, linked to Saudi Arabia by the 25 km King Fahd Causeway."
  },
  "KWI": {
   "display": "KUWAIT",
@@ -236,7 +253,8 @@
   "country": "Kuwait",
   "tags": [
    "Kuwait"
-  ]
+  ],
+  "fact": "The Kuwaiti dinar is the world's highest-valued currency unit."
  },
  "JED": {
   "display": "JEDDAH",
@@ -247,7 +265,8 @@
   "tags": [
    "Jeddah",
    "SaudiArabia"
-  ]
+  ],
+  "fact": "Jeddah is the main gateway for pilgrims heading to Makkah, about 80 km inland."
  },
  "RUH": {
   "display": "RIYADH",
@@ -258,7 +277,8 @@
   "tags": [
    "Riyadh",
    "SaudiArabia"
-  ]
+  ],
+  "fact": "Riyadh is Saudi Arabia's capital and its largest city."
  },
  "DMM": {
   "display": "DAMMAM",
@@ -269,7 +289,8 @@
   "tags": [
    "Dammam",
    "SaudiArabia"
-  ]
+  ],
+  "fact": "Saudi Arabia's first commercial oil was struck near Dammam in 1938."
  },
  "MLE": {
   "display": "MALÉ",
@@ -280,7 +301,8 @@
   "tags": [
    "Maldives",
    "Male"
-  ]
+  ],
+  "fact": "Malé packs a whole capital city onto an island of under 10 km²."
  },
  "CMB": {
   "display": "COLOMBO",
@@ -291,7 +313,8 @@
   "tags": [
    "Colombo",
    "SriLanka"
-  ]
+  ],
+  "fact": "Colombo is Sri Lanka's largest city and its main port."
  },
  "KTM": {
   "display": "KATHMANDU",
@@ -302,7 +325,8 @@
   "tags": [
    "Kathmandu",
    "Nepal"
-  ]
+  ],
+  "fact": "Kathmandu is the gateway to Mount Everest, the world's highest peak at 8,849 m."
  },
  "SIN": {
   "display": "SINGAPORE",
@@ -312,7 +336,8 @@
   "country": "Singapore",
   "tags": [
    "Singapore"
-  ]
+  ],
+  "fact": "Changi Airport has the Rain Vortex, an indoor waterfall about 40 m tall."
  },
  "KUL": {
   "display": "KUALA LUMPUR",
@@ -323,7 +348,8 @@
   "tags": [
    "KualaLumpur",
    "Malaysia"
-  ]
+  ],
+  "fact": "Kuala Lumpur's Petronas Twin Towers stand 452 m tall."
  },
  "BKK": {
   "display": "BANGKOK",
@@ -334,7 +360,8 @@
   "tags": [
    "Bangkok",
    "Thailand"
-  ]
+  ],
+  "fact": "Bangkok's full ceremonial name is one of the longest place names in the world."
  },
  "LHR": {
   "display": "LONDON",
@@ -345,7 +372,8 @@
   "tags": [
    "London",
    "UK"
-  ]
+  ],
+  "fact": "Big Ben is the nickname of the Great Bell, not the clock tower itself."
  },
  "JFK": {
   "display": "NEW YORK",
@@ -356,7 +384,8 @@
   "tags": [
    "NewYork",
    "USA"
-  ]
+  ],
+  "fact": "The Statue of Liberty was a gift from France, dedicated in 1886."
  },
  "SYD": {
   "display": "SYDNEY",
@@ -367,7 +396,8 @@
   "tags": [
    "Sydney",
    "Australia"
-  ]
+  ],
+  "fact": "The Sydney Opera House is a UNESCO World Heritage Site."
  },
  "AKL": {
   "display": "AUCKLAND",
@@ -378,6 +408,7 @@
   "tags": [
    "Auckland",
    "NewZealand"
-  ]
+  ],
+  "fact": "Auckland is built on a volcanic field of around 50 volcanoes."
  }
 }

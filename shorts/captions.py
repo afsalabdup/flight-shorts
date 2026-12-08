@@ -32,8 +32,10 @@ def build(route, orig, dest, km, minutes, dur_s, estimated):
     lines = [
         f"{o} → {d}, animated on a real map ✈️🌍",
         f"{km:,} km non-stop in about {time_txt}.",
-        q,
     ]
+    if dest.get("fact"):
+        lines.append(f"Did you know? {dest['fact']}")
+    lines.append(q)
     hashtags = []
     for h in [_ht(o), _ht(d), "#" + "".join(ch for ch in (o + "To" + d) if ch.isalnum()), "#" + oc, "#" + dc] + \
              ["#" + t for t in orig["tags"] + dest["tags"] + GENERIC_TAGS]:

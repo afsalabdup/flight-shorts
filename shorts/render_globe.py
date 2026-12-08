@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import texture
+from . import variety as V
 from .common import FONTS, FPS, H, SS, W, fmt_hm
 
 DUR = 30.0
@@ -79,6 +80,7 @@ class GlobeScene:
         self.V1, self.V2 = vec(O["lat"], O["lon"]), vec(D["lat"], D["lon"])
         geo = route_geometry(O, D)
         self.OM = geo["om"]; self.pole = geo["pole"]; self.t_pole = geo["t_pole"]
+        self.fact_win = V.fact_window(8.5, T_LAND - 5.5, (self.t_pole - 1.4, self.t_pole + 2.4) if self.pole else None)
         n = np.cross(self.V1, self.V2); self.NRM = n / np.linalg.norm(n)
         self.PATH = np.array([self.path(p) for p in np.linspace(0, 1, 1400)])
         self.R_CITY = 3000.0
@@ -91,7 +93,7 @@ class GlobeScene:
         self.plane = plane_sprite(84)
         sh = self.plane.split()[3].point(lambda a: a * 0.5)
         self.plane_shadow = Image.merge("RGBA", (Image.new("L", self.plane.size, 0),) * 3 + (sh,)).filter(ImageFilter.GaussianBlur(3 * SS))
-        self.topg = self._vgrad(380 * SS, True, 210); self.botg = self._vgrad(420 * SS, False, 230)
+        self.topg = self._vgrad(470 * SS, True, 210); self.botg = V.bottom_grad()
         self.f_sub = font("Inter-SemiBold.otf", 31); self.f_city = font("Inter-Bold.otf", 40)
         self.f_code = font("Inter-SemiBold.otf", 26); self.f_label = font("Inter-SemiBold.otf", 27)
         self.f_hudk = font("Inter-SemiBold.otf", 22); self.f_hudv = font("InterDisplay-Black.otf", 46)
@@ -253,7 +255,7 @@ class GlobeScene:
                 if z <= 0.25: continue
                 wdt = self._spaced_width(d, name, self.f_label, 0.3)
                 bb = (x - wdt / 2, y - 20 * SS, x + wdt / 2, y + 20 * SS)
-                if bb[0] < 10 * SS or bb[2] > (W - 10) * SS or bb[1] < 0 or bb[3] > H * SS: continue
+                if bb[0] < 10 * SS or bb[2] > (W - 10) * SS or bb[1] < 360 * SS or bb[3] > 1250 * SS: continue
                 if any(not (bb[2] < b[0] or bb[0] > b[2] or bb[3] < b[1] or bb[1] > b[3]) for b in boxes): continue
                 boxes.append(bb)
                 self.spaced(d, (x, y), name, self.f_label, (255, 255, 255, int(255 * la * clamp((z - 0.25) / 0.2))))
@@ -312,8 +314,10 @@ class GlobeScene:
 
         ov.alpha_composite(self.topg, (0, 0))
         ta = int(255 * smooth(t / 0.8))
-        d.text((W * SS / 2, 150 * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
-        self.spaced(d, (W * SS / 2, 226 * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.1)
+        d.text((W * SS / 2, V.TITLE_Y * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
+        self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.1)
+        V.draw_hook(d, t, cfg, DUR)
+        V.draw_fact(d, t, cfg, self.fact_win)
 
         if self.pole:
             b0, b1 = self.t_pole - 1.2, self.t_pole + 1.8
@@ -322,31 +326,19 @@ class GlobeScene:
                 k = clamp((t - b0) / 0.35)
                 fb = font("InterDisplay-Black.otf", 40 * (1 + 0.15 * math.sin(math.pi * k) * (1 - k)))
                 txt = "FLYING OVER THE NORTH POLE"
-                tw = d.textlength(txt, font=fb); y = 380 * SS
+                tw = d.textlength(txt, font=fb); y = V.HOOK_Y * SS
                 d.rounded_rectangle((W * SS / 2 - tw / 2 - 34 * SS, y - 42 * SS, W * SS / 2 + tw / 2 + 34 * SS, y + 42 * SS),
                                     radius=42 * SS, fill=GOLD + (int(235 * ba),))
                 d.text((W * SS / 2, y), txt, font=fb, fill=(20, 16, 6, int(255 * ba)), anchor="mm")
 
-        ov.alpha_composite(self.botg, (0, (H - 420) * SS))
+        ov.alpha_composite(self.botg, (0, (H - 860) * SS))
         vals = [("DISTANCE", f"{cfg['dist_km'] * p:,.0f} km"), ("ALTITUDE", f"{self.altitude(t):,.0f} ft"),
                 ("FLIGHT TIME", fmt_hm(cfg["flight_min"] * p))]
-        hy = 1690 * SS; colw = W * SS / 3
-        for i, (k, v) in enumerate(vals):
-            cx = colw * (i + 0.5)
-            d.text((cx, hy - 40 * SS), k, font=self.f_hudk, fill=GOLD + (230,), anchor="mm")
-            d.text((cx, hy + 14 * SS), v, font=self.f_hudv, fill=(255, 255, 255, 255), anchor="mm")
-        bx0, bx1, by = 90 * SS, (W - 90) * SS, 1800 * SS
-        d.rounded_rectangle((bx0, by - 4 * SS, bx1, by + 4 * SS), radius=4 * SS, fill=(255, 255, 255, 60))
-        d.rounded_rectangle((bx0, by - 4 * SS, bx0 + (bx1 - bx0) * p, by + 4 * SS), radius=4 * SS, fill=GOLD + (255,))
-        px_ = bx0 + (bx1 - bx0) * p
-        d.ellipse((px_ - 9 * SS, by - 9 * SS, px_ + 9 * SS, by + 9 * SS), fill=(255, 255, 255, 255))
-        d.text((bx0, by + 40 * SS), O["code"], font=self.f_hudk, fill=(255, 255, 255, 200), anchor="lm")
-        d.text((bx1, by + 40 * SS), D["code"], font=self.f_hudk, fill=(255, 255, 255, 200), anchor="rm")
-        d.text((W * SS / 2, by + 40 * SS), self.status(t), font=self.f_hudk, fill=(255, 255, 255, 230), anchor="mm")
+        V.draw_hud(d, self.f_hudk, self.f_hudv, vals, p, O["code"], D["code"], self.status(t))
 
         if t > T_END + 0.8:
             ea = int(255 * smooth((t - T_END - 0.8) / 0.6))
-            cy = 400 * SS
+            cy = 540 * SS
             d.rounded_rectangle((90 * SS, cy - 82 * SS, (W - 90) * SS, cy + 82 * SS), radius=40 * SS,
                                 fill=(10, 18, 32, int(215 * ea / 255)), outline=GOLD + (ea,), width=3 * SS)
             d.text((W * SS / 2, cy - 20 * SS), self.end_title, font=self.f_end, fill=(255, 255, 255, ea), anchor="mm")

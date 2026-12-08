@@ -77,9 +77,20 @@ You can test the upload before approval: run the workflow by hand with *upload* 
 - **Pause:** **Actions → Post flight Short → ⋯ → Disable workflow**.
 - **See what's done:** `routes.json` records `status` (`todo` / `rendered` / `posted`), dates and YouTube video IDs.
 
+## What changes from video to video
+
+So the series doesn't look mass-produced, each route gets (`shorts/variety.py`):
+
+- a different opening hook line (six styles, rotating),
+- a "Did you know?" card about the destination (the `fact` field in `airports.json`, also added to the description),
+- a different captain and crew voice pairing and captain greeting,
+- one of three chime styles, and a deeper engine sound on long-haul routes.
+
+All on-screen text sits clear of the YouTube Shorts / Instagram Reels / Facebook Reels buttons and caption area. The voices are public-domain Piper models (John, Norman, Bryce, Cori, Kristin), so they're fine on a monetised channel.
+
 ## Adding or fixing routes
 
-- Airports are in `airports.json` (display name, spoken name, coordinates, country, hashtags).
+- Airports are in `airports.json` (display name, coordinates, country, hashtags, and a `fact` shown when it's the destination).
 - Routes are in `routes.json`. Set `flight_min` to the real scheduled flight time in minutes. If it is `null`, the time is estimated from distance: the video is still made, but it is **not uploaded automatically** (the run summary says so) until you set `flight_min`. To allow estimates anyway, add the variable `ALLOW_ESTIMATED_TIMES` = `true`.
 - To make a route again, set its `status` back to `todo`, or run the workflow with its number.
 

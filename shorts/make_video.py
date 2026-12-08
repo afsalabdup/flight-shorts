@@ -25,7 +25,7 @@ def route_config(n):
     minutes = r.get("flight_min") or estimate_minutes(km)
     flat = basemap.covers(o["lat"], o["lon"]) and basemap.covers(d["lat"], d["lon"]) and km < 4600
     cfg = dict(orig=dict(o, code=r["origin"]), dest=dict(d, code=r["dest"]), dist_km=km, flight_min=minutes,
-               cruise_ft=cruise_ft(km), subtitle=r["subtitle"])
+               cruise_ft=cruise_ft(km), subtitle=r["subtitle"], n=n, fact=d.get("fact"))
     return r, cfg, ("flat" if flat else "globe"), estimated
 
 

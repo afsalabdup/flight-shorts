@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import basemap
+from . import variety as V
 from .basemap import to_px
 from .common import FONTS, FPS, H, SS, W, fmt_hm
 
@@ -84,7 +85,8 @@ class FlatScene:
         yy, xx = np.mgrid[0:H, 0:W]
         vr = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.70)) ** 2)
         self.vignette = Image.fromarray((255 * np.clip(1.25 - vr * 0.75, 0, 1) ** 0.6).astype(np.uint8))
-        self.topg = vgrad(380 * SS, True, 210); self.botg = vgrad(420 * SS, False, 230)
+        self.topg = vgrad(470 * SS, True, 210); self.botg = V.bottom_grad()
+        self.fact_win = V.fact_window(7.6, 14.2)
         self.f_sub = font("Inter-SemiBold.otf", 34); self.f_city = font("Inter-Bold.otf", 40)
         self.f_code = font("Inter-SemiBold.otf", 26); self.f_label = font("Inter-SemiBold.otf", 30)
         self.f_hudk = font("Inter-SemiBold.otf", 22); self.f_hudv = font("InterDisplay-Black.otf", 46)
@@ -182,7 +184,7 @@ class FlatScene:
                 px = S(to_px(lat, lon))
                 wdt = self._spaced_width(d, name, self.f_label, 0.35)
                 bb = (px[0] - wdt / 2, px[1] - 20 * SS, px[0] + wdt / 2, px[1] + 20 * SS)
-                if bb[0] < 10 * SS or bb[2] > (W - 10) * SS or bb[1] < 0 or bb[3] > H * SS: continue
+                if bb[0] < 10 * SS or bb[2] > (W - 10) * SS or bb[1] < 360 * SS or bb[3] > 1250 * SS: continue
                 if any(not (bb[2] < b[0] or bb[0] > b[2] or bb[3] < b[1] or bb[1] > b[3]) for b in boxes): continue
                 boxes.append(bb)
                 self.spaced(d, px, name, self.f_label, (255, 255, 255, la), spacing=0.35)
@@ -219,10 +221,12 @@ class FlatScene:
 
         ta = int(255 * smooth(t / 0.8))
         ov.alpha_composite(self.topg, (0, 0))
-        d.text((W * SS / 2, 150 * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
-        self.spaced(d, (W * SS / 2, 228 * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.12)
+        d.text((W * SS / 2, V.TITLE_Y * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
+        self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.12)
+        V.draw_hook(d, t, cfg, DUR)
+        V.draw_fact(d, t, cfg, self.fact_win)
 
-        ov.alpha_composite(self.botg, (0, (H - 420) * SS))
+        ov.alpha_composite(self.botg, (0, (H - 860) * SS))
         cruise = cfg["cruise_ft"]
         if p < 0.12: alt = cruise * smooth(p / 0.12)
         elif p > 0.85: alt = cruise * smooth((1 - p) / 0.15)
@@ -234,24 +238,12 @@ class FlatScene:
         else: status = "LANDED"
         vals = [("DISTANCE", f"{cfg['dist_km'] * p:,.0f} km"), ("ALTITUDE", f"{alt:,.0f} ft"),
                 ("FLIGHT TIME", fmt_hm(cfg["flight_min"] * p))]
-        hy = 1690 * SS; colw = W * SS / 3
-        for i, (k, v) in enumerate(vals):
-            cx = colw * (i + 0.5)
-            d.text((cx, hy - 40 * SS), k, font=self.f_hudk, fill=GOLD + (230,), anchor="mm")
-            d.text((cx, hy + 14 * SS), v, font=self.f_hudv, fill=(255, 255, 255, 255), anchor="mm")
-        bx0, bx1, by = 90 * SS, (W - 90) * SS, 1800 * SS
-        d.rounded_rectangle((bx0, by - 4 * SS, bx1, by + 4 * SS), radius=4 * SS, fill=(255, 255, 255, 60))
-        d.rounded_rectangle((bx0, by - 4 * SS, bx0 + (bx1 - bx0) * p, by + 4 * SS), radius=4 * SS, fill=GOLD + (255,))
-        px_ = bx0 + (bx1 - bx0) * p
-        d.ellipse((px_ - 9 * SS, by - 9 * SS, px_ + 9 * SS, by + 9 * SS), fill=(255, 255, 255, 255))
-        d.text((bx0, by + 40 * SS), cfg["orig"]["code"], font=self.f_hudk, fill=(255, 255, 255, 200), anchor="lm")
-        d.text((bx1, by + 40 * SS), cfg["dest"]["code"], font=self.f_hudk, fill=(255, 255, 255, 200), anchor="rm")
-        d.text((W * SS / 2, by + 40 * SS), status, font=self.f_hudk, fill=(255, 255, 255, 230), anchor="mm")
+        V.draw_hud(d, self.f_hudk, self.f_hudv, vals, p, cfg["orig"]["code"], cfg["dest"]["code"], status)
 
         if t > 21.6:
             ea = int(255 * smooth((t - 21.6) / 0.6))
-            cy = 1440 * SS
-            d.rounded_rectangle((120 * SS, cy - 80 * SS, (W - 120) * SS, cy + 80 * SS), radius=40 * SS,
+            cy = V.END_FLAT_Y * SS
+            d.rounded_rectangle((140 * SS, cy - 80 * SS, 940 * SS, cy + 80 * SS), radius=40 * SS,
                                 fill=(10, 18, 32, int(210 * ea / 255)), outline=GOLD + (ea,), width=3 * SS)
             d.text((W * SS / 2, cy - 18 * SS), self.end_title, font=self.f_end, fill=(255, 255, 255, ea), anchor="mm")
             d.text((W * SS / 2, cy + 46 * SS), f"{cfg['dist_km']:,} km  ·  about {fmt_hm(cfg['flight_min'])}",
