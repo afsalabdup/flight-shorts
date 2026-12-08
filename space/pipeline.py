@@ -1,0 +1,51 @@
+"""What the scheduled Space Facts job runs: make the next episode, optionally upload it,
+and record progress in space_episodes.json.
+
+Environment:
+  EPISODE           episode number to make (blank = next 'todo' episode)
+  AUTO_UPLOAD       'true' to upload to YouTube; anything else only renders
+  PUBLISH_TIME_IST  time the upload goes public, e.g. 19:30 (blank = public immediately)
+"""
+import datetime as dt
+import os
+import sys
+
+from shorts.pipeline import IST, publish_at, summary
+
+from .common import ROOT, load_episodes, save_episodes
+from .make import make
+
+
+def main():
+    eps = load_episodes()
+    want = (os.environ.get("EPISODE") or "").strip()
+    if want:
+        n = int(want.lstrip("#"))
+    else:
+        todo = [e for e in eps if e["status"] == "todo"]
+        if not todo:
+            summary("All Space Facts episodes are done. Add new ones to space_episodes.json."); return 0
+        n = todo[0]["n"]
+    mp4, meta = make(n, ROOT / "out")
+    today = dt.datetime.now(IST).date().isoformat()
+    do_upload = (os.environ.get("AUTO_UPLOAD") or "").strip().lower() == "true"
+    lines = [f"## Space Facts #{n}: {meta['title']}", "", f"**File:** `{mp4.name}` (download it from this run's Artifacts)", "",
+             "**Description**", "", "```", meta["description"], "```"]
+    e = next(x for x in eps if x["n"] == n)
+    if do_upload:
+        from shorts.upload import upload
+        when = publish_at()
+        vid = upload(mp4, meta, when)
+        e.update(status="posted", posted_on=today, video_id=vid)
+        if when: e["publish_at"] = when
+        lines += ["", f"**Uploaded:** https://youtube.com/shorts/{vid}" + (f" · goes public {when}" if when else "")]
+    else:
+        e.update(status="rendered", rendered_on=today)
+        lines += ["", "Auto-upload is off, so this video was only rendered. Upload it in YouTube Studio."]
+    save_episodes(eps)
+    summary("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

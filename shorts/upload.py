@@ -34,7 +34,7 @@ def upload(mp4, meta, publish_at=None):
     else:
         status.update(privacyStatus=os.environ.get("PRIVACY", "public"))
     body = {"snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
-                        "categoryId": "19", "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                        "categoryId": meta.get("category", "19"), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": status}
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(mp4), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True))

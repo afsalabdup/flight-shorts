@@ -1,0 +1,243 @@
+"""Procedural textures and look settings for each body.
+
+Every texture is an equirectangular map (rows = latitude 90..-90, cols = longitude -180..180).
+Rocky bodies also get a height map that the renderer uses for bump shading.
+Textures are cached in .cache/space/ so they're only built once per runner cache.
+"""
+import numpy as np
+from scipy import ndimage
+
+from .common import CACHE
+
+TW, TH = 2048, 1024
+TEX_VERSION = 4
+
+
+def _grid():
+    lat = np.linspace(90, -90, TH)[:, None] * np.ones((1, TW))
+    lon = np.linspace(-180, 180, TW)[None, :] * np.ones((TH, 1))
+    return lat, lon
+
+
+def _noise(rng, cell, sigma=1.2):
+    """Smooth value noise, wraps in longitude. cell = feature size in px."""
+    h, w = TH // cell + 3, TW // cell + 3
+    n = ndimage.gaussian_filter(rng.standard_normal((h, w)), sigma, mode="wrap")
+    n = ndimage.zoom(n, cell, order=3)[:TH, :TW]
+    return n / (n.std() + 1e-9)
+
+
+def _fbm(rng, cells=(128, 64, 32, 16, 8, 4), gain=0.55):
+    out = np.zeros((TH, TW)); a = 1.0; tot = 0
+    for c in cells:
+        out += a * _noise(rng, c); tot += a; a *= gain
+    return out / tot
+
+
+def _mix(a, b, f):
+    f = np.clip(f, 0, 1)[..., None]
+    return np.asarray(a, np.float32) * (1 - f) + np.asarray(b, np.float32) * f
+
+
+def _spot(lat, lon, lat0, lon0, a_deg, b_deg):
+    """Soft elliptical mask on the map (a = half-width in lon degrees, b = half-height in lat)."""
+    dl = (lon - lon0 + 180) % 360 - 180
+    r = np.sqrt((dl / a_deg) ** 2 + ((lat - lat0) / b_deg) ** 2)
+    return r
+
+
+def _craters(rng, lat, lon, count, rmin, rmax, depth=1.0):
+    """Height map of bowl craters with raised rims, built on the sphere (no pole stretching)."""
+    hgt = np.zeros((TH, TW), np.float32)
+    phi = np.radians(lat); lam = np.radians(lon)
+    cp, sp = np.cos(phi), np.sin(phi)
+    for _ in range(count):
+        r = rmin * (rmax / rmin) ** (rng.random() ** 2.2)          # many small, few big
+        la0 = np.degrees(np.arcsin(rng.uniform(-1, 1))); lo0 = rng.uniform(-180, 180)
+        rd = np.radians(r)
+        # bounding box in pixel space
+        y0 = int((90 - min(90, la0 + r * 2.2)) / 180 * (TH - 1)); y1 = int((90 - max(-90, la0 - r * 2.2)) / 180 * (TH - 1)) + 1
+        wlon = min(180, r * 2.2 / max(np.cos(np.radians(la0)), 0.05))
+        xs = np.arange(TW) if wlon >= 180 else (np.arange(int((lo0 - wlon + 180) / 360 * TW), int((lo0 + wlon + 180) / 360 * TW) + 1) % TW)
+        ys = np.arange(max(0, y0), min(TH, y1))
+        P, L = np.ix_(ys, xs)
+        c = sp[P, 0] * np.sin(np.radians(la0)) + cp[P, 0] * np.cos(np.radians(la0)) * np.cos(lam[0, L] - np.radians(lo0))
+        d = np.arccos(np.clip(c, -1, 1)) / rd                          # distance in crater radii
+        bowl = np.where(d < 1, (d ** 2 - 1) * 0.9, 0)
+        rim = 0.35 * np.exp(-((d - 1.0) / 0.18) ** 2)
+        ej = np.where(d > 1, 0.12 * np.exp(-(d - 1) * 2.5), 0)
+        hgt[P, L] += (bowl + rim + ej) * depth * (r / rmax) ** 0.6
+    return hgt
+
+
+# ---------------------------------------------------------------- gas giants
+def tex_saturn(rng):
+    lat, lon = _grid()
+    n = _noise(rng, 16, 1.5); n2 = _noise(rng, 4, 1.0)
+    lw = lat + n * 0.9 + n2 * 0.25
+    prof = (0.55 * np.sin(np.radians(lw) * 18) + 0.3 * np.sin(np.radians(lw) * 41 + 1.3) + 0.15 * np.sin(np.radians(lw) * 77 + 0.4))
+    col = _mix((196, 160, 112), (238, 222, 182), 0.5 + 0.5 * prof)
+    col = _mix(col, (246, 234, 200), 0.35 * np.exp(-(lat / 12) ** 2))
+    col = _mix(col, (150, 160, 168), 0.55 * np.clip((np.abs(lat) - 55) / 25, 0, 1))
+    col += n2[..., None] * 4
+    return col, None
+
+
+def tex_jupiter(rng):
+    lat, lon = _grid()
+    n = _noise(rng, 32, 1.5); n2 = _noise(rng, 8, 1.0); n3 = _noise(rng, 4, 0.8)
+    # swirly band edges: warp latitude by longitude-stretched noise
+    lw = lat + n * 1.6 + n2 * 0.6 + n3 * 0.25
+    # belts (dark) and zones (light), roughly at the real latitudes
+    belts = [(-7, 6, 1.0), (14, 7, 1.0), (-28, 4, 0.6), (26, 4, 0.55), (-38, 3, 0.4), (36, 3, 0.4), (48, 4, 0.3), (-48, 4, 0.3)]
+    dark = np.zeros_like(lat)
+    for c, w, s in belts: dark += s * np.exp(-((lw - c) / w) ** 2)
+    dark = np.clip(dark, 0, 1)
+    col = _mix((236, 226, 208), (176, 112, 72), dark * 0.95)
+    col = _mix(col, (214, 170, 120), 0.35 * np.exp(-(lw / 4) ** 2))           # equatorial zone tint
+    col = _mix(col, (160, 150, 150), 0.5 * np.clip((np.abs(lat) - 55) / 25, 0, 1))
+    col += (n2 * 7 + n3 * 4)[..., None]
+    # Great Red Spot (centred on lon 0) with a pale collar
+    r = _spot(lat + n3 * 0.4, lon + n2 * 0.6, -22, 0, 14, 7)
+    col = _mix(col, (240, 228, 210), 0.8 * np.exp(-((r - 1.25) / 0.25) ** 2))
+    col = _mix(col, (205, 82, 48), np.clip((1.05 - r) * 3, 0, 1) * (0.9 + 0.1 * np.cos(r * 9)))
+    # a few white ovals
+    for la, lo in ((-34, 60), (-34, 120), (-34, -80)):
+        col = _mix(col, (245, 240, 230), np.clip((1 - _spot(lat, lon, la, lo, 3.2, 2.0)) * 2.5, 0, 1))
+    return col, None
+
+
+def tex_neptune(rng):
+    lat, lon = _grid()
+    n = _noise(rng, 32, 1.5); n2 = _noise(rng, 8, 1.0)
+    lw = lat + n * 2.0
+    prof = 0.5 * np.sin(np.radians(lw) * 9) + 0.3 * np.sin(np.radians(lw) * 23 + 0.7)
+    col = _mix((40, 72, 180), (78, 122, 222), 0.5 + 0.45 * prof)
+    col = _mix(col, (30, 52, 140), 0.35 * np.clip((np.abs(lat) - 50) / 30, 0, 1))
+    col += n2[..., None] * np.array([3, 4, 6])
+    # Great Dark Spot (Voyager era) + bright companion clouds and streaks
+    r = _spot(lat, lon + n2, -20, 0, 12, 6)
+    col = _mix(col, (22, 36, 100), np.clip((1.05 - r) * 3, 0, 1))
+    col = _mix(col, (235, 240, 255), np.clip((1 - _spot(lat, lon, -26, 10, 6, 1.2)) * 2, 0, 1) * 0.9)
+    for la, lo, a in ((-42, 80, 20), (25, -60, 26), (-55, -120, 18), (38, 140, 16)):
+        m = np.clip((1 - _spot(lat + n2 * 0.6, lon, la, lo, a, 1.0)) * 1.6, 0, 1)
+        col = _mix(col, (220, 232, 255), m * 0.75)
+    return col, None
+
+
+def tex_uranus(rng):
+    lat, lon = _grid()
+    n = _noise(rng, 64, 2.0); n2 = _noise(rng, 16, 1.0)
+    prof = 0.5 * np.sin(np.radians(lat + n * 1.5) * 12)
+    col = _mix((150, 206, 214), (182, 226, 230), 0.5 + 0.35 * prof)
+    col = _mix(col, (205, 236, 236), 0.4 * np.clip((lat - 50) / 35, 0, 1))      # bright polar cap
+    col += n2[..., None] * 1.5
+    return col, None
+
+
+def tex_venus(rng):
+    lat, lon = _grid()
+    n = _noise(rng, 64, 2.0); n2 = _noise(rng, 16, 1.2); n3 = _noise(rng, 6, 1.0)
+    # sideways "Y/V" cloud pattern: bands warped by a chevron in longitude
+    chev = np.abs(lat) * 0.5 + 18 * np.cos(np.radians(lon) * 1.0)
+    prof = np.sin(np.radians(chev + n * 6 + n2 * 2) * 6)
+    col = _mix((190, 148, 86), (246, 226, 176), 0.55 + 0.45 * prof)
+    col += (n3 * 4 + n2 * 5)[..., None]
+    return col, None
+
+
+# ---------------------------------------------------------------- rocky bodies
+def tex_mars(rng):
+    lat, lon = _grid()
+    f = _fbm(rng); f2 = _fbm(rng, (64, 32, 16, 8))
+    col = _mix((196, 108, 62), (226, 152, 98), 0.5 + 0.35 * f2)
+    big = _noise(rng, 96, 1.5)
+    south = np.clip((-lat - 5) / 30, 0, 1) * 0.5
+    col = _mix(col, (112, 64, 46), np.clip((big * 0.7 + f * 0.5 + south - 0.25) * 1.4, 0, 1) * 0.8)      # dark albedo regions
+    # Valles Marineris-ish scar
+    r = _spot(lat, lon + f * 3, -8, -70, 35, 2.2)
+    col = _mix(col, (120, 60, 40), np.clip((1 - r) * 2, 0, 1) * 0.7)
+    cap = np.clip((np.abs(lat) - 76 - f * 3) / 4, 0, 1)
+    col = _mix(col, (244, 240, 236), cap)
+    hgt = _craters(rng, lat, lon, 140, 0.5, 6.0, 0.5) + f * 0.8
+    # Olympus Mons + Tharsis bulge
+    rr = _spot(lat, lon, 18, -45, 9, 9)
+    hgt += 2.2 * np.exp(-rr ** 2 * 2.5) - 0.8 * np.exp(-((rr - 0.32) / 0.08) ** 2)
+    hgt[(rr < 0.12)] -= 0.4
+    return col, hgt
+
+
+def tex_mercury(rng):
+    lat, lon = _grid()
+    f = _fbm(rng)
+    col = _mix((128, 120, 112), (176, 168, 158), 0.5 + 0.3 * f)
+    hgt = _craters(rng, lat, lon, 1400, 0.25, 9.0, 0.8)
+    rays = np.clip(_craters(rng, lat, lon, 25, 1.0, 3.0, 1.0), 0, None)
+    col = _mix(col, (215, 210, 200), np.clip(rays * 1.5, 0, 0.6))
+    return col, hgt + f * 0.3
+
+
+def tex_moon(rng):
+    lat, lon = _grid()
+    f = _fbm(rng); big = _noise(rng, 128, 1.5)
+    col = _mix((150, 148, 144), (198, 196, 190), 0.5 + 0.3 * f)
+    # dark maria at roughly their real near-side positions (lat, lon, half-width, half-height)
+    maria = np.zeros_like(lat)
+    for la, lo, a, b in ((33, -16, 16, 11), (28, 17, 9, 8), (8, 31, 11, 9), (17, 59, 6, 5), (-8, 51, 7, 8), (-21, -17, 10, 7),
+                         (15, -55, 18, 22), (-24, -39, 6, 5), (-13, 35, 6, 5), (0, -20, 8, 6), (-35, 62, 4, 3)):
+        r = _spot(lat + big * 3, lon + big * 3, la, lo, a, b)
+        maria = np.maximum(maria, np.clip((1.15 - r) * 2.5, 0, 1))
+    maria *= 0.8 + 0.2 * np.clip(f + 0.5, 0, 1)
+    col = _mix(col, (82, 82, 86), maria * 0.85)
+    hgt = _craters(rng, lat, lon, 1100, 0.25, 8.0, 0.8) * (1 - 0.7 * maria)
+    # Tycho-like bright ray crater
+    r = _spot(lat, lon, -43, -11, 2.0, 1.5)
+    col = _mix(col, (230, 228, 222), np.clip(1.4 - r, 0, 1) * 0.8)
+    return col, hgt + f * 0.25
+
+
+def tex_sun(rng):
+    lat, lon = _grid()
+    g = _noise(rng, 3, 0.7) * 0.6 + _noise(rng, 6, 0.8) * 0.4                   # granulation
+    act = _noise(rng, 48, 1.5)
+    col = _mix((255, 150, 40), (255, 224, 140), 0.55 + 0.18 * g + 0.1 * act)
+    for la, lo, s in ((14, 20, 2.2), (17, 30, 1.4), (-12, -40, 1.8), (-15, -32, 1.1), (22, 110, 1.6)):
+        r = _spot(lat, lon, la, lo, s * 1.3, s)
+        col = _mix(col, (205, 100, 30), np.clip((1.9 - r) * 1.2, 0, 1) * 0.7)   # penumbra
+        col = _mix(col, (70, 25, 5), np.clip((1.0 - r) * 3, 0, 1))              # umbra
+    return col * 1.25, None
+
+
+# ---------------------------------------------------------------- body settings
+# flat: polar/equatorial radius. tilt: axis tilt toward the camera's side (deg).
+# yaw: turns the tilted axis around the vertical (deg). emissive: glows instead of being lit.
+# rings: None | "saturn" | "uranus". spin: texture deg/s. dist: camera distance (start, end) in radii.
+BODIES = {
+    "saturn":  dict(tex=tex_saturn,  flat=0.902, rings="saturn", tilt=0,   spin=4.0, dist=(8.6, 10.2), roll=-12, el=(24, 15)),
+    "jupiter": dict(tex=tex_jupiter, flat=0.935, rings=None,     tilt=3,   spin=5.0, dist=(6.0, 6.8),  roll=-6,  el=(8, 3), atmo=(120, 140, 170)),
+    "neptune": dict(tex=tex_neptune, flat=0.983, rings=None,     tilt=28,  spin=4.0, dist=(6.0, 6.8),  roll=-8,  el=(8, 3), atmo=(110, 150, 255)),
+    "uranus":  dict(tex=tex_uranus,  flat=0.977, rings="uranus", tilt=98,  yaw=50, spin=3.0, dist=(8.5, 9.8),  roll=0,   el=(10, 6), atmo=(160, 220, 230)),
+    "venus":   dict(tex=tex_venus,   flat=1.0,   rings=None,     tilt=0,   spin=-2.5, dist=(6.0, 6.8),  roll=-5,  el=(10, 6), atmo=(255, 230, 170)),
+    "mars":    dict(tex=tex_mars,    flat=0.994, rings=None,     tilt=25,  spin=4.0, dist=(6.0, 6.8),  roll=-6,  el=(10, 5), atmo=(230, 150, 110), bump=1.2),
+    "mercury": dict(tex=tex_mercury, flat=1.0,   rings=None,     tilt=0,   spin=2.5, dist=(6.0, 6.8),  roll=-5,  el=(8, 4),  bump=1.6),
+    "moon":    dict(tex=tex_moon,    flat=1.0,   rings=None,     tilt=7,   spin=0.0, dist=(6.0, 6.8),  roll=-5,  el=(8, 4),  bump=1.4),
+    "sun":     dict(tex=tex_sun,     flat=1.0,   rings=None,     tilt=7,   spin=2.0, dist=(6.8, 7.6),  roll=0,   el=(8, 4),  emissive=True),
+}
+
+
+def texture(name):
+    """(albedo float32 HxWx3, height-gradient (gu, gv) or None), cached on disk."""
+    p = CACHE / f"tex_{name}_v{TEX_VERSION}.npz"
+    if p.exists():
+        z = np.load(p)
+        return z["col"].astype(np.float32), ((z["gu"], z["gv"]) if "gu" in z else None)
+    rng = np.random.default_rng(sum(map(ord, name)) * 7919)
+    col, hgt = BODIES[name]["tex"](rng)
+    col = np.clip(col, 0, 400).astype(np.float16)
+    out = dict(col=col)
+    if hgt is not None:
+        hgt = ndimage.gaussian_filter(hgt, 0.8)
+        gv, gu = np.gradient(hgt)            # per-pixel gradients (rows = -lat, cols = lon)
+        out.update(gu=gu.astype(np.float16), gv=(-gv).astype(np.float16))
+    np.savez_compressed(p, **out)
+    return texture(name)

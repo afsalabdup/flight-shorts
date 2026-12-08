@@ -5,3 +5,5 @@ global-land-mask==1.0.0
 piper-tts==1.9.0
 google-api-python-client>=2.100
 google-auth>=2.20
+kokoro-onnx==0.6.1
+soundfile>=0.12

@@ -11,7 +11,7 @@ Each run:
 5. Uploads to YouTube, scheduled to go public at 7:30 PM IST, if auto-upload is on. Otherwise the video waits in the run's **Artifacts** for you to download.
 6. Marks the route done in `routes.json`.
 
-The schedule is Monday, Wednesday and Friday. The job starts at 2:00 PM IST, so cron delays don't matter. To change it, edit the `cron` line in `.github/workflows/post-short.yml`.
+The flight schedule is Monday, Wednesday and Friday (Space Facts runs Tuesday, Thursday and Saturday; see below). The job starts at 2:00 PM IST, so cron delays don't matter. To change it, edit the `cron` line in `.github/workflows/post-short.yml`.
 
 ---
 
@@ -82,6 +82,30 @@ You can test the upload before approval: run the workflow by hand with *upload* 
 - Airports are in `airports.json` (display name, spoken name, coordinates, country, hashtags).
 - Routes are in `routes.json`. Set `flight_min` to the real scheduled flight time in minutes. If it is `null`, the time is estimated from distance: the video is still made, but it is **not uploaded automatically** (the run summary says so) until you set `flight_min`. To allow estimates anyway, add the variable `ALLOW_ESTIMATED_TIMES` = `true`.
 - To make a route again, set its `status` back to `todo`, or run the workflow with its number.
+
+## Space Facts series (Tuesday, Thursday, Saturday)
+
+A second workflow, **Post Space Facts Short** (`.github/workflows/post-space.yml`), posts a 30–40 second planet video on Tuesday, Thursday and Saturday, also going public at 7:30 PM IST. It uses the same YouTube secrets and the same `AUTO_UPLOAD` and `PUBLISH_TIME_IST` variables.
+
+Each run:
+
+1. Picks the next episode marked `todo` in `space_episodes.json` (or the number you give it).
+2. Records the narration: a blend of two deep male Kokoro voices, short lines with pauses, no room echo.
+3. Makes the soundtrack: an original synthesized choir on a slow chord progression, space ambience, whooshes and pings, with the music ducked under the voice.
+4. Renders the planet (rings and shadows for Saturn and Uranus, cratered relief for rocky worlds, a glowing Sun), karaoke captions and fact panels. All text stays clear of the YouTube Shorts, Instagram Reels and Facebook Reels buttons.
+5. Uploads it in the **Science & Technology** category and marks the episode done.
+
+Episodes are in `space_episodes.json`. Each one has:
+
+- `body`: one of saturn, jupiter, neptune, uranus, venus, mars, mercury, moon, sun.
+- `hook`: the opening title lines.
+- `lines`: `[scene, spoken text, caption (null = same as spoken), pause after, speed]`. Write numbers out in words in the spoken text and as digits in the caption.
+- `panels`: the fact graphics for each scene. `bars` compares values; `pair` shows two big numbers or words side by side.
+- `title`, `description`, `tags`.
+
+To preview one on your computer: `python -m space.make 3` writes `out/space_03_<name>.mp4`.
+
+The first run downloads the Kokoro voice model (about 340 MB) from GitHub. The runner cache keeps it after that.
 
 ## Running on your own computer
 

@@ -1,0 +1,78 @@
+name: Post Space Facts Short
+
+on:
+  schedule:
+    # 08:45 UTC = 2:15 PM IST on Tuesday, Thursday and Saturday.
+    # The video is uploaded early and set to go public at PUBLISH_TIME_IST (default 19:30).
+    - cron: "45 8 * * 2,4,6"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode number to make (leave blank for the next one in the list)"
+        required: false
+      upload:
+        description: "Upload to YouTube? (true / false; blank uses the AUTO_UPLOAD variable)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-space
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Restore voice model and planet textures
+        uses: actions/cache@v4
+        with:
+          path: .cache/space
+          key: space-v1-${{ hashFiles('space/bodies.py') }}
+          restore-keys: space-v1-
+
+      - name: Make the Short (and upload it)
+        env:
+          EPISODE: ${{ inputs.episode }}
+          AUTO_UPLOAD: ${{ inputs.upload || vars.AUTO_UPLOAD }}
+          PUBLISH_TIME_IST: ${{ vars.PUBLISH_TIME_IST || '19:30' }}
+          SYNTHETIC_MEDIA: ${{ vars.SYNTHETIC_MEDIA || 'false' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m space.pipeline
+
+      - name: Keep the video for download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: space-${{ github.run_number }}
+          path: out/*.mp4
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Save progress to space_episodes.json
+        run: |
+          git config user.name "flight-shorts bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add space_episodes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Space Facts progress: run ${{ github.run_number }}"
+            git pull --rebase
+            git push
+          fi
