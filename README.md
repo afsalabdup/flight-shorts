@@ -77,6 +77,20 @@ You can test the upload before approval: run the workflow by hand with *upload* 
 - **Pause:** **Actions → Post flight Short → ⋯ → Disable workflow**.
 - **See what's done:** `routes.json` records `status` (`todo` / `rendered` / `posted`), dates and YouTube video IDs.
 
+## Facebook Page and Instagram
+
+The **Share to Facebook and Instagram** workflow (`.github/workflows/share-meta.yml`) runs at about 7:33 PM IST, Monday to Saturday, with backups at 8:03 PM and 8:43 PM. It takes the video that went up on YouTube that day (flight or Space Facts) and posts it as a Reel to the Facebook Page and the Instagram account, using the same title and description with `#shorts` removed. Each video is shared once only.
+
+It needs three repository secrets:
+
+| Secret | What it is |
+|---|---|
+| `META_PAGE_ID` | the Facebook Page's ID |
+| `META_IG_USER_ID` | the Instagram professional account's ID (linked to that Page) |
+| `META_PAGE_TOKEN` | a long-lived Page access token with pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic and instagram_content_publish |
+
+Until those are set, the workflow just reports that there's nothing to do.
+
 ## What changes from video to video
 
 So the series doesn't look mass-produced, each route gets (`shorts/variety.py`):

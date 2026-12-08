@@ -1,0 +1,89 @@
+"""Evening job: share today's YouTube upload (flight or Space Facts) to the Facebook Page and
+Instagram account at the same time it goes public on YouTube.
+
+    python -m shorts.social find     -> prints the GitHub run id whose artifact holds today's video
+    python -m shorts.social post DIR -> posts the .mp4 in DIR and records it in the JSON lists
+
+Environment: META_PAGE_ID, META_IG_USER_ID, META_PAGE_TOKEN (GitHub secrets)."""
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def summary(text):
+    print(text)
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if p:
+        with open(p, "a", encoding="utf-8") as f: f.write(text + "\n")
+
+LISTS = [ROOT / "routes.json", ROOT / "space_episodes.json"]
+
+
+def _load(p): return json.loads(p.read_text(encoding="utf-8"))
+def _save(p, data): p.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def todays_item():
+    today = dt.datetime.now(IST).date().isoformat()
+    for p in LISTS:
+        if not p.exists(): continue
+        data = _load(p)
+        for item in data:
+            if item.get("posted_on") == today and item.get("gh_run") and not item.get("shared_on"):
+                return p, data, item
+    return None, None, None
+
+
+def clean_caption(title, description):
+    """YouTube-only bits (#shorts) out, keep the rest. Instagram allows at most 30 hashtags."""
+    t = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip()
+    d = re.sub(r"(?<!\w)#shorts\b\s*", "", description, flags=re.I).strip()
+    tags = re.findall(r"#\w+", d)
+    for extra in tags[30:]:
+        d = d.replace(extra, "", 1)
+    if t and t.lower() not in d.lower():
+        d = f"{t}\n\n{d}"
+    return d.strip()
+
+
+def main():
+    cmd = sys.argv[1]
+    p, data, item = todays_item()
+    if cmd == "find":
+        print(item["gh_run"] if item else "")
+        return 0
+    if not item:
+        summary("Nothing to share right now (no video went up on YouTube today, or it's already shared)."); return 0
+    page, ig, token = (os.environ.get(k, "").strip() for k in ("META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN"))
+    if not (page and token):
+        summary("Facebook/Instagram secrets aren't set yet, so nothing was shared."); return 0
+    from .meta import facebook_reel, instagram_reel
+    mp4 = next(Path(sys.argv[2]).rglob("*.mp4"))
+    cap = clean_caption(item.get("share_title", ""), item.get("share_text", ""))
+    lines = [f"## Shared: {item.get('share_title', mp4.name)}"]
+    errors = []
+    if not item.get("fb_video_id"):
+        try:
+            item["fb_video_id"] = facebook_reel(page, token, mp4, cap); lines.append("- Facebook Page: posted ✅")
+        except Exception as e:
+            errors.append(f"Facebook: {e}"); lines.append(f"- Facebook Page: failed ❌ {e}")
+    if ig and not item.get("ig_media_id"):
+        try:
+            item["ig_media_id"] = instagram_reel(ig, token, mp4, cap); lines.append("- Instagram: posted ✅")
+        except Exception as e:
+            errors.append(f"Instagram: {e}"); lines.append(f"- Instagram: failed ❌ {e}")
+    if item.get("fb_video_id") and (item.get("ig_media_id") or not ig):
+        item["shared_on"] = dt.datetime.now(IST).date().isoformat()
+    _save(p, data)
+    summary("\n".join(lines))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
