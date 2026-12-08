@@ -52,8 +52,40 @@ def clean_caption(title, description):
     return d.strip()
 
 
+def check():
+    """Confirm the Meta secrets work without posting anything."""
+    from .meta import GRAPH, _req
+    page, ig, token = (os.environ.get(k, "").strip() for k in ("META_PAGE_ID", "META_IG_USER_ID", "META_PAGE_TOKEN"))
+    missing = [k for k, v in (("META_PAGE_ID", page), ("META_IG_USER_ID", ig), ("META_PAGE_TOKEN", token)) if not v]
+    if missing:
+        summary("Missing secrets: " + ", ".join(missing)); return 1
+    lines = ["## Facebook / Instagram check"]
+    ok = True
+    try:
+        me = _req(f"{GRAPH}/me?fields=id,name", token)
+        same = me.get("id") == page
+        lines.append(f"- Token belongs to Page **{me.get('name')}** ({'matches META_PAGE_ID ✅' if same else 'does NOT match META_PAGE_ID ❌'})")
+        ok &= same
+    except Exception as e:
+        lines.append(f"- Page token: failed ❌ {e}"); ok = False
+    try:
+        u = _req(f"{GRAPH}/{ig}?fields=username", token)
+        lines.append(f"- Instagram account: **@{u.get('username')}** ✅")
+    except Exception as e:
+        lines.append(f"- Instagram: failed ❌ {e}"); ok = False
+    try:
+        perms = _req(f"{GRAPH}/{page}?fields=name,tasks", token)
+        lines.append(f"- Page roles for this token: {', '.join(perms.get('tasks', [])) or 'unknown'}")
+    except Exception:
+        pass
+    summary("\n".join(lines))
+    return 0 if ok else 1
+
+
 def main():
     cmd = sys.argv[1]
+    if cmd == "check":
+        return check()
     p, data, item = todays_item()
     if cmd == "find":
         print(item["gh_run"] if item else "")

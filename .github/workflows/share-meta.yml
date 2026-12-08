@@ -8,6 +8,11 @@ on:
     - cron: "33 14 * * 1-6"
     - cron: "13 15 * * 1-6"
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only check the Facebook/Instagram keys, don't post (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -28,7 +33,16 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Check the keys only
+        if: inputs.check_only == 'true'
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+        run: python -m shorts.social check
+
       - name: Find today's video
+        if: inputs.check_only != 'true'
         id: find
         run: echo "run=$(python -m shorts.social find)" >> "$GITHUB_OUTPUT"
 
