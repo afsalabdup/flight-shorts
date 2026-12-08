@@ -77,9 +77,17 @@ You can test the upload before approval: run the workflow by hand with *upload* 
 - **Pause:** **Actions → Post flight Short → ⋯ → Disable workflow**.
 - **See what's done:** `routes.json` records `status` (`todo` / `rendered` / `posted`), dates and YouTube video IDs.
 
+## Sounds Fake, But It's Real (Sunday)
+
+The **Post Sounds Fake Short** workflow (`.github/workflows/post-fake.yml`) posts a 35–40 second 2D cartoon every Sunday, going public at 7:30 PM IST. Each episode explains one surprising, verified fact with original cartoon characters, a narrator plus character voices (Kokoro), a ukulele-style soundtrack and comic sound effects, all made in code (Cairo).
+
+- Episodes are listed in `fake_episodes.json` (title, description, tags, status) and drawn by a module in `fake/episodes/` (the script lines, the scenes and the sound-effect cues).
+- Shared pieces: `fake/toon.py` (drawing kit, underwater set, octopus and fish characters), `fake/voice.py`, `fake/audio.py`, `fake/render.py`.
+- Preview one locally: `python -m fake.make 2` (needs `pip install pycairo` and the Fredoka font from `fonts/` installed).
+
 ## Facebook Page and Instagram
 
-The **Share to Facebook and Instagram** workflow (`.github/workflows/share-meta.yml`) runs at about 7:33 PM IST, Monday to Saturday, with backups at 8:03 PM and 8:43 PM. It takes the video that went up on YouTube that day (flight or Space Facts) and posts it as a Reel to the Facebook Page and the Instagram account, using the same title and description with `#shorts` removed, and also adds it as a Story on both (set the repository variable `META_STORIES` to `false` to turn Stories off). Instagram only allows Stories through the API for Business accounts. Each video is shared once only.
+The **Share to Facebook and Instagram** workflow (`.github/workflows/share-meta.yml`) runs at about 7:33 PM IST every day, with backups at 8:03 PM and 8:43 PM. It takes the video that went up on YouTube that day (flight or Space Facts) and posts it as a Reel to the Facebook Page and the Instagram account, using the same title and description with `#shorts` removed, and also adds it as a Story on both (set the repository variable `META_STORIES` to `false` to turn Stories off). Instagram only allows Stories through the API for Business accounts. Each video is shared once only.
 
 It needs three repository secrets:
 

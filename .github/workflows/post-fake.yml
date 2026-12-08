@@ -1,0 +1,85 @@
+name: Post Sounds Fake Short
+
+on:
+  schedule:
+    # GitHub may start scheduled runs late, or skip them when it's busy, so the job is
+    # scheduled three times (12:47 PM, 2:47 PM and 4:47 PM IST). The first run that starts
+    # makes and uploads the video; the later ones see it's done and stop straight away.
+    # The video still goes public at PUBLISH_TIME_IST (default 19:30).
+    - cron: "17 7 * * 0"
+    - cron: "17 9 * * 0"
+    - cron: "17 11 * * 0"
+
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode number to make (leave blank for the next one in the list)"
+        required: false
+      upload:
+        description: "Upload to YouTube? (true / false; blank uses the AUTO_UPLOAD variable)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-fake
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install ffmpeg and Cairo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fontconfig
+          mkdir -p ~/.local/share/fonts && cp fonts/*.ttf fonts/*.otf ~/.local/share/fonts/ && fc-cache -f
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt pycairo
+
+      - name: Restore voice model and planet textures
+        uses: actions/cache@v4
+        with:
+          path: .cache/space
+          key: space-v1-${{ hashFiles('space/bodies.py') }}
+          restore-keys: space-v1-
+
+      - name: Make the Short (and upload it)
+        env:
+          EPISODE: ${{ inputs.episode }}
+          AUTO_UPLOAD: ${{ inputs.upload || vars.AUTO_UPLOAD }}
+          PUBLISH_TIME_IST: ${{ vars.PUBLISH_TIME_IST || '19:30' }}
+          SYNTHETIC_MEDIA: ${{ vars.SYNTHETIC_MEDIA || 'false' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m fake.pipeline
+
+      - name: Keep the video for download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fake-${{ github.run_number }}
+          path: out/*.mp4
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Save progress to fake_episodes.json
+        run: |
+          git config user.name "flight-shorts bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fake_episodes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Sounds Fake progress: run ${{ github.run_number }}"
+            git pull --rebase
+            git push
+          fi

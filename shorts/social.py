@@ -22,7 +22,7 @@ def summary(text):
     if p:
         with open(p, "a", encoding="utf-8") as f: f.write(text + "\n")
 
-LISTS = [ROOT / "routes.json", ROOT / "space_episodes.json"]
+LISTS = [ROOT / "routes.json", ROOT / "space_episodes.json", ROOT / "fake_episodes.json"]
 
 
 def _load(p): return json.loads(p.read_text(encoding="utf-8"))
