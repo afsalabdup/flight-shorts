@@ -116,6 +116,8 @@ All on-screen text sits clear of the YouTube Shorts / Instagram Reels / Facebook
 - Routes are in `routes.json`. Set `flight_min` to the real scheduled flight time in minutes. If it is `null`, the time is estimated from distance: the video is still made, but it is **not uploaded automatically** (the run summary says so) until you set `flight_min`. To allow estimates anyway, add the variable `ALLOW_ESTIMATED_TIMES` = `true`.
 - To make a route again, set its `status` back to `todo`, or run the workflow with its number.
 
+> **Scheduled runs need the repo owner as the last editor of each workflow file.** GitHub runs a `schedule` on behalf of whoever last changed that workflow file, and silently skips it if that account isn't a member of the repo. If a workflow file is changed by someone else (or a bot), open it on GitHub, make a tiny edit (for example the `# owner:` line at the top) and commit it from the owner account.
+
 ## Space Facts series (Tuesday, Thursday, Saturday)
 
 A second workflow, **Post Space Facts Short** (`.github/workflows/post-space.yml`), posts a 30–40 second planet video on Tuesday, Thursday and Saturday, also going public at 7:30 PM IST. It uses the same YouTube secrets and the same `AUTO_UPLOAD` and `PUBLISH_TIME_IST` variables.
