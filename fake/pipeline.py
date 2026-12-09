@@ -10,13 +10,14 @@ import datetime as dt
 import os
 import sys
 
-from shorts.pipeline import IST, publish_at, summary
+from shorts.pipeline import IST, in_window, publish_at, summary
 
 from .common import ROOT, load_list as load_episodes, save_list as save_episodes
 from .make import make
 
 
 def main():
+    if not in_window({6}, "Sounds Fake"): return 0
     eps = load_episodes()
     want = (os.environ.get("EPISODE") or "").strip()
     today = dt.datetime.now(IST).date().isoformat()

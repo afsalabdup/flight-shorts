@@ -36,6 +36,9 @@ def todays_item():
         data = _load(p)
         for item in data:
             if item.get("posted_on") != today or not item.get("gh_run"): continue
+            pub = item.get("publish_at")
+            if pub and dt.datetime.now(dt.timezone.utc) < dt.datetime.strptime(pub, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc):
+                continue   # not public on YouTube yet
             stories = (os.environ.get("META_STORIES") or "true").strip().lower() != "false"
             missing_story = stories and not (item.get("fb_story_id") and item.get("ig_story_id")) and item.get("story_tries", 0) < 2
             if not item.get("shared_on") or missing_story:

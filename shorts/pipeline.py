@@ -23,6 +23,22 @@ def summary(text):
         with open(p, "a", encoding="utf-8") as f: f.write(text + "\n")
 
 
+def in_window(days, label):
+    """GitHub sometimes starts scheduled runs hours late. A late run that lands on the wrong day or
+    after the publish time does nothing. Manual runs (workflow_dispatch) always go ahead."""
+    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+        return True
+    now = dt.datetime.now(IST)
+    names = "Mon Tue Wed Thu Fri Sat Sun".split()
+    ok_day = now.weekday() in days
+    ok_time = dt.time(10, 30) <= now.time() <= dt.time(19, 0)
+    if ok_day and ok_time:
+        return True
+    summary(f"GitHub started this {label} run late ({names[now.weekday()]} {now:%H:%M} IST), outside its slot "
+            f"({'/'.join(names[d] for d in days)} 10:30-19:00 IST), so it did nothing.")
+    return False
+
+
 def publish_at():
     hhmm = (os.environ.get("PUBLISH_TIME_IST") or "").strip()
     if not hhmm: return None
@@ -34,6 +50,7 @@ def publish_at():
 
 
 def main():
+    if not in_window({0, 2, 4}, "flight"): return 0
     routes = load_routes()
     want = (os.environ.get("ROUTE") or "").strip()
     today = dt.datetime.now(IST).date().isoformat()
