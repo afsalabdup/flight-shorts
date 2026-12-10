@@ -30,7 +30,15 @@ def _save(p, data): p.write_text(json.dumps(data, ensure_ascii=False, indent=1) 
 
 
 def todays_item():
-    today = dt.datetime.now(IST).date().isoformat()
+    """Today's video first; otherwise catch up on yesterday's if sharing it failed."""
+    now = dt.datetime.now(IST).date()
+    for day in (now.isoformat(), (now - dt.timedelta(days=1)).isoformat()):
+        hit = _pending(day)
+        if hit[0]: return hit
+    return None, None, None
+
+
+def _pending(today):
     for p in LISTS:
         if not p.exists(): continue
         data = _load(p)
