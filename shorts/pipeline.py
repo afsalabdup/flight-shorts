@@ -26,7 +26,9 @@ def summary(text):
 def in_window(days, label):
     """GitHub sometimes starts scheduled runs hours late. A late run that lands on the wrong day or
     after the publish time does nothing. Manual runs (workflow_dispatch) always go ahead."""
-    if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+    # Only a run that names a specific route/episode skips this check. Timer-started runs
+    # (cron-job.org uses workflow_dispatch) and "Test run" clicks are checked like scheduled ones.
+    if (os.environ.get("ROUTE") or os.environ.get("EPISODE") or "").strip():
         return True
     now = dt.datetime.now(IST)
     names = "Mon Tue Wed Thu Fri Sat Sun".split()
@@ -34,7 +36,7 @@ def in_window(days, label):
     ok_time = dt.time(10, 30) <= now.time() <= dt.time(19, 0)
     if ok_day and ok_time:
         return True
-    summary(f"GitHub started this {label} run late ({names[now.weekday()]} {now:%H:%M} IST), outside its slot "
+    summary(f"This {label} run started ({names[now.weekday()]} {now:%H:%M} IST), outside its slot "
             f"({'/'.join(names[d] for d in days)} 10:30-19:00 IST), so it did nothing.")
     return False
 
