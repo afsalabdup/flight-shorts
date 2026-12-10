@@ -85,7 +85,7 @@ class FlatScene:
         yy, xx = np.mgrid[0:H, 0:W]
         vr = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.70)) ** 2)
         self.vignette = Image.fromarray((255 * np.clip(1.25 - vr * 0.75, 0, 1) ** 0.6).astype(np.uint8))
-        self.topg = vgrad(470 * SS, True, 210); self.botg = V.bottom_grad()
+        self.topg = vgrad(470 * SS, True, 150); self.botg = V.bottom_grad()
         self.fact_win = V.fact_window(7.6, 14.2)
         self.f_sub = font("Inter-SemiBold.otf", 34); self.f_city = font("Inter-Bold.otf", 40)
         self.f_code = font("Inter-SemiBold.otf", 26); self.f_label = font("Inter-SemiBold.otf", 30)

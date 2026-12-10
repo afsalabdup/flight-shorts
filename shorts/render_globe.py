@@ -93,7 +93,7 @@ class GlobeScene:
         self.plane = plane_sprite(84)
         sh = self.plane.split()[3].point(lambda a: a * 0.5)
         self.plane_shadow = Image.merge("RGBA", (Image.new("L", self.plane.size, 0),) * 3 + (sh,)).filter(ImageFilter.GaussianBlur(3 * SS))
-        self.topg = self._vgrad(470 * SS, True, 210); self.botg = V.bottom_grad()
+        self.topg = self._vgrad(470 * SS, True, 150); self.botg = V.bottom_grad()
         self.f_sub = font("Inter-SemiBold.otf", 31); self.f_city = font("Inter-Bold.otf", 40)
         self.f_code = font("Inter-SemiBold.otf", 26); self.f_label = font("Inter-SemiBold.otf", 27)
         self.f_hudk = font("Inter-SemiBold.otf", 22); self.f_hudv = font("InterDisplay-Black.otf", 46)

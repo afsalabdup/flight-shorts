@@ -101,16 +101,16 @@ def draw_fact(d, t, cfg, window):
 def draw_hud(d, f_key, f_val, vals, p, o_code, d_code, status):
     centers = (260, 540, 820)
     for cx, (k, v) in zip(centers, vals):
-        d.text((cx * SS, (HUD_Y - 40) * SS), k, font=f_key, fill=GOLD + (230,), anchor="mm")
-        d.text((cx * SS, (HUD_Y + 14) * SS), v, font=f_val, fill=(255, 255, 255, 255), anchor="mm")
+        d.text((cx * SS, (HUD_Y - 40) * SS), k, font=f_key, fill=GOLD + (240,), anchor="mm", stroke_width=4 * SS, stroke_fill=(0, 0, 0, 170))
+        d.text((cx * SS, (HUD_Y + 14) * SS), v, font=f_val, fill=(255, 255, 255, 255), anchor="mm", stroke_width=5 * SS, stroke_fill=(0, 0, 0, 190))
     bx0, bx1, by = 170 * SS, 910 * SS, BAR_Y * SS
     d.rounded_rectangle((bx0, by - 4 * SS, bx1, by + 4 * SS), radius=4 * SS, fill=(255, 255, 255, 60))
     d.rounded_rectangle((bx0, by - 4 * SS, bx0 + (bx1 - bx0) * p, by + 4 * SS), radius=4 * SS, fill=GOLD + (255,))
     px = bx0 + (bx1 - bx0) * p
     d.ellipse((px - 9 * SS, by - 9 * SS, px + 9 * SS, by + 9 * SS), fill=(255, 255, 255, 255))
-    d.text((bx0, by + 38 * SS), o_code, font=f_key, fill=(255, 255, 255, 200), anchor="lm")
-    d.text((bx1, by + 38 * SS), d_code, font=f_key, fill=(255, 255, 255, 200), anchor="rm")
-    d.text((W * SS / 2, by + 38 * SS), status, font=f_key, fill=(255, 255, 255, 230), anchor="mm")
+    d.text((bx0, by + 38 * SS), o_code, font=f_key, fill=(255, 255, 255, 200), anchor="lm", stroke_width=4 * SS, stroke_fill=(0, 0, 0, 170))
+    d.text((bx1, by + 38 * SS), d_code, font=f_key, fill=(255, 255, 255, 200), anchor="rm", stroke_width=4 * SS, stroke_fill=(0, 0, 0, 170))
+    d.text((W * SS / 2, by + 38 * SS), status, font=f_key, fill=(255, 255, 255, 230), anchor="mm", stroke_width=4 * SS, stroke_fill=(0, 0, 0, 170))
 
 
 # ---------------------------------------------------------------- audio variety
@@ -140,7 +140,8 @@ def bottom_grad():
     from PIL import Image
     h = 860
     y = np.arange(h) + (1920 - h)
-    a = np.clip((y - 1040) / 250, 0, 1) ** 1.2 * 228
+    # a soft shade, not a solid band: Meta treats solid bars at the top/bottom as a "bordered" video
+    a = np.clip((y - 1120) / 420, 0, 1) ** 1.4 * 150
     g = np.zeros((h * SS, W * SS, 4), np.uint8)
     g[..., 3] = np.repeat(a, SS)[:, None].astype(np.uint8); g[..., :3] = (4, 10, 22)
     return Image.fromarray(g, "RGBA")
