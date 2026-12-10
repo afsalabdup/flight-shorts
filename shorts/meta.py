@@ -66,7 +66,7 @@ def facebook_reel(page_id, token, mp4, description):
     return vid
 
 
-def instagram_reel(ig_user_id, token, mp4, caption):
+def _instagram_reel(ig_user_id, token, mp4, caption):
     c = _req(f"{GRAPH}/{ig_user_id}/media", token,
              data={"media_type": "REELS", "upload_type": "resumable", "caption": caption,
                    # cover frame: 1.5 s in, where the title/hook is on screen (frame 0 is a fade from black)
@@ -92,7 +92,7 @@ def facebook_story(page_id, token, mp4):
     return r.get("post_id") or vid
 
 
-def instagram_story(ig_user_id, token, mp4):
+def _instagram_story(ig_user_id, token, mp4):
     """Instagram only allows Stories through the API for Business accounts (not Creator)."""
     c = _req(f"{GRAPH}/{ig_user_id}/media", token, data={"media_type": "STORIES", "upload_type": "resumable"})
     cid = c["id"]
@@ -106,3 +106,19 @@ def instagram_story(ig_user_id, token, mp4):
     else:
         raise MetaError("Instagram took too long to process the story")
     return _req(f"{GRAPH}/{ig_user_id}/media_publish", token, data={"creation_id": cid})["id"]
+
+
+def _retry(fn, *a, tries=3):
+    """Instagram's upload server sometimes answers 'ProcessingFailedError' at random; a fresh try usually works."""
+    for k in range(tries):
+        try:
+            return fn(*a)
+        except MetaError as e:
+            if k == tries - 1 or "ProcessingFailed" not in str(e) and "processing failed" not in str(e).lower():
+                raise
+            print(f"  Instagram hiccup ({e}); retrying in 30 s", flush=True)
+            time.sleep(30)
+
+
+def instagram_reel(ig_user_id, token, mp4, caption): return _retry(_instagram_reel, ig_user_id, token, mp4, caption)
+def instagram_story(ig_user_id, token, mp4): return _retry(_instagram_story, ig_user_id, token, mp4)
