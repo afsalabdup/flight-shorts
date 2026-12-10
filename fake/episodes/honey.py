@@ -23,6 +23,8 @@ VOICES = {"E": ("am_puck", 1.25), "M": ([("bm_george", 0.6), ("am_onyx", 0.4)], 
 WHO_COLORS = {"E": "#ffb36b", "M": "#e9e2c9"}
 HILITE = ["honey", "tombs.", "thousands", "safe", "eat.", "water", "germs", "acidic,", "enzyme", "hydrogen", "peroxide.",
           "sealed,", "honey!", "pharaohs.", "fake,", "real!"]
+HOOK = [("THOUSANDS OF YEARS OLD", "#ffffff"), ("...AND STILL EDIBLE?!", "#ffe066")]
+HOOK_UNTIL = 1.8
 S = None
 T_WHY = T_TWIST = T_END = 0
 HONEY = hexc("#ffb81c"); HONEY_D = hexc("#e08a00"); FUR = hexc("#f4a65a"); FUR_D = hexc("#d9823a")

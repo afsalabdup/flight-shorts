@@ -41,10 +41,10 @@ def hook_lines(cfg, dur_s):
 
 def draw_hook(d, t, cfg, dur_s, end=2.9):
     if t > end + 0.4: return
-    a = smooth((t - 0.25) / 0.35) * (1 - smooth((t - end) / 0.35))
+    a = 1 - smooth((t - end) / 0.35)          # visible from the first frame
     if a <= 0: return
     A = int(255 * a)
-    k = 1 + 0.10 * (1 - smooth((t - 0.25) / 0.5))
+    k = 1 + 0.10 * (1 - smooth(t / 0.45))
     l1, l2 = hook_lines(cfg, dur_s)
     size = 76
     f = font("InterDisplay-Black.otf", size)

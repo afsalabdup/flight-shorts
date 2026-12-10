@@ -35,7 +35,7 @@ def narrate(ep, workdir):
     onnx, voices = model_files()
     k = Kokoro(str(onnx), str(voices))
     voice = 0.6 * k.get_voice_style("am_michael") + 0.4 * k.get_voice_style("am_onyx")
-    t = 0.5; segs = []
+    t = 0.15; segs = []
     for i, line in enumerate(ep["lines"]):
         scene, say, cap, pause, speed = line
         s, sr = k.create(say, voice=voice, speed=speed, lang="en-us")

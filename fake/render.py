@@ -45,10 +45,23 @@ def captions(c, t, S, mod):
 
 
 def badge(c, t):
-    a = T.smooth(t / 0.5); txt = "SOUNDS FAKE, BUT IT'S REAL"
+    a = 1.0; txt = "SOUNDS FAKE, BUT IT'S REAL"
     w = T.text_width(c, txt, 34) + 60
     T.rounded(c, 540 - w / 2, 165, w, 64, 32); T.fill_stroke(c, T.hexc("#ffe066"), 5, alpha=a)
     T.text(c, txt, 540, 197, 34, T.INK, alpha=a)
+
+
+def hook(c, t, mod):
+    """Big title on the first frames (and the cover): the episode's claim as a question."""
+    lines = getattr(mod, "HOOK", None)
+    end = getattr(mod, "HOOK_UNTIL", 1.8)
+    if not lines or t > end + 0.3: return
+    a = 1 - T.smooth((t - end) / 0.3); k = 1 + 0.12 * (1 - T.smooth(t / 0.4))
+    for i, (txt, col) in enumerate(lines):
+        size = 84
+        while size > 44 and T.text_width(c, txt, size) > 900: size -= 2
+        c.save(); c.translate(540, 330 + i * 98); c.scale(k, k)
+        T.text(c, txt, 0, 0, size, T.hexc(col), stroke=14, alpha=a); c.restore()
 
 
 def follow_card(c, t, S):
@@ -67,8 +80,8 @@ def frame(t, S, mod):
     for k, tc in enumerate(mod.transitions(S)):
         u = 1 - abs(t - tc) / 0.3
         if u > 0: T.bubble_wipe(c, T.smooth(u), k + 1)
-    badge(c, t); captions(c, t, S, mod); follow_card(c, t, S)
-    f = T.smooth(t / 0.3) * T.smooth((S.dur - t) / 0.5)
+    badge(c, t); hook(c, t, mod); captions(c, t, S, mod); follow_card(c, t, S)
+    f = T.smooth((S.dur - t) / 0.5)
     if f < 1: c.set_source_rgba(0, 0, 0, 1 - f); c.paint()
     return surf
 

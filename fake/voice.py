@@ -20,7 +20,7 @@ def trim(x, sr, thr=0.01):
     return x[max(0, i[0] - int(.03 * sr)):i[-1] + int(.08 * sr)] if len(i) else x
 
 
-def record(mod, workdir, start=1.7):
+def record(mod, workdir, start=0.2):
     from kokoro_onnx import Kokoro
     onnx, voices = model_files()
     k = Kokoro(str(onnx), str(voices))

@@ -352,8 +352,8 @@ def pair_panel(d, t, p):
 def hook(d, t):
     hend = E.segs[1]["start"] + 0.1
     if t > hend + 0.4: return
-    a = smooth((t - 0.15) / 0.35) * (1 - smooth((t - hend) / 0.35)); A = int(255 * a)
-    sc = 1 + 0.12 * (1 - smooth((t - 0.15) / 0.5))
+    a = 1 - smooth((t - hend) / 0.35); A = int(255 * a)          # on screen from the very first frame
+    sc = 1 + 0.10 * (1 - smooth(t / 0.45))
     lines = E.ep["hook"]
     f0 = fit_font(d, [x[0] for x in lines], "InterDisplay-Black.otf", 104, 800 * SS)
     size = f0.size / SS * sc
@@ -385,7 +385,7 @@ def end_card(d, t):
 
 
 def badge(d, t):
-    A = int(255 * smooth(t / 0.6))
+    A = 255
     txt = "SPACE FACTS"
     tw = d.textlength(txt, font=F_BADGE)
     x0 = W * SS / 2 - tw / 2 - 26 * SS; y0 = 190 * SS
@@ -409,7 +409,7 @@ def frame(t):
         (bars_panel if p["type"] == "bars" else pair_panel)(d, t, p)
     caption(d, t); end_card(d, t)
     base.alpha_composite(ov.resize((W, H), Image.LANCZOS))
-    f = smooth(t / 0.4) * smooth((E.dur - t) / 0.6)
+    f = smooth((E.dur - t) / 0.6)   # no fade-in: frame 1 is the full picture (also the cover)
     arr = np.asarray(base.convert("RGB"))
     if f < 0.999: arr = (arr.astype(np.float32) * f).astype(np.uint8)
     return arr

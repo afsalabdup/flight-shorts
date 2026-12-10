@@ -137,6 +137,7 @@ def mix(n, mod, S, workdir):
     music = kit.take()
     for tc in mod.transitions(S):
         kit.put(kit.bubbles(0.6), tc - 0.3, 0.3); kit.put(kit.whoosh(0.6), tc - 0.3, 0.25)
+    kit.put(kit.whoosh(0.5), 0.0, 0.3); kit.put(kit.pop(1100), 0.05, 0.25)   # opening hit
     mod.sfx(S, kit)
     sfx = kit.take()
     vo = np.zeros(kit.N)

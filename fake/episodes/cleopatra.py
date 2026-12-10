@@ -23,6 +23,8 @@ VOICES = {"Q": ([("af_bella", 0.6), ("af_nicole", 0.4)], 1.12), "A": ("am_puck",
 WHO_COLORS = {"Q": "#7fd4ff"}
 HILITE = ["cleopatra", "moon", "landing...", "great", "pyramid.", "really?!", "2560", "bc.", "half", "thousand", "two",
           "years.", "ancient", "history.", "old!", "long", "time.", "fake,", "real!"]
+HOOK = [("CLEOPATRA vs", "#ffffff"), ("THE MOON LANDING?!", "#ffe066")]
+HOOK_UNTIL = 1.3
 S = None
 T_WHY = T_TWIST = T_END = 0
 SKIN = hexc("#c98b5e"); HAIR = hexc("#1f1a2e"); GOLD = hexc("#ffcc33"); TEAL = hexc("#2bb3c0")

@@ -26,6 +26,8 @@ WHO_COLORS = {"D": "#ffb02e", "O": "#ff7eb0"}
 HILITE = ["three", "hearts?", "three?!", "gills.", "whole", "body.", "blue.", "copper", "iron", "cold", "swims,", "stops",
           "cardio.", "crawl.", "hearts...", "fake,", "real!"]
 sea = Sea()
+HOOK = [("AN OCTOPUS HAS", "#ffffff"), ("3 HEARTS?!", "#ffe066")]
+HOOK_UNTIL = 1.6
 S = None
 T_FACT = T_BLUE = T_TWIST = T_END = 0
 
@@ -70,7 +72,7 @@ def scene_hook(c, t):
         u = (t - b) / 1.6
         if 0 <= u <= 1:
             a = 1 - smooth((u - 0.6) / 0.4)
-            hx, hy = 600 + i * 120, 600 - 160 * smooth(u)
+            hx, hy = 600 + i * 120, 640 - 120 * smooth(u)
             heart_path(c, hx, hy, 46 * ease_out_back(min(1, u * 4))); fill_stroke(c, hexc("#ff4d6d"), 5, alpha=a)
             text(c, "THUMP", hx, hy - 75, 34, (1, 1, 1, 1), stroke=8, alpha=a)
     # counting hearts during the narrator line

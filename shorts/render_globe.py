@@ -313,7 +313,7 @@ class GlobeScene:
             ov.alpha_composite(ps, (int(pp[0] - ps.width / 2), int(pp[1] - ps.height / 2)))
 
         ov.alpha_composite(self.topg, (0, 0))
-        ta = int(255 * smooth(t / 0.8))
+        ta = 255
         d.text((W * SS / 2, V.TITLE_Y * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
         self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.1)
         V.draw_hook(d, t, cfg, DUR)
@@ -347,7 +347,7 @@ class GlobeScene:
 
         ov = ov.resize((W, H), Image.LANCZOS)
         base.alpha_composite(ov)
-        f = smooth(t / 0.5) * smooth((DUR - t) / 0.6)
+        f = smooth((DUR - t) / 0.6)
         arr = np.asarray(base.convert("RGB"))
         if f < 0.999: arr = (arr.astype(np.float32) * f).astype(np.uint8)
         return arr

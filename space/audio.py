@@ -119,7 +119,7 @@ def mix(ep, script, workdir):
         return (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2.01 * f * tt)) * np.exp(-tt * 4) * np.minimum(tt / 0.005, 1)
 
     put(impact(), 0.25, 0.45)
-    put(whoosh(1.1), 0.0, 0.10)
+    put(whoosh(0.7), 0.0, 0.16)             # opening hit so the first second isn't quiet
     for sc in scenes:
         put(whoosh(0.9), first(sc)["start"] - 0.7, 0.07, pan=-0.3)
     for i, at in enumerate(panel_events(ep, script) + [first("end")["start"] - 0.2]):

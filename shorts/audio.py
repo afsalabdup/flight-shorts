@@ -56,8 +56,11 @@ def write_announcements(cfg, timeline, workdir):
     feet = spoken_feet(cfg["cruise_ft"])
     tm = spoken_time(cfg["flight_min"])
     voices = []
-    speak_fit("crew", ["Cabin crew, arm doors and cross check."], workdir / "v1.wav", 3.5)
-    voices.append(["v1.wav", 0.9])
+    # spoken hook right at the start (the first second decides whether people keep watching)
+    orig = cfg["orig"]["name"]; secs = {"flat": "twenty four", "globe": "thirty"}.get(timeline.get("kind"), "thirty")
+    speak_fit("crew", [f"Welcome aboard! {orig} to {dest}, in just {secs} seconds. Buckle up!",
+                       f"{orig} to {dest}, in {secs} seconds. Buckle up!", "Welcome aboard. Buckle up!"], workdir / "v1.wav", 4.4)
+    voices.append(["v1.wav", 0.45])
     hello = V.greeting(cfg)
     cap = [f"{hello}, this is your captain speaking. We are now cruising at {feet} feet, "
            f"with a flight time to {dest} of about {tm}.",
@@ -78,9 +81,9 @@ def write_announcements(cfg, timeline, workdir):
 
 def timeline_for(kind, pole_t=None):
     if kind == "flat":
-        return dict(dur=24.0, touchdown=19.0, chimes=[0.1, 5.2, 14.7], captain_max=8.5,
+        return dict(kind="flat", dur=24.0, touchdown=19.0, chimes=[0.02, 5.2, 14.7], captain_max=8.5,
                     descent_at=15.3, descent_max=3.9, welcome_at=21.2, welcome_max=2.6)
-    tl = dict(dur=30.0, touchdown=25.0, chimes=[0.1, 5.2, 19.6], captain_max=12.5,
+    tl = dict(kind="globe", dur=30.0, touchdown=25.0, chimes=[0.02, 5.2, 19.6], captain_max=12.5,
               descent_at=20.2, descent_max=4.3, welcome_at=26.0, welcome_max=3.0)
     if pole_t is not None:
         cap_max = (pole_t - 1.5) - 5.9 - 0.2

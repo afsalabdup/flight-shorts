@@ -219,7 +219,7 @@ class FlatScene:
         ov.alpha_composite(sh, (int(pp[0] - sh.width / 2 + so), int(pp[1] - sh.height / 2 + so)))
         ov.alpha_composite(ps, (int(pp[0] - ps.width / 2), int(pp[1] - ps.height / 2)))
 
-        ta = int(255 * smooth(t / 0.8))
+        ta = 255
         ov.alpha_composite(self.topg, (0, 0))
         d.text((W * SS / 2, V.TITLE_Y * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
         self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.12)
@@ -251,7 +251,7 @@ class FlatScene:
 
         ov = ov.resize((W, H), Image.LANCZOS)
         img = img.convert("RGBA"); img.alpha_composite(ov)
-        fade = smooth(t / 0.5) * smooth((DUR - t) / 0.6)
+        fade = smooth((DUR - t) / 0.6)
         arr = np.asarray(img.convert("RGB"))
         if fade < 0.999: arr = (arr.astype(np.float32) * fade).astype(np.uint8)
         return arr
