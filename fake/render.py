@@ -76,7 +76,12 @@ def follow_card(c, t, S):
 
 def frame(t, S, mod):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(surf)
-    mod.draw(c, t, S)
+    z = 1 + 0.28 * (1 - T.smooth(t / 1.3))          # opening punch-in: bigger characters on the cover
+    if z > 1.001:
+        c.save(); c.translate(540, 980); c.scale(z, z); c.translate(-540, -980)
+        mod.draw(c, t, S); c.restore()
+    else:
+        mod.draw(c, t, S)
     for k, tc in enumerate(mod.transitions(S)):
         u = 1 - abs(t - tc) / 0.3
         if u > 0: T.bubble_wipe(c, T.smooth(u), k + 1)

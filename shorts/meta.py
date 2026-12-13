@@ -69,8 +69,8 @@ def facebook_reel(page_id, token, mp4, description):
 def _instagram_reel(ig_user_id, token, mp4, caption):
     c = _req(f"{GRAPH}/{ig_user_id}/media", token,
              data={"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                   # cover frame: 1.5 s in, where the title/hook is on screen (frame 0 is a fade from black)
-                   "thumb_offset": str(int(float(os.environ.get("IG_COVER_SECONDS", "1.5")) * 1000))})
+                   # cover frame: 0.4 s in, the hook title is on screen in every series
+                   "thumb_offset": str(int(float(os.environ.get("IG_COVER_SECONDS", "0.4")) * 1000))})
     cid = c["id"]
     _upload(f"https://rupload.facebook.com/ig-api-upload/{API}/{cid}", token, mp4)
     for _ in range(90):   # Instagram has to process the video before it can be published

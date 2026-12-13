@@ -24,6 +24,8 @@ VOICES = {"B": ("am_puck", 1.3), "P": ([("bm_lewis", 0.6), ("bm_george", 0.4)], 
 WHO_COLORS = {"B": "#ffe14d", "P": "#b9a6ff"}
 HILITE = ["radioactive.", "excuse", "me?!", "potassium.", "potassium-40.", "potassium-40", "radioactive", "harmless.",
           "banana", "equivalent", "dose.", "twist.", "too.", "too?!", "relax,", "banana.", "fake,", "real!"]
+HOOK = [("BANANAS ARE", "#ffffff"), ("RADIOACTIVE?!", "#ffe066")]
+HOOK_UNTIL = 1.3
 S = None
 T_WHY = T_TWIST = T_END = 0
 YEL = hexc("#ffe14d"); YEL_D = hexc("#f2b705"); OWL = hexc("#8e7cc3"); OWL_D = hexc("#6b5aa6")
