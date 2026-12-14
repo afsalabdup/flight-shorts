@@ -254,7 +254,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
    - Fix: frame 1 = zoomed-out view of the whole route, final stats, and a question hook.
    - Rotating "guess" formats to drive comments, with the answer revealed in the video: how many countries the flight crosses (countries light up one by one), guess the flight time (clock hidden until landing), where is this flight going (destination hidden until the last ~3 s), which country takes longest to fly over.
    - Country formats need a public-domain country-boundary dataset in the renderer. The bot can't post or pin an answer comment: the YouTube scope is upload-only.
-   - Afsal had a popular older video titled "Can you guess how many countries this flight goes through" — the model for this.
+   - Model: a flight video Afsal posted about a year earlier, titled along the lines of "Can you guess how many countries this flight goes through".
 5b. **Space end card says "Follow ScienceTech2020"**, which looks odd on the Daily Videos Facebook/Instagram accounts. Option: a neutral "Follow for more" (needs a re-render).
 5c. **Grow Facebook/Instagram by hand:** share the best Reels (Saturn, Octopus, Kochi flights) to personal Facebook, WhatsApp status and aviation / Kerala travel groups.
 6. Optional:
