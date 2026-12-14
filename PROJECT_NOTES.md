@@ -1,6 +1,6 @@
 # Flight Shorts / ScienceTech2020: project notes
 
-Hand-over notes for continuing this project in a new chat. Last updated **13 Dec 2026**.
+Hand-over notes for continuing this project in a new chat. Last updated **14 Dec 2026**.
 
 - **Owner:** Afsal (GitHub `afsalabdup`)
 - **YouTube channel:** **ScienceTech2020**
@@ -79,7 +79,10 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 
 - **Secrets:**
   - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: Google OAuth with scope `youtube.upload`. The consent screen is in production and the audit form has been submitted.
-  - `META_PAGE_ID`, `META_IG_USER_ID`, `META_PAGE_TOKEN`: a long-lived Page token from the Meta app **"Daily Videos Poster"**, which was switched to **Live (Published) on 14 Dec 2026**. Before that, posts were visible only to app admins. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management`.
+  - `META_PAGE_ID`, `META_IG_USER_ID`, `META_PAGE_TOKEN`: a long-lived Page token from the Meta app **"Daily Videos Poster"**, which was switched to **Live (Published) on 14 Dec 2026**. Before that, posts were visible only to app admins.
+    - App ID `1913392046485987`. Display name was mistyped "Daily Videos Poste"; corrected to "Daily Videos Poster" on 14 Dec (only shows in the developer dashboard).
+    - App settings → Basic: privacy URL `…/flight-shorts/privacy.html`, terms URL `…/flight-shorts/terms.html`, data deletion instructions URL = the privacy page, category set, 1024 px "Daily Videos" icon uploaded.
+    - Live mode works without App Review because the token's user is the app admin posting to their own Page and Instagram account. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management`.
 - **Variables:**
   - `AUTO_UPLOAD=true`
   - Optional: `PUBLISH_TIME_IST` (default 19:30), `SYNTHETIC_MEDIA` (default false), `META_STORIES` (default true), `ALLOW_ESTIMATED_TIMES`.
@@ -196,7 +199,9 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - If the pop-up loops, use the token already in the box, or choose "Edit settings".
 - **Instagram uploads randomly fail** with `ProcessingFailedError`. The job now retries, but occasionally a manual re-run of the share job is still needed.
 - **The share job posts one video per run.** If two videos go out the same day (as happened 10 Dec), the extra ones need extra runs: GitHub backups or a manual run.
-- **Meta app published (Live) on 14 Dec 2026.** In Development mode, API posts were visible only to app admins, which explains the near-zero Facebook/Instagram views from 8–13 Dec.
+- **Meta app published (Live) on 14 Dec 2026.** In Development mode, API posts were visible only to app admins, which explains the near-zero Facebook views from 8–13 Dec (Instagram had a few views, so its low numbers are more likely the new-account slow start). Posts from 8–13 Dec became visible after the switch but won't get the first-day recommendation push; that week's Stories have expired.
+  - **To check:** a non-admin account (friend's phone) should see the Reels from 14 Dec on. Compare Reel views (not Story views; Stories only reach followers) after 3–4 days.
+  - **Still to fill if empty:** the data deletion URL box (it showed empty after publishing).
 - **YouTube scope is upload-only.** The app can't edit videos after upload, such as their publish time or thumbnail. That would need the `youtube` scope and re-consent.
 - **YouTube auto-picks Short thumbnails.** Custom thumbnails aren't supported for Shorts through the API; frame 1 now carries the hook.
 - **Old posts:**
@@ -244,6 +249,14 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
    - The hook must name the subject, and the key object must be visible on frame 1.
 4. **Analytics review after 1–2 weeks:** "Viewed vs. swiped away", average view duration and subscribers per series. Then double down on the best series.
 5. **Loop-friendly endings**, so the last frame flows back into the first.
+5a. **Flight cover / frame-1 fix and interactive formats (proposed 13 Dec, awaiting Afsal's go-ahead).**
+   - Cover problem (seen on a still of #14): frame 1 is zoomed in on the origin, so the map is empty texture with no visible route or destination; HUD shows "0 km / 0 ft / 0h 00m"; the hook ("DUBAI-BOUND / BUCKLE UP") is a statement, not a question.
+   - Fix: frame 1 = zoomed-out view of the whole route, final stats, and a question hook.
+   - Rotating "guess" formats to drive comments, with the answer revealed in the video: how many countries the flight crosses (countries light up one by one), guess the flight time (clock hidden until landing), where is this flight going (destination hidden until the last ~3 s), which country takes longest to fly over.
+   - Country formats need a public-domain country-boundary dataset in the renderer. The bot can't post or pin an answer comment: the YouTube scope is upload-only.
+   - Afsal had a popular older video titled "Can you guess how many countries this flight goes through" — the model for this.
+5b. **Space end card says "Follow ScienceTech2020"**, which looks odd on the Daily Videos Facebook/Instagram accounts. Option: a neutral "Follow for more" (needs a re-render).
+5c. **Grow Facebook/Instagram by hand:** share the best Reels (Saturn, Octopus, Kochi flights) to personal Facebook, WhatsApp status and aviation / Kerala travel groups.
 6. Optional:
    - Set a Facebook Reel cover (only if the covers look black).
 7. **Channel housekeeping (Afsal):**
