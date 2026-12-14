@@ -79,7 +79,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 
 - **Secrets:**
   - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: Google OAuth with scope `youtube.upload`. The consent screen is in production and the audit form has been submitted.
-  - `META_PAGE_ID`, `META_IG_USER_ID`, `META_PAGE_TOKEN`: a long-lived Page token from the Meta app **"Daily Videos Poster"**, which is in Development mode. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management`.
+  - `META_PAGE_ID`, `META_IG_USER_ID`, `META_PAGE_TOKEN`: a long-lived Page token from the Meta app **"Daily Videos Poster"**, which was switched to **Live (Published) on 14 Dec 2026**. Before that, posts were visible only to app admins. Permissions: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management`.
 - **Variables:**
   - `AUTO_UPLOAD=true`
   - Optional: `PUBLISH_TIME_IST` (default 19:30), `SYNTHETIC_MEDIA` (default false), `META_STORIES` (default true), `ALLOW_ESTIMATED_TIMES`.
@@ -196,7 +196,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - If the pop-up loops, use the token already in the box, or choose "Edit settings".
 - **Instagram uploads randomly fail** with `ProcessingFailedError`. The job now retries, but occasionally a manual re-run of the share job is still needed.
 - **The share job posts one video per run.** If two videos go out the same day (as happened 10 Dec), the extra ones need extra runs: GitHub backups or a manual run.
-- **Development-mode visibility not confirmed.** It hasn't been checked whether people other than the admin can see the Facebook posts. If not, switch the app to Live.
+- **Meta app published (Live) on 14 Dec 2026.** In Development mode, API posts were visible only to app admins, which explains the near-zero Facebook/Instagram views from 8–13 Dec.
 - **YouTube scope is upload-only.** The app can't edit videos after upload, such as their publish time or thumbnail. That would need the `youtube` scope and re-consent.
 - **YouTube auto-picks Short thumbnails.** Custom thumbnails aren't supported for Shorts through the API; frame 1 now carries the hook.
 - **Old posts:**
@@ -246,7 +246,6 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 5. **Loop-friendly endings**, so the last frame flows back into the first.
 6. Optional:
    - Set a Facebook Reel cover (only if the covers look black).
-   - Switch the Meta app to Live if posts aren't public.
 7. **Channel housekeeping (Afsal):**
    - Create one playlist per series.
    - Channel description, for example: "Science, space and technology in 60 seconds… new Short every day at 7:30 PM IST".
