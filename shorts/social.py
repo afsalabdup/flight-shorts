@@ -54,15 +54,34 @@ def _pending(today):
     return None, None, None
 
 
+META_MAX_TAGS = 5          # Instagram recommends 3-5 specific hashtags
+META_DROP_TAGS = {"#shorts", "#sciencetech2020"}   # YouTube-only: the Meta accounts are "Daily Videos"
+
+
+def _meta_tags(tags):
+    """Keep the most specific tags: drop YouTube-only ones and 3-letter airport codes (#COK)."""
+    keep = []
+    for t in tags:
+        if t.lower() in META_DROP_TAGS or re.fullmatch(r"#[A-Z]{3}", t): continue
+        if t.lower() not in [k.lower() for k in keep]: keep.append(t)
+    return keep[:META_MAX_TAGS]
+
+
 def clean_caption(title, description):
-    """YouTube-only bits (#shorts) out, keep the rest. Instagram allows at most 30 hashtags."""
-    t = re.sub(r"\s*#shorts\b", "", title, flags=re.I).strip()
-    d = re.sub(r"(?<!\w)#shorts\b\s*", "", description, flags=re.I).strip()
-    tags = re.findall(r"#\w+", d)
-    for extra in tags[30:]:
-        d = d.replace(extra, "", 1)
+    """Native-looking caption for Facebook and Instagram: no #shorts, no YouTube channel tag,
+    no '| COK → DMM Flight Route' title padding, and at most 5 specific hashtags."""
+    t = re.sub(r"(?<!\w)#\w+", "", title).strip()
+    t = t.split(" | ")[0].strip()
+    d = description.strip()
+    tags = re.findall(r"(?<!\w)#\w+", d)
+    d = re.sub(r"(?<!\w)#\w+", "", d)
+    d = "\n".join(line.rstrip() for line in d.splitlines()).strip()
+    d = re.sub(r"\n{3,}", "\n\n", d)
     if t and t.lower() not in d.lower():
         d = f"{t}\n\n{d}"
+    keep = _meta_tags(tags)
+    if keep:
+        d = f"{d}\n\n{' '.join(keep)}"
     return d.strip()
 
 

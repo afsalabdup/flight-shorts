@@ -176,6 +176,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 - **Synthesized music and sound** (choir, ukulele, cabin noise). No copyright claims, and every episode varies.
 - **Variety against YouTube's "inauthentic / mass-produced content" rule.** Each flight gets a rotating hook, a destination fact, voice pairing, chime and engine sound. Space varies the planet, chords and panels. Each cartoon is its own story.
 - **Strong first second.** No fade from black; the hook text is on frame 1; voice starts within 0.15–0.5 s; an opening sound hit. Flights open with a spoken crew line: "Welcome aboard! X to Y, in just N seconds. Buckle up!". Cartoons open with a punch-in zoom. Frame 1 also becomes the cover.
+- **Native-looking Meta captions (from 14 Dec).** `social.clean_caption` drops `#shorts`, `#ScienceTech2020`, airport-code tags and the "| XXX → YYY Flight Route" title padding, and keeps at most 5 hashtags. YouTube captions are unchanged.
 - **No dark top or bottom bands in flight videos.** Meta flagged the old solid bands as a "bordered layout", which limits reach. The video now uses soft shades and outlined HUD text.
 - **Safe zones for Shorts, Reels and Facebook Reels.**
   - Bottom ~380 px: keep text above y=1540.
