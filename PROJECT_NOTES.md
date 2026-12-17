@@ -90,8 +90,8 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 
 ### Instagram comment replies (from 17 Dec 2026)
 
-- `shorts/replies.py` + workflow `reply-comments.yml` (every 20 min, 7:30 AM to 1:10 AM IST; Afsal adds the workflow file himself). Claude (`claude-opus-5-5`, effort low) replies to new comments on @daily_video5 in the commenter's language, using the queue item's share text and quiz answer; leaves negative / religious / political / advice / business comments for Afsal ("For Afsal to answer" in the run summary); ignores spam.
-- Needs `META_PAGE_TOKEN` regenerated with `instagram_manage_comments` added (7 permissions; tick both Pages and both IG accounts), plus secret `ANTHROPIC_API_KEY`.
+- `shorts/replies.py` + workflow `reply-comments.yml` (every 20 min, 7:30 AM to 1:10 AM IST; Afsal adds the workflow file himself). Replies to new comments on @daily_video5 with rotating fixed templates (free; Afsal chose no paid Claude API on 17 Dec): right / wrong quiz guesses name the answer, "What would you do?" answers and friendly comments get thanks. Word rules leave religious / political / negative words, questions, long or non-English-script comments for Afsal ("For Afsal to answer" in the run summary) and ignore spam.
+- Needs `META_PAGE_TOKEN` regenerated with `instagram_manage_comments` added (7 permissions; tick both Pages and both IG accounts). No other secret.
 - Variable `REPLY_MODE`: `draft` (default, posts nothing, only lists drafts) or `live`. Limits: 15 a run, 80 a day, comments under 48 h old on posts under 21 days old. State (comment ids only) in the Actions cache under `.reply-state/`.
 - Same code in stickonomics (`stick/replies.py`).
 
