@@ -88,6 +88,13 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - Optional: `PUBLISH_TIME_IST` (default 19:30), `SYNTHETIC_MEDIA` (default false), `META_STORIES` (default true), `ALLOW_ESTIMATED_TIMES`.
 - **Never** paste tokens into chat. They go only into GitHub Secrets or cron-job.org headers.
 
+### Instagram comment replies (from 17 Dec 2026)
+
+- `shorts/replies.py` + workflow `reply-comments.yml` (every 20 min, 7:30 AM to 1:10 AM IST; Afsal adds the workflow file himself). Claude (`claude-opus-5-5`, effort low) replies to new comments on @daily_video5 in the commenter's language, using the queue item's share text and quiz answer; leaves negative / religious / political / advice / business comments for Afsal ("For Afsal to answer" in the run summary); ignores spam.
+- Needs `META_PAGE_TOKEN` regenerated with `instagram_manage_comments` added (7 permissions; tick both Pages and both IG accounts), plus secret `ANTHROPIC_API_KEY`.
+- Variable `REPLY_MODE`: `draft` (default, posts nothing, only lists drafts) or `live`. Limits: 15 a run, 80 a day, comments under 48 h old on posts under 21 days old. State (comment ids only) in the Actions cache under `.reply-state/`.
+- Same code in stickonomics (`stick/replies.py`).
+
 ### One-off specials (from 17 Dec 2026)
 
 - A special is an item in `fake_episodes.json` with `"special": true`, `"status": "special"`, `"mp4": "specials/<file>.mp4"` (stored in the repo), `posted_on` = the day to share, `publish_at` = earliest share time (UTC), and `share_title` / `share_text`.
