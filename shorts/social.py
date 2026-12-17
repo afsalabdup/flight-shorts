@@ -129,7 +129,9 @@ def main():
     if not (page and token):
         summary("Facebook/Instagram secrets aren't set yet, so nothing was shared."); return 0
     from .meta import facebook_reel, instagram_reel
-    mp4 = next(Path(sys.argv[2]).rglob("*.mp4"))
+    # A one-off special (item has "mp4") is stored in the repo; its gh_run only points at an older run so the
+    # workflow's download step has an artifact to fetch (the workflow file itself must not be edited).
+    mp4 = (ROOT / item["mp4"]) if item.get("mp4") else next(Path(sys.argv[2]).rglob("*.mp4"))
     cap = clean_caption(item.get("share_title", ""), item.get("share_text", ""))
     lines = [f"## Shared: {item.get('share_title', mp4.name)}"]
     errors = []

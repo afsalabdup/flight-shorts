@@ -1,6 +1,6 @@
 # Flight Shorts / ScienceTech2020: project notes
 
-Hand-over notes for continuing this project in a new chat. Last updated **14 Dec 2026**.
+Hand-over notes for continuing this project in a new chat. Last updated **17 Dec 2026**.
 
 - **Owner:** Afsal (GitHub `afsalabdup`)
 - **YouTube channel:** **ScienceTech2020**
@@ -87,6 +87,13 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - `AUTO_UPLOAD=true`
   - Optional: `PUBLISH_TIME_IST` (default 19:30), `SYNTHETIC_MEDIA` (default false), `META_STORIES` (default true), `ALLOW_ESTIMATED_TIMES`.
 - **Never** paste tokens into chat. They go only into GitHub Secrets or cron-job.org headers.
+
+### One-off specials (from 17 Dec 2026)
+
+- A special is an item in `fake_episodes.json` with `"special": true`, `"status": "special"`, `"mp4": "specials/<file>.mp4"` (stored in the repo), `posted_on` = the day to share, `publish_at` = earliest share time (UTC), and `share_title` / `share_text`.
+- It goes to **Facebook and Instagram only** (no YouTube). `gh_run` just points at a recent run that still has an artifact (30-day retention), because `share-meta.yml` always downloads one; `social.post` then uses the repo `mp4` instead.
+- The share job's normal runs (19:33–20:43 IST) skip it while `publish_at` is in the future, so it needs a **one-off cron-job.org run of the Share workflow after `publish_at`**. If that fails, the next day's 19:35 run catches it up.
+- **Current special:** #900 "2027: a new me!!" cat Reel (`specials/cat_2027_new_me.mp4`, made by `specials/cat2027.py`): **31 Dec 2026 at 9 PM IST** (`publish_at` 20:55 IST) on Daily Videos + @daily_video5. Needs the one-off cron-job.org timer at 21:00 IST on 31 Dec.
 
 ---
 
