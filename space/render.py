@@ -205,6 +205,10 @@ def render_scene(t):
             side = np.clip(np.sum(C * S, -1) / (np.linalg.norm(C, axis=-1) + 1e-9) * 1.2 + 0.4, 0, 1)
             halo = np.exp(-out * 45)[..., None] * np.array(atmo) * 0.45 * side[..., None]
             img = img + np.where(hit[..., None], 0, halo)
+    hide = quiz_hide(t)
+    if hide > 0:   # "guess the planet": a dark silhouette with a thin rim until the reveal
+        rim = np.clip(1 - view, 0, 1) ** 3
+        pcol = pcol * (1 - 0.97 * hide) + (np.array([120, 170, 255]) * rim[..., None]) * 0.8 * hide
     pa = np.where(hit, edge_a, 0.0)[..., None]
     img = img * (1 - pa) + pcol * pa
 
@@ -217,11 +221,16 @@ def render_scene(t):
         a2 = Ss @ Ss; b2 = Prs @ Ss; c2 = np.sum(Prs * Prs, -1) - 1
         d2 = b2 * b2 - a2 * c2
         shadowed = (d2 > 0) & ((-b2 - np.sqrt(np.maximum(d2, 0))) / a2 > 0)
-        rc = rcol * (np.where(shadowed, 0.06, 1.0) * (0.55 + 0.6 * abs(S[2])))[..., None]
+        rc = rcol * (1 - 0.95 * hide) * (np.where(shadowed, 0.06, 1.0) * (0.55 + 0.6 * abs(S[2])))[..., None]
         front = (tr > 0) & ((~hit) | (tr < tp))
         ra = np.where(front, rop, 0.0)[..., None]
         img = img * (1 - ra) + rc * ra
     return img
+
+
+def quiz_hide(t):
+    q = E.script.get("quiz")
+    return 0.0 if not q else 1 - smooth((t - q["reveal"] + 0.1) / 0.6)
 
 
 # ---------------------------------------------------------------- overlay
@@ -384,9 +393,36 @@ def end_card(d, t):
     d.text((W * SS / 2 - 10 * SS, y0 + 160 * SS), "Comment below  ·  Follow ScienceTech2020", font=F_SM, fill=GOLD + (A,), anchor="mm")
 
 
+def quiz_overlay(d, t):
+    q = E.script.get("quiz")
+    if not q: return
+    t0, ca, n, tr = q["start"], q["count_at"], q["count"], q["reveal"]
+    if t < t0 - 0.1 or t > tr + 2.0: return
+    a = smooth((t - t0 + 0.1) / 0.3) * (1 - smooth((t - tr) / 0.25)); A = int(255 * a)
+    if a > 0:
+        f = font("InterDisplay-Black.otf", 100)
+        d.text((W * SS / 2, 1230 * SS), "GUESS THE", font=f, fill=WHITE + (A,), anchor="mm", stroke_width=7 * SS, stroke_fill=(0, 0, 0, A))
+        d.text((W * SS / 2, 1350 * SS), "PLANET", font=f, fill=GOLD + (A,), anchor="mm", stroke_width=7 * SS, stroke_fill=(0, 0, 0, A))
+        k = smooth((t - t0 - 0.4) / 0.3)
+        d.text((W * SS / 2, 1470 * SS), "Comment your guess!", font=F_CAP2, fill=(255, 255, 255, int(A * k)), anchor="mm",
+               stroke_width=5 * SS, stroke_fill=(0, 0, 0, int(A * k)))
+    if ca <= t < tr:
+        u = t - ca; dn = n - int(u)
+        if dn >= 1:
+            fr = u % 1; kc = 0.6 + 0.4 * smooth(fr / 0.2); ac = int(255 * (1 - smooth((fr - 0.75) / 0.25)))
+            r = 130 * kc; cx, cy = W / 2, 760
+            d.ellipse(((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS), fill=(6, 10, 24, int(ac * 0.8)), outline=GOLD + (ac,), width=5 * SS)
+            d.text((cx * SS, (cy + 4) * SS), str(dn), font=font("InterDisplay-Black.otf", 170 * kc), fill=WHITE + (ac,), anchor="mm")
+    if t >= tr:
+        ks = 0.7 + 0.3 * smooth((t - tr) / 0.25); al = int(255 * smooth((t - tr) / 0.2) * (1 - smooth((t - tr - 1.6) / 0.4)))
+        f = font("InterDisplay-Black.otf", 110 * ks)
+        d.text((W * SS / 2, 760 * SS), f"IT'S {q['answer']}!", font=f, fill=GOLD + (al,), anchor="mm", stroke_width=8 * SS, stroke_fill=(0, 0, 0, al))
+
+
 def badge(d, t):
     A = 255
-    txt = "SPACE FACTS"
+    q = E.script.get("quiz")
+    txt = "GUESS THE PLANET" if q and t < q["reveal"] else "SPACE FACTS"
     tw = d.textlength(txt, font=F_BADGE)
     x0 = W * SS / 2 - tw / 2 - 26 * SS; y0 = 190 * SS
     d.rounded_rectangle((x0, y0, x0 + tw + 52 * SS, y0 + 58 * SS), radius=29 * SS, fill=GOLD + (A,))
@@ -407,7 +443,7 @@ def frame(t):
     badge(d, t); hook(d, t)
     for p in E.ep.get("panels", []):
         (bars_panel if p["type"] == "bars" else pair_panel)(d, t, p)
-    caption(d, t); end_card(d, t)
+    caption(d, t); quiz_overlay(d, t); end_card(d, t)
     base.alpha_composite(ov.resize((W, H), Image.LANCZOS))
     f = smooth((E.dur - t) / 0.6)   # no fade-in: frame 1 is the full picture (also the cover)
     arr = np.asarray(base.convert("RGB"))

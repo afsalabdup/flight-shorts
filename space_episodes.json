@@ -998,7 +998,7 @@
   "body": "uranus",
   "slug": "uranus_spins_on_its_side",
   "status": "todo",
-  "title": "This Planet Rolls on Its Side?! 🔄 #shorts #space",
+  "title": "Guess the Planet: This One Rolls on Its Side 🔄 #shorts #space",
   "hook": [
    [
     "THIS PLANET",
@@ -1016,7 +1016,7 @@
   "lines": [
    [
     "hook",
-    "Uranus rolls around the Sun on its side.",
+    "This planet rolls around the Sun on its side.",
     null,
     0.6,
     0.92
@@ -1030,8 +1030,8 @@
    ],
    [
     "tilt",
-    "Its axis is tipped about ninety-eight degrees.",
-    "Its axis is tipped about 98 degrees.",
+    "It's Uranus! Its axis is tipped about ninety-eight degrees.",
+    "It's Uranus! Its axis is tipped about 98 degrees.",
     0.45,
     0.95
    ],
@@ -1143,6 +1143,7 @@
    }
   ],
   "hilite": [
+   "uranus!",
    "side.",
    "bowling",
    "sunlight.",
@@ -1157,8 +1158,9 @@
    "VENUS",
    "MERCURY"
   ],
-  "description": "Uranus is tipped over by about 98°, so it rolls around the Sun on its side (Earth is tilted 23.4°).\nBecause of that, each pole gets about 42 years of continuous sunlight, then 42 years of darkness. It's also the coldest planet, down to about −224°C. Earth's record is −89°C.\n\nWhich planet should we explore next? 👇\n\n#uranus #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "description": "Guess the planet: it rolls around the Sun on its side. Which planet is it? Comment your guess before the reveal! 👇\n\n\nAnswer: Uranus. Uranus is tipped over by about 98°, so it rolls around the Sun on its side (Earth is tilted 23.4°).\nBecause of that, each pole gets about 42 years of continuous sunlight, then 42 years of darkness. It's also the coldest planet, down to about −224°C. Earth's record is −89°C.\n\n#guesstheplanet #uranus #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
   "tags": [
+   "guess the planet",
    "uranus",
    "uranus tilt",
    "uranus facts",
@@ -1169,14 +1171,18 @@
    "space",
    "shorts",
    "ScienceTech2020"
-  ]
+  ],
+  "quiz": {
+   "after": 1,
+   "answer": "URANUS"
+  }
  },
  {
   "n": 7,
   "body": "mercury",
   "slug": "on_mercury_one_day_lasts_two_years",
   "status": "todo",
-  "title": "On Mercury, One Day Lasts Two Years?! ☀️ #shorts #space",
+  "title": "Guess the Planet: One Day Here Lasts Two Years 🪐 #shorts #space",
   "hook": [
    [
     "ONE DAY",
@@ -1194,7 +1200,7 @@
   "lines": [
    [
     "hook",
-    "On Mercury, one day lasts two years.",
+    "On this planet, one day lasts two years.",
     null,
     0.6,
     0.92
@@ -1208,8 +1214,8 @@
    ],
    [
     "day",
-    "A year there is just eighty-eight Earth days.",
-    "A year there is just 88 Earth days.",
+    "It's Mercury! A year there is just eighty-eight Earth days.",
+    "It's Mercury! A year there is just 88 Earth days.",
     0.45,
     0.95
    ],
@@ -1318,6 +1324,7 @@
    }
   ],
   "hilite": [
+   "mercury!",
    "day",
    "two",
    "years.",
@@ -1333,8 +1340,9 @@
    "THE MOON",
    "THE SUN"
   ],
-  "description": "A year on Mercury is 88 Earth days, but one full day, from sunrise to sunrise, lasts about 176 Earth days. That's two Mercury years.\nDaytime reaches about 430°C, and nights drop to around −180°C. It's the smallest planet, only a bit bigger than our Moon (4,879 km vs 3,475 km).\n\nWhich planet should we explore next? 👇\n\n#mercury #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "description": "Guess the planet: one day there lasts two of its years. Which planet is it? Comment your guess before the reveal! 👇\n\n\nAnswer: Mercury. A year on Mercury is 88 Earth days, but one full day, from sunrise to sunrise, lasts about 176 Earth days. That's two Mercury years.\nDaytime reaches about 430°C, and nights drop to around −180°C. It's the smallest planet, only a bit bigger than our Moon (4,879 km vs 3,475 km).\n\n#guesstheplanet #mercury #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
   "tags": [
+   "guess the planet",
    "mercury",
    "mercury planet",
    "mercury facts",
@@ -1345,7 +1353,11 @@
    "space",
    "shorts",
    "ScienceTech2020"
-  ]
+  ],
+  "quiz": {
+   "after": 1,
+   "answer": "MERCURY"
+  }
  },
  {
   "n": 8,

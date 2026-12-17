@@ -11,17 +11,18 @@ LINES = [
     ("hook",  "N", "Cleopatra lived closer to the Moon landing...", None, 0.2, 1.0),
     ("hook",  "N", "than to the building of the Great Pyramid.", None, 0.35, 0.97),
     ("hook",  "Q", "Wait, really?!", None, 0.55, 1.0),
-    ("why",   "N", "The Great Pyramid was built around twenty-five sixty BC.", "The Great Pyramid was built around 2560 BC.", 0.35, 1.0),
+    ("why",   "N", "It's real! The Great Pyramid was built around twenty-five sixty BC.", "It's real! The Great Pyramid was built around 2560 BC.", 0.35, 1.0),
     ("why",   "N", "Cleopatra lived about two and a half thousand years later.", None, 0.35, 1.0),
     ("why",   "N", "And from Cleopatra to the Moon landing? Only about two thousand years.", None, 0.6, 1.0),
     ("twist", "N", "So to Cleopatra, the pyramids were already ancient history.", None, 0.35, 1.0),
     ("twist", "Q", "Ugh, these ruins are so old!", None, 0.6, 1.0),
     ("end",   "N", "Ancient Egypt lasted a really, really long time.", None, 0.5, 0.97),
-    ("end",   "N", "Follow for more facts that sound fake, but are actually real!", None, 0.0, 1.03),
+    ("end",   "N", "Did you guess right? Tell us in the comments, and follow for more!", None, 0.0, 1.03),
 ]
+QUIZ = dict(after=2, answer="REAL")   # "Real or fake?" + countdown after "Wait, really?!"
 VOICES = {"Q": ([("af_bella", 0.6), ("af_nicole", 0.4)], 1.12), "A": ("am_puck", 1.2)}
 WHO_COLORS = {"Q": "#7fd4ff"}
-HILITE = ["cleopatra", "moon", "landing...", "great", "pyramid.", "really?!", "2560", "bc.", "half", "thousand", "two",
+HILITE = ["real!", "cleopatra", "moon", "landing...", "great", "pyramid.", "really?!", "2560", "bc.", "half", "thousand", "two",
           "years.", "ancient", "history.", "old!", "long", "time.", "fake,", "real!"]
 HOOK = [("CLEOPATRA vs", "#ffffff"), ("THE MOON LANDING?!", "#ffe066")]
 HOOK_UNTIL = 1.3

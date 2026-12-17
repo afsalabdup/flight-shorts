@@ -100,6 +100,9 @@ class FlatScene:
         while es > 40 and d0.textlength(self.end_title, font=font("InterDisplay-Black.otf", es)) > 780 * SS: es -= 2
         self.f_end = font("InterDisplay-Black.otf", es)
         self.subline = f"{o['code']}  –  {d['code']}   ·   {cfg['subtitle']}"
+        if cfg.get("quiz"):   # hidden destination until touchdown
+            self.q_title = f"{o['display']}  →  ???"
+            self.q_subline = f"{o['code']}  –  ???   ·   MYSTERY FLIGHT"
         ss = 34
         while ss > 22 and self._spaced_width(d0, self.subline, font("Inter-SemiBold.otf", ss), 0.12) > 1000 * SS: ss -= 1
         self.f_subline = font("Inter-SemiBold.otf", ss)
@@ -168,6 +171,7 @@ class FlatScene:
 
         ov = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
         p = self.progress(t)
+        hidden = bool(cfg.get("quiz")) and t < T_LAND
 
         # city markers first so labels can avoid them
         boxes = []
@@ -204,7 +208,8 @@ class FlatScene:
             d.ellipse((sp[0] - r, sp[1] - r, sp[0] + r, sp[1] + r), outline=GOLD + (int(200 * (1 - pulse)),), width=3 * SS)
             d.ellipse((sp[0] - 13 * SS, sp[1] - 13 * SS, sp[0] + 13 * SS, sp[1] + 13 * SS), fill=GOLD + (255,),
                       outline=(255, 255, 255, 255), width=4 * SS)
-            self.pill(d, sp[0], sp[1] + off * 72 * SS, city["display"], city["code"])
+            if hidden and city is cfg["dest"]: self.pill(d, sp[0], sp[1] + off * 72 * SS, "???", "")
+            else: self.pill(d, sp[0], sp[1] + off * 72 * SS, city["display"], city["code"])
 
         pp = S(self.path_at(p))
         hd = self.heading_at(0.001 if t < T_TAKEOFF else p)
@@ -221,10 +226,15 @@ class FlatScene:
 
         ta = 255
         ov.alpha_composite(self.topg, (0, 0))
-        d.text((W * SS / 2, V.TITLE_Y * SS), self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
-        self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.subline, self.f_subline, GOLD + (ta,), spacing=0.12)
+        d.text((W * SS / 2, V.TITLE_Y * SS), self.q_title if hidden else self.title, font=self.f_title, fill=(255, 255, 255, ta), anchor="mm")
+        self.spaced(d, (W * SS / 2, V.SUBLINE_Y * SS), self.q_subline if hidden else self.subline, self.f_subline, GOLD + (ta,), spacing=0.12)
         V.draw_hook(d, t, cfg, DUR)
-        V.draw_fact(d, t, cfg, self.fact_win)
+        if cfg.get("quiz"):
+            V.draw_quiz_card(d, t, self.fact_win)
+            V.draw_countdown(d, t, T_LAND - 3)
+            V.draw_reveal(d, t, T_LAND, cfg["dest"]["display"])
+        else:
+            V.draw_fact(d, t, cfg, self.fact_win)
 
         ov.alpha_composite(self.botg, (0, (H - 860) * SS))
         cruise = cfg["cruise_ft"]
@@ -238,7 +248,7 @@ class FlatScene:
         else: status = "LANDED"
         vals = [("DISTANCE", f"{cfg['dist_km'] * p:,.0f} km"), ("ALTITUDE", f"{alt:,.0f} ft"),
                 ("FLIGHT TIME", fmt_hm(cfg["flight_min"] * p))]
-        V.draw_hud(d, self.f_hudk, self.f_hudv, vals, p, cfg["orig"]["code"], cfg["dest"]["code"], status)
+        V.draw_hud(d, self.f_hudk, self.f_hudv, vals, p, cfg["orig"]["code"], "???" if hidden else cfg["dest"]["code"], status)
 
         if t > 21.6:
             ea = int(255 * smooth((t - 21.6) / 0.6))

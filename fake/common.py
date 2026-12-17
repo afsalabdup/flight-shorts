@@ -21,7 +21,7 @@ def module(n):
 class Script:
     """Timing helpers over WORKDIR/script.json, handed to each episode's scene code."""
     def __init__(self, data):
-        self.d = data; self.seg = data["segments"]; self.dur = data["dur"]
+        self.d = data; self.seg = data["segments"]; self.dur = data["dur"]; self.quiz = data.get("quiz")
 
     def st(self, i): return self.seg[i]["start"]
     def en(self, i): return self.seg[i]["start"] + self.seg[i]["dur"]

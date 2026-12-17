@@ -58,6 +58,21 @@ def write_announcements(cfg, timeline, workdir):
     voices = []
     # spoken hook right at the start (the first second decides whether people keep watching)
     orig = cfg["orig"]["name"]; secs = {"flat": "twenty four", "globe": "thirty"}.get(timeline.get("kind"), "thirty")
+    if cfg.get("quiz"):   # never say the destination before touchdown
+        speak_fit("crew", [f"Welcome aboard this mystery flight from {orig}. Guess where we land!",
+                           "Welcome aboard this mystery flight. Guess where we land!"], workdir / "v1.wav", 4.4)
+        voices.append(["v1.wav", 0.45])
+        if speak_fit("captain", [f"{V.greeting(cfg)}, this is your captain speaking. We are cruising at {feet} feet. "
+                                 f"Flight time is about {tm}. Any guesses where we're going?",
+                                 f"This is your captain. We are cruising at {feet} feet. Any guesses where we're going?"],
+                     workdir / "v2.wav", timeline["captain_max"]):
+            voices.append(["v2.wav", 5.9])
+        speak_fit("crew", ["We have started our descent. Last chance to guess!", "Last chance to guess!"], workdir / "v3.wav",
+                  timeline["descent_max"])
+        voices.append(["v3.wav", timeline["descent_at"]])
+        speak_fit("crew", [f"Welcome to {dest}! Did you guess right?", f"Welcome to {dest}!"], workdir / "v4.wav", timeline["welcome_max"])
+        voices.append(["v4.wav", timeline["welcome_at"]])
+        return voices
     speak_fit("crew", [f"Welcome aboard! {orig} to {dest}, in just {secs} seconds. Buckle up!",
                        f"{orig} to {dest}, in {secs} seconds. Buckle up!", "Welcome aboard. Buckle up!"], workdir / "v1.wav", 4.4)
     voices.append(["v1.wav", 0.45])

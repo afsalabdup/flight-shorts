@@ -25,7 +25,8 @@ def route_config(n):
     minutes = r.get("flight_min") or estimate_minutes(km)
     flat = basemap.covers(o["lat"], o["lon"]) and basemap.covers(d["lat"], d["lon"]) and km < 4600
     cfg = dict(orig=dict(o, code=r["origin"]), dest=dict(d, code=r["dest"]), dist_km=km, flight_min=minutes,
-               cruise_ft=cruise_ft(km), subtitle=r["subtitle"], n=n, fact=d.get("fact"))
+               cruise_ft=cruise_ft(km), subtitle=r["subtitle"], n=n, fact=d.get("fact"),
+               quiz=bool(r.get("quiz")) and flat)   # "guess the destination" (flat-map routes only)
     return r, cfg, ("flat" if flat else "globe"), estimated
 
 
@@ -49,7 +50,7 @@ def make(n, out_dir="out", stills=None):
     if stills:
         rend.render(cfg, str(out_dir / name), stills=stills)
         return None
-    meta = captions.build(r, cfg["orig"], cfg["dest"], cfg["dist_km"], cfg["flight_min"], rend.DUR, estimated)
+    meta = captions.build(r, cfg["orig"], cfg["dest"], cfg["dist_km"], cfg["flight_min"], rend.DUR, estimated, quiz=cfg["quiz"])
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         print("Rendering video…", flush=True)

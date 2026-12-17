@@ -136,8 +136,13 @@ def mix(ep, script, workdir):
         A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
         b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
         return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x)
+    q = script.get("quiz")
+    if q:   # countdown ticks, reveal impact
+        for i in range(q["count"]):
+            put(ping(1318 if i < q["count"] - 1 else 1760), q["count_at"] + i, 0.09)
+        put(impact(), q["reveal"] - 0.05, 0.35); put(whoosh(0.6), q["reveal"] - 0.5, 0.12)
     voice = np.zeros(N)
-    for g in SEGS:
+    for g in SEGS + ([q] if q else []):
         v, sr = sf.read(workdir / g["file"])
         v = signal.resample_poly(v.astype(np.float64), SR, sr)
         a = int(g["start"] * SR); e = min(N, a + len(v)); voice[a:e] += v[:e - a]
@@ -151,6 +156,7 @@ def mix(ep, script, workdir):
     # duck music under voice
     env = np.abs(voice); env = signal.savgol_filter(np.convolve(env, np.ones(4800) / 4800, "same"), 4801, 2)
     duck = 1 - 0.5 * np.clip(env / (env.max() + 1e-9) * 4, 0, 1)
+    if q: duck[int(q["count_at"] * SR):int(q["reveal"] * SR)] *= 0.35   # hush the choir during the countdown
     L *= duck; R *= duck
     L += voice * 0.75; R += voice * 0.75
     fade = np.clip(t / 0.3, 0, 1) * np.clip((DUR - t) / 0.8, 0, 1)
