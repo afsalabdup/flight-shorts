@@ -99,6 +99,19 @@ It needs three repository secrets:
 
 Until those are set, the workflow just reports that there's nothing to do.
 
+## Automatic Instagram comment replies
+
+`shorts/replies.py` answers new comments on the Instagram account's recent posts with **fixed reply templates** (free, no AI service), run by the workflow **Reply to Instagram comments** (`.github/workflows/reply-comments.yml`, every 20 minutes, 7:30 AM to 1:10 AM IST). Simple word rules sort each comment:
+
+- **Reply:** quiz guesses (right or wrong, the reply names the answer: planet, destination, or Real / Fake), answers to "What would you do?" posts, short friendly or emoji comments. The wording rotates through about 12 templates per kind (`TEMPLATES` in the file; edit freely) and avoids the last 40 replies sent.
+- **Left for Afsal** ("For Afsal to answer" in each run's summary): religious, political or negative words, questions, long comments, comments in Malayalam or other scripts that aren't a clear quiz guess, anything unclear.
+- **Ignored:** spam, links, "check my profile", crypto, phone numbers.
+- **Draft mode first:** until the repository variable `REPLY_MODE` is `live`, nothing is posted and each run's summary only lists the replies it would post. Set it back to `draft` (or delete it) to stop replying.
+- **Limits:** 15 replies a run, 80 a day, only comments from the last 48 hours on posts from the last 21 days, never twice on one comment. Variables `REPLY_MAX_PER_RUN`, `REPLY_MAX_PER_DAY`, `REPLY_MAX_AGE_HOURS` and `REPLY_MEDIA_DAYS` change them.
+- **Secrets:** `META_IG_USER_ID`, `META_PAGE_TOKEN` (must include `instagram_manage_comments`).
+- **Memory between runs:** `.reply-state/state.json` in the Actions cache (comment ids and our own replies only).
+- Test without posting: `python -m shorts.replies check`.
+
 ## What changes from video to video
 
 So the series doesn't look mass-produced, each route gets (`shorts/variety.py`):
