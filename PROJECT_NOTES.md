@@ -93,7 +93,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 - A special is an item in `fake_episodes.json` with `"special": true`, `"status": "special"`, `"mp4": "specials/<file>.mp4"` (stored in the repo), `posted_on` = the day to share, `publish_at` = earliest share time (UTC), and `share_title` / `share_text`.
 - It goes to **Facebook and Instagram only** (no YouTube). `gh_run` just points at a recent run that still has an artifact (30-day retention), because `share-meta.yml` always downloads one; `social.post` then uses the repo `mp4` instead.
 - The share job's normal runs (19:33–20:43 IST) skip it while `publish_at` is in the future, so it needs a **one-off cron-job.org run of the Share workflow after `publish_at`**. If that fails, the next day's 19:35 run catches it up.
-- **No special queued.** The 2027 cat Reel (`specials/cat_2027_new_me.mp4`, made by `specials/cat2027.py`) was taken off the queue on 17 Dec: Afsal is posting it manually on 31 Dec. To queue a special again, add the item and a one-off cron-job.org Share timer (custom schedule: pick only the date, hour and minute; selecting a weekday too makes it run every such weekday).
+- **Current special:** #900 "2027: a new me!!" cat Reel (`specials/cat_2027_new_me.mp4`, made by `specials/cat2027.py`): **31 Dec 2026 at 9 PM IST** (`publish_at` 20:55 IST) on Daily Videos + @daily_video5. Needs the one-off cron-job.org timer at 21:00 IST on 31 Dec.
 
 ---
 
