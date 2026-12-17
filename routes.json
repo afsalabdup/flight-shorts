@@ -248,7 +248,8 @@
   "flight_min": 370,
   "flight_time_source": "https://www.trip.com/hot/flight-time-from-delhi-to-dubai",
   "subtitle": "DELHI TO THE RED SEA",
-  "status": "todo"
+  "status": "todo",
+  "quiz": true
  },
  {
   "n": 19,
@@ -278,7 +279,8 @@
   "flight_min": null,
   "flight_time_source": "estimate",
   "subtitle": "OVER THE HIMALAYAS",
-  "status": "todo"
+  "status": "todo",
+  "quiz": true
  },
  {
   "n": 22,

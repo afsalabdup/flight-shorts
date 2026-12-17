@@ -10,7 +10,7 @@ from ..toon import (INK, H, W, brow, clamp, ease_out_back, ellipse, eye, fill_st
 LINES = [
     ("hook",  "N", "Bananas are a tiny bit radioactive.", None, 0.3, 1.0),
     ("hook",  "B", "Excuse me?!", None, 0.55, 1.0),
-    ("why",   "N", "They're packed with potassium.", None, 0.3, 1.0),
+    ("why",   "N", "It's real! They're packed with potassium.", None, 0.3, 1.0),
     ("why",   "N", "And a tiny part of natural potassium is radioactive potassium-forty.", "And a tiny part of natural potassium is radioactive potassium-40.", 0.35, 0.98),
     ("why",   "N", "But the amount is so small, it's completely harmless.", None, 0.3, 1.0),
     ("why",   "N", "Scientists even joke about a banana equivalent dose.", None, 0.6, 1.0),
@@ -18,11 +18,12 @@ LINES = [
     ("twist", "N", "Your body has potassium-forty too. So you're a little radioactive as well.", "Your body has potassium-40 too. So you're a little radioactive as well.", 0.35, 1.0),
     ("twist", "P", "Wait... me too?!", None, 0.6, 1.0),
     ("end",   "N", "So relax, and enjoy your banana.", None, 0.5, 0.97),
-    ("end",   "N", "Follow for more facts that sound fake, but are actually real!", None, 0.0, 1.03),
+    ("end",   "N", "Did you guess right? Tell us in the comments, and follow for more!", None, 0.0, 1.03),
 ]
+QUIZ = dict(after=1, answer="REAL")   # "Real or fake?" + countdown after "Excuse me?!"
 VOICES = {"B": ("am_puck", 1.3), "P": ([("bm_lewis", 0.6), ("bm_george", 0.4)], 1.1)}
 WHO_COLORS = {"B": "#ffe14d", "P": "#b9a6ff"}
-HILITE = ["radioactive.", "excuse", "me?!", "potassium.", "potassium-40.", "potassium-40", "radioactive", "harmless.",
+HILITE = ["real!", "radioactive.", "excuse", "me?!", "potassium.", "potassium-40.", "potassium-40", "radioactive", "harmless.",
           "banana", "equivalent", "dose.", "twist.", "too.", "too?!", "relax,", "banana.", "fake,", "real!"]
 HOOK = [("BANANAS ARE", "#ffffff"), ("RADIOACTIVE?!", "#ffe066")]
 HOOK_UNTIL = 1.3

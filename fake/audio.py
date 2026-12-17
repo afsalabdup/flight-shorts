@@ -139,9 +139,14 @@ def mix(n, mod, S, workdir):
         kit.put(kit.bubbles(0.6), tc - 0.3, 0.3); kit.put(kit.whoosh(0.6), tc - 0.3, 0.25)
     kit.put(kit.whoosh(0.5), 0.0, 0.3); kit.put(kit.pop(1100), 0.05, 0.25)   # opening hit
     mod.sfx(S, kit)
+    q = S.d.get("quiz")
+    if q:   # countdown ticks, then a reveal ding
+        for i in range(q["count"]): kit.put(kit.beep(0.07, 1200 if i < q["count"] - 1 else 1500), q["count_at"] + i, 0.25)
+        tr = next((g["start"] for g in S.seg if g["start"] > q["start"]), dur)
+        kit.put(kit.ding(1760), tr - 0.05, 0.3); kit.put(kit.sparkle(), tr, 0.25)
     sfx = kit.take()
     vo = np.zeros(kit.N)
-    for g in S.seg:
+    for g in S.seg + ([q] if q else []):
         v, sr = sf.read(workdir / g["file"])
         if sr != SR: v = signal.resample_poly(v, SR, sr)
         v = signal.sosfilt(signal.butter(2, 80, "high", fs=SR, output="sos"), v)
@@ -149,5 +154,6 @@ def mix(n, mod, S, workdir):
         vo[a:a + len(v)] += v / (np.max(np.abs(v)) + 1e-9) * 0.85
     w = int(0.15 * SR); ve = np.convolve(np.abs(vo), np.ones(w) / w, "same")
     duck = 1 - 0.65 * np.clip(ve / 0.08, 0, 1)
+    if q: duck[int(q["count_at"] * SR):int(tr * SR)] *= 0.3   # hush the music during the countdown
     out = np.tanh((music * duck * 0.8 + sfx + np.stack([vo, vo])) * 1.1) * 0.9
     p = workdir / "mix.wav"; wavfile.write(p, SR, (out.T * 32767).astype(np.int16)); return p

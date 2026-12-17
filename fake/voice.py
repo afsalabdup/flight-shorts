@@ -8,6 +8,7 @@ from scipy import signal
 from space.narrate import model_files
 
 NARRATOR = ("af_heart", 1.0)
+QUIZ_SAY = "Real, or fake? Comment your guess before the answer!"
 
 
 def _style(k, spec):
@@ -27,6 +28,7 @@ def record(mod, workdir, start=0.2):
     cast = {"N": NARRATOR, **getattr(mod, "VOICES", {})}
     styles = {w: _style(k, v[0]) for w, v in cast.items()}
     t = getattr(mod, "START", start); segs = []
+    quiz = getattr(mod, "QUIZ", None); extra = None
     for i, (sc, who, say, cap, pause, sp) in enumerate(mod.LINES):
         s, sr = k.create(say, voice=styles[who], speed=sp, lang="en-us")
         s = trim(np.asarray(s, np.float32), sr)
@@ -39,6 +41,15 @@ def record(mod, workdir, start=0.2):
         segs.append(dict(i=i, scene=sc, who=who, text=cap or say, file=f.name, start=round(t, 3),
                          dur=round(len(s) / sr, 3), env=[round(min(1, e / m * 1.4), 3) for e in env]))
         t += len(s) / sr + pause
+        if quiz and i == quiz["after"]:
+            # "Real or fake?" question + a silent countdown; kept out of `segments` so episode line numbers don't move
+            q, sr = k.create(quiz.get("say", QUIZ_SAY), voice=styles["N"], speed=1.0, lang="en-us")
+            q = trim(np.asarray(q, np.float32), sr); f = workdir / "quiz.wav"; sf.write(f, q, sr)
+            n = int(quiz.get("count", 3)); qd = len(q) / sr
+            extra = dict(start=round(t, 3), dur=round(qd, 3), file=f.name, count=n, count_at=round(t + qd + 0.25, 3),
+                         answer=quiz.get("answer", "REAL"))
+            t += qd + 0.25 + n + 0.35
     data = dict(dur=round(t + 2.2, 2), segments=segs)
+    if extra: data["quiz"] = extra
     (workdir / "script.json").write_text(json.dumps(data), encoding="utf-8")
     return data

@@ -25,6 +25,7 @@ END_FLAT_Y = 1175
 
 
 def hook_lines(cfg, dur_s):
+    if cfg.get("quiz"): return ("GUESS WHERE", "THIS FLIGHT LANDS")
     o, d = cfg["orig"]["display"], cfg["dest"]["display"]
     hm = fmt_hm(cfg["flight_min"]).upper().replace(" ", "")
     km = f"{cfg['dist_km']:,} KM"
@@ -76,6 +77,39 @@ def _wrap(d, text, fnt, maxw):
         else: cur = test
     if cur: lines.append(cur)
     return lines
+
+
+def draw_quiz_card(d, t, window):
+    """In 'guess the destination' routes the fact card (it names the city) becomes the question."""
+    if not window: return
+    s, e = window
+    if not (s - 0.1 < t < e + 0.5): return
+    a = smooth((t - s) / 0.45) * (1 - smooth((t - e) / 0.45)); A = int(255 * a)
+    if a <= 0: return
+    y0 = (FACT_Y - 95) * SS + (1 - smooth((t - s) / 0.45)) * 24 * SS
+    d.rounded_rectangle((110 * SS, y0, (W - 110) * SS, y0 + 190 * SS), radius=30 * SS,
+                        fill=(10, 18, 32, int(205 * a)), outline=GOLD + (int(A * 0.9),), width=3 * SS)
+    d.text((W * SS / 2, y0 + 62 * SS), "WHERE ARE WE LANDING?", font=font("InterDisplay-Black.otf", 52), fill=GOLD + (A,), anchor="mm")
+    d.text((W * SS / 2, y0 + 136 * SS), "Comment your guess before touchdown!", font=font("Inter-SemiBold.otf", 38),
+           fill=(255, 255, 255, A), anchor="mm")
+
+
+def draw_countdown(d, t, at, n=3):
+    if not (at <= t < at + n): return
+    u = t - at; k = n - int(u); fr = u % 1
+    kc = 0.6 + 0.4 * smooth(fr / 0.2); ac = int(255 * (1 - smooth((fr - 0.75) / 0.25)))
+    r = 100 * kc; cx, cy = W / 2, FACT_Y
+    d.ellipse(((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS), fill=(10, 18, 32, int(ac * 0.85)), outline=GOLD + (ac,), width=5 * SS)
+    d.text((cx * SS, (cy + 4) * SS), str(k), font=font("InterDisplay-Black.otf", 130 * kc), fill=(255, 255, 255, ac), anchor="mm")
+
+
+def draw_reveal(d, t, at, name):
+    if not (at <= t < at + 2.6): return
+    ks = 0.7 + 0.3 * smooth((t - at) / 0.25); al = int(255 * smooth((t - at) / 0.2) * (1 - smooth((t - at - 2.2) / 0.4)))
+    size = 104
+    while size > 50 and d.textlength(f"IT'S {name}!", font=font("InterDisplay-Black.otf", size)) > 960 * SS: size -= 4
+    d.text((W * SS / 2, FACT_Y * SS), f"IT'S {name}!", font=font("InterDisplay-Black.otf", size * ks), fill=GOLD + (al,), anchor="mm",
+           stroke_width=8 * SS, stroke_fill=(0, 0, 0, al))
 
 
 def draw_fact(d, t, cfg, window):

@@ -44,8 +44,14 @@ def captions(c, t, S, mod):
             y += 80
 
 
-def badge(c, t):
+def reveal_time(S):
+    q = S.quiz
+    return None if not q else next((g["start"] for g in S.seg if g["start"] > q["start"]), S.dur)
+
+
+def badge(c, t, S=None):
     a = 1.0; txt = "SOUNDS FAKE, BUT IT'S REAL"
+    if S is not None and S.quiz and t < reveal_time(S): txt = "REAL OR FAKE?"
     w = T.text_width(c, txt, 34) + 60
     T.rounded(c, 540 - w / 2, 165, w, 64, 32); T.fill_stroke(c, T.hexc("#ffe066"), 5, alpha=a)
     T.text(c, txt, 540, 197, 34, T.INK, alpha=a)
@@ -64,14 +70,61 @@ def hook(c, t, mod):
         T.text(c, txt, 0, 0, size, T.hexc(col), stroke=14, alpha=a); c.restore()
 
 
+def quiz(c, t, S):
+    """Real-or-fake question: two answer buttons, a 3-2-1 countdown, then the answer stamp."""
+    q = S.quiz
+    if not q: return
+    t0, ca, n, tr = q["start"], q["count_at"], q["count"], reveal_time(S)
+    ans = q.get("answer", "REAL")
+    if t < t0 - 0.1 or t > tr + 1.8: return
+    a = T.smooth((t - t0 + 0.1) / 0.3) * (1 - T.smooth((t - tr - 0.7) / 0.3))
+    dim = 0.45 * T.smooth((t - t0) / 0.3) * (1 - T.smooth((t - tr) / 0.3))
+    if dim > 0: c.set_source_rgba(0, 0, 0, dim); c.rectangle(0, 0, W, H); c.fill()
+    # question
+    k = T.ease_out_back((t - t0) / 0.4)
+    c.save(); c.translate(540, 560); c.scale(k, k)
+    T.text(c, "REAL OR FAKE?", 0, 0, 96, T.hexc("#ffe066"), stroke=16, alpha=a); c.restore()
+    # buttons
+    won = T.smooth((t - tr) / 0.25)
+    for i, (lab, col, x) in enumerate((("REAL", "#2fbf71", 300), ("FAKE", "#ff4d5e", 780))):
+        kb = T.ease_out_back((t - t0 - 0.15 - 0.1 * i) / 0.4)
+        if kb <= 0: continue
+        right = lab == ans
+        sc = kb * (1 + (0.18 * won if right else -0.25 * won)) * (1 + 0.05 * math.sin(t * 9) * (1 - won) * (t > ca))
+        al = a * ((1 - won) if not right else 1)
+        c.save(); c.translate(x, 740); c.scale(sc, sc)
+        T.rounded(c, -190, -80, 380, 160, 50); T.fill_stroke(c, T.hexc(col), 8, alpha=al)
+        T.text(c, lab, 0, 4, 82, (1, 1, 1, 1), stroke=10, alpha=al); c.restore()
+    # countdown
+    if ca <= t < tr:
+        u = t - ca; d = n - int(u)
+        if d >= 1:
+            f = u % 1; kc = T.ease_out_back(f / 0.3) * (1 - 0.3 * T.smooth((f - 0.7) / 0.3))
+            c.save(); c.translate(540, 960); c.scale(kc, kc)
+            T.ellipse(c, 0, 0, 120, 120); T.fill_stroke(c, (1, 1, 1, 0.95), 8)
+            T.text(c, str(d), 0, 6, 150, T.INK); c.restore()
+    if t0 <= t < tr:
+        T.text(c, "Comment your guess!", 540, 1180, 58, (1, 1, 1, 1), stroke=12, alpha=a * T.smooth((t - t0 - 0.4) / 0.3))
+    # answer stamp
+    if t >= tr:
+        ks = T.ease_out_back((t - tr) / 0.35); al = 1 - T.smooth((t - tr - 1.4) / 0.35)
+        c.save(); c.translate(540, 960); c.rotate(-0.12); c.scale(ks, ks)
+        T.rounded(c, -330, -95, 660, 190, 40); T.fill_stroke(c, T.hexc("#2fbf71" if ans == "REAL" else "#ff4d5e"), 10, alpha=al)
+        T.text(c, f"IT'S {ans}!", 0, 6, 104, (1, 1, 1, 1), stroke=12, alpha=al); c.restore()
+
+
 def follow_card(c, t, S):
     a = T.smooth((t - S.st(len(S.seg) - 1) + 0.1) / 0.4)
     if a <= 0: return
     y0 = 1200 + 40 * (1 - a)
     T.rounded(c, 100, y0, 840, 250, 40); T.fill_stroke(c, T.hexc("#ffffff", 0.95), 6, alpha=a)
     T.text(c, "FOLLOW FOR MORE", 520, y0 + 70, 58, T.hexc("#ff4d6d"), alpha=a)
-    T.text(c, "facts that sound fake,", 520, y0 + 140, 44, T.INK, alpha=a)
-    T.text(c, "but are actually real!", 520, y0 + 195, 44, T.INK, alpha=a)
+    if S.quiz:
+        T.text(c, "Did you guess right?", 520, y0 + 140, 48, T.INK, alpha=a)
+        T.text(c, "Tell us in the comments", 520, y0 + 195, 44, T.INK, alpha=a)
+    else:
+        T.text(c, "facts that sound fake,", 520, y0 + 140, 44, T.INK, alpha=a)
+        T.text(c, "but are actually real!", 520, y0 + 195, 44, T.INK, alpha=a)
 
 
 def frame(t, S, mod):
@@ -85,7 +138,7 @@ def frame(t, S, mod):
     for k, tc in enumerate(mod.transitions(S)):
         u = 1 - abs(t - tc) / 0.3
         if u > 0: T.bubble_wipe(c, T.smooth(u), k + 1)
-    badge(c, t); hook(c, t, mod); captions(c, t, S, mod); follow_card(c, t, S)
+    badge(c, t, S); hook(c, t, mod); quiz(c, t, S); captions(c, t, S, mod); follow_card(c, t, S)
     f = T.smooth((S.dur - t) / 0.5)
     if f < 1: c.set_source_rgba(0, 0, 0, 1 - f); c.paint()
     return surf

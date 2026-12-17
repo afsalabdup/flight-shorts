@@ -16,7 +16,7 @@ def _ht(s):
     return "#" + "".join(ch for ch in s.title().replace("'", "") if ch.isalnum())
 
 
-def build(route, orig, dest, km, minutes, dur_s, estimated):
+def build(route, orig, dest, km, minutes, dur_s, estimated, quiz=False):
     o, d = orig["name"], dest["name"]
     oc, dc = route["origin"], route["dest"]
     n = route["n"]
@@ -41,6 +41,14 @@ def build(route, orig, dest, km, minutes, dur_s, estimated):
              ["#" + t for t in orig["tags"] + dest["tags"] + GENERIC_TAGS]:
         if h.lower() not in [x.lower() for x in hashtags]: hashtags.append(h)
     hashtags = hashtags[:15]
+    if quiz:   # keep the answer out of the title and the first lines of the description
+        title = f"Guess Where This Flight Lands ✈️ From {o} | {km:,} km Mystery Flight"
+        if len(title) > 100: title = f"Guess Where This Flight Lands ✈️ From {o}"
+        lines = [f"✈️ A mystery flight from {o}: {km:,} km in about {time_txt}.",
+                 "Where does it land? Comment your guess before the end! 👇", "", "",
+                 f"Answer: {d} ({route['dest']}).", f"{o} → {d}, animated on a real map 🌍"] + \
+                ([f"Did you know? {dest['fact']}"] if dest.get("fact") else [])
+        hashtags = ["#GuessTheDestination", "#FlightQuiz"] + hashtags[:13]
     description = "\n".join(lines) + "\n\n" + " ".join(hashtags)
     tags = [o, d, f"{o} to {d}", oc, dc, f"{oc} {dc}", f"{o} {d} flight", "flight route", "flight path",
             "flight animation", "aviation", "avgeek", orig["country"], dest["country"]]
@@ -48,4 +56,5 @@ def build(route, orig, dest, km, minutes, dur_s, estimated):
     for t in dict.fromkeys(tags):
         if total + len(t) + 2 > 450: break
         out.append(t); total += len(t) + 2
+    if quiz: out = ["guess the destination", "flight quiz"] + out[:-2]
     return dict(title=title, description=description, tags=out, estimated_time=estimated)
