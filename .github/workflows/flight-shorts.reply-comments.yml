@@ -1,0 +1,62 @@
+# owner: afsalabdup
+name: Reply to Instagram comments
+
+on:
+  schedule:
+    # Every 20 minutes from about 7:30 AM to 1:10 AM IST (02:00-19:59 UTC).
+    - cron: "*/20 2-19 * * *"
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only check the keys, don't read or answer comments (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reply-comments
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check the keys only
+        if: inputs.check_only == 'true'
+        env:
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          REPLY_MODE: ${{ vars.REPLY_MODE || 'draft' }}
+        run: python -m shorts.replies check
+
+      - name: Remember which comments were handled
+        if: inputs.check_only != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .reply-state
+          key: reply-state-${{ github.run_id }}
+          restore-keys: reply-state-
+
+      - name: Reply to new comments
+        if: inputs.check_only != 'true'
+        env:
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          REPLY_MODE: ${{ vars.REPLY_MODE || 'draft' }}
+        run: python -m shorts.replies run
+
+      - name: Save what was handled
+        if: always() && inputs.check_only != 'true' && hashFiles('.reply-state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .reply-state
+          key: reply-state-${{ github.run_id }}-${{ github.run_attempt }}
