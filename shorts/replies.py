@@ -1,10 +1,12 @@
-"""Automatic replies to new comments on our own Instagram posts, from fixed reply templates (free: no AI service).
+"""Automatic replies to new comments on our own posts on Instagram, Facebook and YouTube, from fixed reply
+templates (free: no AI service), plus a first quiz comment on each new quiz video.
 
     python -m shorts.replies run     -> reply to new comments (or only draft them, see REPLY_MODE)
-    python -m shorts.replies check   -> check the token can read comments; posts nothing
+    python -m shorts.replies check   -> check which platforms are set up and can read comments; posts nothing
 
 How it works, every run (the workflow runs it every 20 to 30 minutes):
-1. Lists our recent Instagram posts (REPLY_MEDIA_DAYS, default 21 days) that have comments.
+1. Collects recent posts (REPLY_MEDIA_DAYS, default 21 days): Instagram posts with comments, and the Facebook
+   Reels and YouTube Shorts recorded in the queue files.
 2. Picks the top-level comments that are new: not ours, not hidden, younger than REPLY_MAX_AGE_HOURS
    (default 48), not answered by us already, and not handled in an earlier run.
 3. Sorts each comment with simple word rules (see classify()):
@@ -14,18 +16,28 @@ How it works, every run (the workflow runs it every 20 to 30 minutes):
    - reply: a quiz guess (right or wrong, the reply names the answer), an answer to a "What would you do?"
      post, or a short friendly / emoji comment.
 4. Picks a reply template for that kind, avoiding the last 40 replies sent, so the wording keeps changing.
-5. In REPLY_MODE=live the replies are posted, a few seconds apart. In any other mode (the default, "draft")
+5. First comment: once a quiz or "What would you do?" video is public, posts the question as our own first
+   comment on each platform (without the answer). None of the three APIs can pin a comment; pin it by hand if wanted.
+6. In REPLY_MODE=live the replies are posted, a few seconds apart. In any other mode (the default, "draft")
    nothing is posted: the drafts are only written to the run summary so they can be checked first.
 
-Safety limits: at most REPLY_MAX_PER_RUN replies a run (default 15) and REPLY_MAX_PER_DAY a day (default 80),
-and a comment is never answered twice (the bot also looks at the thread for an earlier reply from our account).
+A platform is used only when its secrets are set:
+- Instagram: META_IG_USER_ID, META_PAGE_TOKEN (with instagram_manage_comments)
+- Facebook: META_PAGE_ID, META_PAGE_TOKEN (with pages_manage_engagement and pages_read_user_content)
+- YouTube: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_COMMENTS_REFRESH_TOKEN (a refresh token with the youtube.force-ssl
+  scope; kept apart from YT_REFRESH_TOKEN so uploads are never affected)
+REPLY_PLATFORMS (default "instagram,facebook,youtube") can switch one off.
+
+Safety limits: per platform at most REPLY_MAX_PER_RUN replies a run (default 15) and REPLY_MAX_PER_DAY a day
+(default 80; YouTube REPLY_MAX_YT_PER_DAY, default 40, because each YouTube reply costs 50 of the 10,000 daily
+API units shared with uploads). A comment is never answered twice.
 
 State (which comments were handled, the last replies) lives in REPLY_STATE (default .reply-state/state.json),
 kept between runs by the workflow's cache. It holds comment ids and our own replies only, never names or
 comment text.
 
-Environment: META_IG_USER_ID, META_PAGE_TOKEN (needs instagram_manage_comments).
-Optional: REPLY_MODE, REPLY_MAX_PER_RUN, REPLY_MAX_PER_DAY, REPLY_MAX_AGE_HOURS, REPLY_MEDIA_DAYS, REPLY_STATE."""
+Optional: REPLY_MODE, REPLY_PLATFORMS, REPLY_MAX_PER_RUN, REPLY_MAX_PER_DAY, REPLY_MAX_YT_PER_DAY,
+REPLY_MAX_AGE_HOURS, REPLY_MEDIA_DAYS, REPLY_STATE, REPLY_FIRST_COMMENT (default true)."""
 import ast
 import datetime as dt
 import json
@@ -54,7 +66,10 @@ LIVE = MODE == "live"
 MAX_PER_RUN = _env_int("REPLY_MAX_PER_RUN", 15)
 MAX_PER_DAY = _env_int("REPLY_MAX_PER_DAY", 80)
 MAX_AGE_H = _env_int("REPLY_MAX_AGE_HOURS", 48)
+MAX_YT_PER_DAY = _env_int("REPLY_MAX_YT_PER_DAY", 40)
 MEDIA_DAYS = _env_int("REPLY_MEDIA_DAYS", 21)
+PLATFORMS = [p.strip().lower() for p in (os.environ.get("REPLY_PLATFORMS") or "instagram,facebook,youtube").split(",")]
+FIRST_COMMENT = (os.environ.get("REPLY_FIRST_COMMENT") or "true").strip().lower() != "false"
 STATE = Path(os.environ.get("REPLY_STATE") or ROOT / ".reply-state" / "state.json")
 
 # Both repos carry the same file; whichever queue files exist are used.
@@ -69,8 +84,10 @@ def summary(text):
 
 
 def _ts(s):
-    """Graph API times look like 2026-12-17T14:05:09+0000."""
-    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
+    """Graph API times look like 2026-12-17T14:05:09+0000, YouTube's like 2026-12-17T14:05:09Z."""
+    s = s.replace("Z", "+00:00")
+    if re.search(r"[+-]\d{4}$", s): s = s[:-2] + ":" + s[-2:]
+    return dt.datetime.fromisoformat(s)
 
 
 def _short(s, n=80):
@@ -103,6 +120,18 @@ TEMPLATES = {
         "So glad you enjoyed it! 🙂", "Thanks! More coming soon 🙌", "That means a lot! 😊", "Cheers! 🙌",
         "Thanks for watching! 😄", "Happy you liked it! 💙", "🙌😊", "🙏😊",
     ],
+}
+
+# Our own first comment on a new quiz video. Never give the answer here. {a} and {b} are the two choices.
+FIRST = {
+    "planet": ["🪐 Which planet is it? Drop your guess before the reveal! 👇",
+               "Guess the planet! 🤔 Comment your answer, no peeking at the end 👇"],
+    "route": ["✈️ Where does this flight land? Comment your guess before the reveal! 👇",
+              "Guess the destination! 🌍 Drop your answer below 👇"],
+    "realfake": ["Real or fake? 🤔 Comment your answer before the reveal! 👇",
+                 "Is it REAL or FAKE? Vote in the comments 👇"],
+    "choice": ["What would you do? 🅰️ {a} or 🅱️ {b}? Comment A or B 👇",
+               "Your choice: 🅰️ {a} or 🅱️ {b}? Tell us below 👇"],
 }
 
 # ---------------------------------------------------------------- word rules
@@ -182,7 +211,7 @@ def save_state(st):
     cutoff = (dt.datetime.now(UTC) - dt.timedelta(days=45)).isoformat()
     st["seen"] = {k: v for k, v in st["seen"].items() if v.get("t", "") >= cutoff}
     st["recent"] = st["recent"][-40:]
-    st["days"] = dict(sorted(st["days"].items())[-10:])
+    st["days"] = dict(sorted(st["days"].items())[-30:])
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -205,17 +234,6 @@ def _module_constant(module, name):
     return None
 
 
-def queue_items():
-    """Our own queue entries, keyed by their Instagram media id."""
-    out = {}
-    for name in LISTS:
-        p = ROOT / name
-        if not p.exists(): continue
-        for item in json.loads(p.read_text(encoding="utf-8")):
-            if item.get("ig_media_id"): out[str(item["ig_media_id"])] = item
-    return out
-
-
 def _airports():
     try: return json.loads((ROOT / "airports.json").read_text(encoding="utf-8"))
     except (OSError, ValueError): return {}
@@ -232,134 +250,307 @@ def post_quiz(item):
     q = item.get("quiz")
     if isinstance(q, dict) and q.get("answer"):                   # Space: guess the planet
         ans = q["answer"].strip().lower()
-        return {"type": "guess", "answer": ans.title(), "right": [ans], "wrong": [p for p in PLANETS if p != ans]}
+        return {"type": "guess", "first": "planet", "answer": ans.title(), "right": [ans],
+                "wrong": [p for p in PLANETS if p != ans]}
     if q is True and item.get("dest"):                              # flights: guess the destination
         ap = _airports()
         right = _names(item["dest"], ap)
         wrong = set().union(*(_names(c, ap) for c in ap if c != item["dest"])) - right
         if item.get("origin"): wrong -= _names(item["origin"], ap)
         name = ap.get(item["dest"], {}).get("name") or item["dest"]
-        return {"type": "guess", "answer": name, "right": sorted(right), "wrong": sorted(wrong)}
+        return {"type": "guess", "first": "route", "answer": name, "right": sorted(right), "wrong": sorted(wrong)}
     mod = item.get("module")
     if mod:
         qz = _module_constant(mod, "QUIZ")
         if qz and qz.get("answer"):                                # Sounds Fake: real or fake?
-            return {"type": "realfake", "answer": qz["answer"].strip().title()}
-        if _module_constant(mod, "CHOICE"):                         # Stickonomics: what would you do?
-            return {"type": "choice"}
+            return {"type": "realfake", "first": "realfake", "answer": qz["answer"].strip().title()}
+        ch = _module_constant(mod, "CHOICE")
+        if ch:                                                      # Stickonomics: what would you do?
+            nice = lambda s: ". ".join(x.capitalize() for x in (s or "").strip().rstrip(".!").split(". "))
+            return {"type": "choice", "first": "choice", "a": nice(ch.get("a")), "b": nice(ch.get("b"))}
     return None
 
 
-# ---------------------------------------------------------------- Instagram
-
-def _get(path, token, **params):
-    return _req(f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}", token)
-
-
-def own_username(ig, token):
-    return _get(ig, token, fields="username").get("username", "")
+# ---------------------------------------------------------------- platforms
+# Each platform gives the same small interface:
+#   posts()            -> [(post_id, queue item or None, link)]
+#   comments(post_id)  -> [{"id", "text", "ts", "mine", "answered"}] (top-level comments only)
+#   reply(comment_id, text) and comment(post_id, text) (our own top-level comment)
 
 
-def recent_media(ig, token):
-    since = dt.datetime.now(UTC) - dt.timedelta(days=MEDIA_DAYS)
-    r = _get(f"{ig}/media", token, fields="id,caption,timestamp,permalink,comments_count", limit=30)
-    return [m for m in r.get("data", []) if m.get("comments_count") and _ts(m["timestamp"]) >= since]
+class Instagram:
+    name, key, title = "instagram", "", "Instagram"
+
+    def __init__(self):
+        self.ig, self.token = os.environ.get("META_IG_USER_ID"), os.environ.get("META_PAGE_TOKEN")
+        self.ok = bool(self.ig and self.token)
+        self.me = None
+
+    def _get(self, path, **params):
+        return _req(f"{GRAPH}/{path}?{urllib.parse.urlencode(params)}", self.token)
+
+    def whoami(self):
+        if self.me is None: self.me = self._get(self.ig, fields="username").get("username", "").lower()
+        return f"@{self.me}"
+
+    def posts(self, items):
+        self.whoami()
+        since = dt.datetime.now(UTC) - dt.timedelta(days=MEDIA_DAYS)
+        r = self._get(f"{self.ig}/media", fields="id,timestamp,permalink,comments_count", limit=30)
+        by_id = {str(i.get("ig_media_id")): i for i in items if i.get("ig_media_id")}
+        fresh = dt.datetime.now(UTC) - dt.timedelta(days=2)   # new posts may still need their first comment
+        return [(m["id"], by_id.get(m["id"]), m.get("permalink", m["id"])) for m in r.get("data", [])
+                if _ts(m["timestamp"]) >= since and (m.get("comments_count") or _ts(m["timestamp"]) >= fresh)]
+
+    def comments(self, post_id):
+        r = self._get(f"{post_id}/comments", fields="id,text,username,timestamp,hidden,replies{id,username}", limit=50)
+        raw = list(r.get("data", []))
+        for _ in range(5):   # follow paging, up to 300 comments a post
+            nxt = r.get("paging", {}).get("next")
+            if not nxt: break
+            r = _req(nxt, self.token); raw += r.get("data", [])
+        return [{"id": c["id"], "text": c.get("text", ""), "ts": _ts(c["timestamp"]), "hidden": c.get("hidden"),
+                 "mine": (c.get("username") or "").lower() == self.me,
+                 "answered": any((x.get("username") or "").lower() == self.me for x in c.get("replies", {}).get("data", []))}
+                for c in raw]
+
+    def reply(self, cid, text): _req(f"{GRAPH}/{cid}/replies", self.token, data={"message": text})
+    def comment(self, post_id, text): _req(f"{GRAPH}/{post_id}/comments", self.token, data={"message": text})
 
 
-def comments(media_id, token):
-    r = _get(f"{media_id}/comments", token, fields="id,text,username,timestamp,hidden,replies{id,username}", limit=50)
-    out = list(r.get("data", []))
-    for _ in range(5):   # follow paging, up to 300 comments a post
-        nxt = r.get("paging", {}).get("next")
-        if not nxt: break
-        r = _req(nxt, token); out += r.get("data", [])
+class Facebook:
+    name, key, title = "facebook", "fb:", "Facebook"
+
+    def __init__(self):
+        self.page, self.token = os.environ.get("META_PAGE_ID"), os.environ.get("META_PAGE_TOKEN")
+        self.ok = bool(self.page and self.token)
+
+    def whoami(self):
+        r = _req(f"{GRAPH}/{self.page}?fields=name", self.token)
+        return r.get("name", self.page)
+
+    def posts(self, items):
+        return [(str(i["fb_video_id"]), i, f"https://www.facebook.com/{i['fb_video_id']}")
+                for i in items if i.get("fb_video_id") and _recent(i)]
+
+    def comments(self, post_id):
+        q = urllib.parse.urlencode({"fields": "id,message,from{id},created_time,is_hidden,comments.limit(25){from{id}}",
+                                    "filter": "toplevel", "limit": 100})
+        r = _req(f"{GRAPH}/{post_id}/comments?{q}", self.token)
+        return [{"id": c["id"], "text": c.get("message", ""), "ts": _ts(c["created_time"]), "hidden": c.get("is_hidden"),
+                 "mine": (c.get("from") or {}).get("id") == self.page,
+                 "answered": any((x.get("from") or {}).get("id") == self.page for x in c.get("comments", {}).get("data", []))}
+                for c in r.get("data", [])]
+
+    def reply(self, cid, text): _req(f"{GRAPH}/{cid}/comments", self.token, data={"message": text})
+    def comment(self, post_id, text): _req(f"{GRAPH}/{post_id}/comments", self.token, data={"message": text})
+
+
+class YouTubeError(MetaError):
+    pass
+
+
+class YouTube:
+    name, key, title = "youtube", "yt:", "YouTube"
+    API = "https://www.googleapis.com/youtube/v3"
+
+    def __init__(self):
+        self.cid, self.secret = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET")
+        self.refresh = os.environ.get("YT_COMMENTS_REFRESH_TOKEN")
+        self.ok = bool(self.cid and self.secret and self.refresh)
+        self.access, self.me = None, None
+
+    def _call(self, path, params=None, body=None):
+        import urllib.error, urllib.request
+        if self.access is None:
+            data = urllib.parse.urlencode({"client_id": self.cid, "client_secret": self.secret,
+                                           "refresh_token": self.refresh, "grant_type": "refresh_token"}).encode()
+            try:
+                with urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", data=data), timeout=60) as r:
+                    self.access = json.loads(r.read())["access_token"]
+            except urllib.error.HTTPError as e:
+                raise YouTubeError(f"YouTube sign-in failed: HTTP {e.code} {e.read().decode(errors='replace')[:200]}") from None
+        url = f"{self.API}/{path}?{urllib.parse.urlencode(params or {})}"
+        h = {"Authorization": f"Bearer {self.access}"}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode(); h["Content-Type"] = "application/json"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=60) as r:
+                return json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            raise YouTubeError(f"YouTube {path}: HTTP {e.code} {e.read().decode(errors='replace')[:300]}") from None
+
+    def whoami(self):
+        if self.me is None:
+            ch = self._call("channels", {"part": "id,snippet", "mine": "true"}).get("items", [{}])[0]
+            self.me, self.channel_title = ch.get("id"), ch.get("snippet", {}).get("title", "?")
+        return self.channel_title
+
+    def posts(self, items):
+        self.whoami()
+        now = dt.datetime.now(UTC)
+        return [(i["video_id"], i, f"https://youtube.com/shorts/{i['video_id']}") for i in items
+                if i.get("video_id") and _recent(i) and (not i.get("publish_at") or _ts(i["publish_at"]) <= now)]
+
+    def comments(self, post_id):
+        try:
+            r = self._call("commentThreads", {"part": "snippet,replies", "videoId": post_id, "maxResults": 100,
+                                              "order": "time", "textFormat": "plainText"})
+        except YouTubeError as e:
+            if "commentsDisabled" in str(e) or "videoNotFound" in str(e): return []
+            raise
+        out = []
+        for t in r.get("items", []):
+            top = t["snippet"]["topLevelComment"]["snippet"]
+            author = lambda s: (s.get("authorChannelId") or {}).get("value")
+            out.append({"id": t["id"], "text": top.get("textOriginal") or top.get("textDisplay", ""),
+                        "ts": _ts(top["publishedAt"]), "hidden": False, "mine": author(top) == self.me,
+                        "answered": any(author(c["snippet"]) == self.me for c in t.get("replies", {}).get("comments", []))})
+        return out
+
+    def reply(self, cid, text):
+        self._call("comments", {"part": "snippet"}, {"snippet": {"parentId": cid, "textOriginal": text}})
+
+    def comment(self, post_id, text):
+        self._call("commentThreads", {"part": "snippet"},
+                   {"snippet": {"videoId": post_id, "topLevelComment": {"snippet": {"textOriginal": text}}}})
+
+
+def _recent(item):
+    day = item.get("posted_on") or item.get("shared_on")
+    if not day: return False
+    try: d = dt.date.fromisoformat(day[:10])
+    except ValueError: return False
+    return d >= dt.datetime.now(IST).date() - dt.timedelta(days=MEDIA_DAYS)
+
+
+def platforms():
+    return [p() for p in (Instagram, Facebook, YouTube) if p.name in PLATFORMS]
+
+
+def all_items():
+    out = []
+    for name in LISTS:
+        p = ROOT / name
+        if p.exists(): out += json.loads(p.read_text(encoding="utf-8"))
     return out
-
-
-def post_reply(comment_id, token, message):
-    return _req(f"{GRAPH}/{comment_id}/replies", token, data={"message": message})["id"]
 
 
 # ---------------------------------------------------------------- jobs
 
 def check():
-    ig, token = os.environ.get("META_IG_USER_ID"), os.environ.get("META_PAGE_TOKEN")
-    if not (ig and token):
-        summary("META_IG_USER_ID / META_PAGE_TOKEN are not set."); return 1
-    try:
-        name = own_username(ig, token)
-        media = recent_media(ig, token)
-        for m in media[:1]:
-            comments(m["id"], token)   # needs instagram_manage_comments
-        summary(f"✅ Instagram @{name}: can read comments ({len(media)} recent posts with comments).")
-    except MetaError as e:
-        summary(f"❌ Instagram comments: {e}\n\nThe token probably lacks instagram_manage_comments.")
-        return 1
+    bad = 0
+    for p in platforms():
+        if not p.ok:
+            summary(f"➖ {p.title}: not set up (secrets missing), skipped."); continue
+        try:
+            who = p.whoami()
+            posts = p.posts(all_items())
+            for post_id, _, _ in posts[:1]:
+                p.comments(post_id)
+            summary(f"✅ {p.title} {who}: can read comments ({len(posts)} recent posts).")
+        except MetaError as e:
+            bad += 1
+            hint = {"instagram": "the token needs instagram_manage_comments",
+                    "facebook": "the token needs pages_manage_engagement and pages_read_user_content",
+                    "youtube": "YT_COMMENTS_REFRESH_TOKEN needs the youtube.force-ssl scope"}[p.name]
+            summary(f"❌ {p.title}: {e}\n\nProbably {hint}.")
     summary(f"Mode: **{MODE}** ({'replies are posted' if LIVE else 'drafts only, nothing is posted'}).")
-    return 0
+    return 1 if bad else 0
 
 
-def run():
-    ig, token = os.environ.get("META_IG_USER_ID"), os.environ.get("META_PAGE_TOKEN")
-    if not (ig and token):
-        summary("Comment replies: META_IG_USER_ID / META_PAGE_TOKEN not set; nothing to do.")
-        return 0
-
-    st = load_state()
-    now = dt.datetime.now(UTC)
+def run_platform(p, items, st, now):
     stamp = now.isoformat()
     today = now.astimezone(IST).date().isoformat()
-    me = own_username(ig, token).lower()
-    items = queue_items()
-    too_old = now - dt.timedelta(hours=MAX_AGE_H)
-    budget = min(MAX_PER_RUN, MAX_PER_DAY - st["days"].get(today, 0))
+    day_key = today + (f":{p.name}" if p.key else "")
+    cap = MAX_YT_PER_DAY if p.name == "youtube" else MAX_PER_DAY
+    budget = min(MAX_PER_RUN, cap - st["days"].get(day_key, 0))
     recent = list(st["recent"])   # drafts only count within this run, so going live can reuse them
-
+    too_old = now - dt.timedelta(hours=MAX_AGE_H)
     lines, owner_lines, n_sent, n_ign, left = [], [], 0, 0, 0
-    for m in recent_media(ig, token):
-        quiz = post_quiz(items.get(str(m["id"])))
-        for c in sorted(comments(m["id"], token), key=lambda c: c["timestamp"]):
-            if (c.get("username") or "").lower() == me or c.get("hidden"): continue
-            if _ts(c["timestamp"]) < too_old: continue
-            prev = st["seen"].get(c["id"])
-            if prev and (prev["a"] != "draft" or not LIVE): continue
-            if any((r.get("username") or "").lower() == me for r in c.get("replies", {}).get("data", [])):
-                st["seen"][c["id"]] = {"a": "reply", "t": stamp}; continue
 
-            kind, why = classify(c.get("text"), quiz)
+    for post_id, item, link in p.posts(items):
+        quiz = post_quiz(item)
+        cs = p.comments(post_id)
+
+        # our own first comment with the question, once the quiz video is public
+        fk = f"first:{p.key}{post_id}"
+        if FIRST_COMMENT and quiz and quiz.get("first") and fk not in st["seen"] and item and \
+                (item.get("posted_on") or "") >= (now.astimezone(IST).date() - dt.timedelta(days=2)).isoformat():
+            if any(c["mine"] for c in cs):
+                st["seen"][fk] = {"a": "first", "t": stamp}
+            else:
+                text = random.choice(FIRST[quiz["first"]]).format(a=quiz.get("a", "A"), b=quiz.get("b", "B"))
+                if LIVE:
+                    try:
+                        p.comment(post_id, text); st["seen"][fk] = {"a": "first", "t": stamp}
+                        lines.append(f"- First comment on {link}: **{text}**")
+                    except MetaError as e:
+                        print(f"{p.title} first comment failed: {e}", flush=True)
+                else:
+                    lines.append(f"- First comment on {link} (draft): **{text}**")
+
+        for c in sorted(cs, key=lambda c: c["ts"]):
+            if c["mine"] or c.get("hidden") or c["ts"] < too_old: continue
+            k = p.key + c["id"]
+            prev = st["seen"].get(k)
+            if prev and (prev["a"] != "draft" or not LIVE): continue
+            if c["answered"]:
+                st["seen"][k] = {"a": "reply", "t": stamp}; continue
+
+            kind, why = classify(c["text"], quiz)
             if kind == "ignore":
-                st["seen"][c["id"]] = {"a": "ignore", "t": stamp}; n_ign += 1; continue
+                st["seen"][k] = {"a": "ignore", "t": stamp}; n_ign += 1; continue
             if kind == "owner":
-                st["seen"][c["id"]] = {"a": "owner", "t": stamp}
-                owner_lines.append(f"- “{_short(c.get('text'), 60)}” ({why}) on {m.get('permalink', m['id'])}")
+                st["seen"][k] = {"a": "owner", "t": stamp}
+                owner_lines.append(f"- “{_short(c['text'], 60)}” ({why}) on {link}")
                 continue
             if budget <= 0:
                 left += 1; continue
             reply = pick(kind, quiz, recent)
             if LIVE:
                 try:
-                    post_reply(c["id"], token, reply)
+                    p.reply(c["id"], reply)
                 except MetaError as e:
-                    print(f"Reply failed: {e}", flush=True); continue
-                st["seen"][c["id"]] = {"a": "reply", "t": stamp}
-                st["days"][today] = st["days"].get(today, 0) + 1
+                    print(f"{p.title} reply failed: {e}", flush=True); continue
+                st["seen"][k] = {"a": "reply", "t": stamp}
+                st["days"][day_key] = st["days"].get(day_key, 0) + 1
                 st["recent"].append(reply)
                 time.sleep(random.uniform(6, 15))   # don't fire replies in a burst
             else:
-                st["seen"][c["id"]] = {"a": "draft", "t": stamp}
+                st["seen"][k] = {"a": "draft", "t": stamp}
             recent.append(reply); budget -= 1; n_sent += 1
-            lines.append(f"- “{_short(c.get('text'), 70)}” ({why}) → **{reply}**")
+            lines.append(f"- “{_short(c['text'], 70)}” ({why}) → **{reply}**")
 
     if not (lines or owner_lines or n_ign or left):
-        save_state(st); print("No new comments."); return 0
-    head = f"## Instagram comment replies ({'live' if LIVE else 'DRAFT, nothing posted'})"
+        return None
     verb = "posted" if LIVE else "drafted"
-    out = [head, f"{n_sent} replies {verb}, {len(owner_lines)} left for Afsal, {n_ign} ignored as spam.", "", *lines]
-    if owner_lines: out += ["", "### For Afsal to answer", *owner_lines]
-    if left: out += ["", f"_{left} more wait for the next run (limits: {MAX_PER_RUN} a run, {MAX_PER_DAY} a day)._"]
-    summary("\n".join(out))
+    out = [f"### {p.title}", f"{n_sent} replies {verb}, {len(owner_lines)} left for Afsal, {n_ign} ignored as spam.", "", *lines]
+    if owner_lines: out += ["", "**For Afsal to answer**", *owner_lines]
+    if left: out += ["", f"_{left} more wait for the next run (limits: {MAX_PER_RUN} a run, {cap} a day)._"]
+    return "\n".join(out)
+
+
+def run():
+    st = load_state()
+    now = dt.datetime.now(UTC)
+    items = all_items()
+    parts, failed = [], 0
+    for p in platforms():
+        if not p.ok: continue
+        try:
+            part = run_platform(p, items, st, now)
+            if part: parts.append(part)
+        except MetaError as e:
+            failed += 1
+            parts.append(f"### {p.title}\n❌ {e}")
     save_state(st)
-    return 0
+    if parts:
+        summary(f"## Comment replies ({'live' if LIVE else 'DRAFT, nothing posted'})\n\n" + "\n\n".join(parts))
+    else:
+        print("No new comments.")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
