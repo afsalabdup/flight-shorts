@@ -233,7 +233,7 @@ def tex_europa(rng):
     f = _fbm(rng); big = _noise(rng, 128, 1.5)
     col = _mix((214, 204, 186), (236, 230, 218), 0.5 + 0.3 * f)
     col = _mix(col, (176, 140, 110), np.clip(0.3 * big + 0.1, 0, 0.35))              # mottled chaos terrain
-    lines = _cracks(rng, 5, 0.03, 384) * 0.9 + _cracks(rng, 6, 0.02, 192) * 0.6
+    lines = _cracks(rng, 5, 0.03, 384) * 0.9 + _cracks(rng, 8, 0.022, 256) * 0.75 + _cracks(rng, 6, 0.02, 192) * 0.6
     col = _mix(col, (138, 78, 48), np.clip(lines, 0, 1) * 0.85)
     return col, lines * 0.3 + f * 0.05
 
@@ -258,10 +258,12 @@ def tex_enceladus(rng):
     col = _mix((226, 232, 238), (252, 252, 255), 0.5 + 0.3 * f)
     north = np.clip((lat + 10) / 40, 0, 1)                                              # old cratered north, smooth south
     hgt = _craters(rng, lat, lon, 700, 0.3, 6.0, 0.7) * north
+    # the four parallel "tiger stripes" across the south pole, drawn in a polar view (degrees from the pole)
+    rho = 90 + lat; px = rho * np.cos(np.radians(lon)); py = rho * np.sin(np.radians(lon))
+    wob = 0.8 * np.sin(px * 0.35)
     stripes = np.zeros_like(lat)
-    for k in range(4):                                                                  # the four "tiger stripes"
-        la0 = -78 + k * 3.5 + 1.5 * np.sin(np.radians(lon * 2 + k * 40))
-        stripes = np.maximum(stripes, np.exp(-((lat - la0) / 0.7) ** 2))
+    for k in range(4):
+        stripes = np.maximum(stripes, np.exp(-((py - (k - 1.5) * 5.0 - wob) / 0.6) ** 2) * np.clip((13 - np.abs(px)) / 2, 0, 1))
     col = _mix(col, (120, 170, 210), stripes * 0.8)
     return col * 1.05, hgt + f * 0.15
 
@@ -272,9 +274,10 @@ def tex_pluto(rng):
     col = _mix((176, 150, 124), (214, 194, 170), 0.5 + 0.3 * f)
     dark = np.clip((1.2 - _spot(lat + big * 4, lon + big * 6, -10, -90, 85, 15)) * 2, 0, 1)   # dark reddish belt
     col = _mix(col, (98, 52, 34), dark * 0.85)
-    heart = np.minimum(_spot(lat + big * 2, lon + big * 2, 24, -16, 24, 30),            # bright heart (Tombaugh Regio)
-                       _spot(lat + big * 2, lon + big * 2, 16, 22, 26, 26))
-    heart = np.minimum(heart, _spot(lat, lon, -8, 2, 18, 16) + 0.15)
+    # bright heart (Tombaugh Regio), from the heart curve (x²+y²-1)³ - x²y³ <= 0 in map degrees
+    x = ((lon + big * 1.5 + 180) % 360 - 180 - 2) / 30; y = (lat + big * 1.5 - 12) / 30 * 1.15
+    h = (x ** 2 + y ** 2 - 1) ** 3 - x ** 2 * y ** 3
+    heart = 1.0 + np.clip(h * 6, -0.6, 1.0)         # < 1 inside, so the masks below keep their old form
     col = _mix(col, (246, 238, 226), np.clip((1.1 - heart) * 3, 0, 1) * 0.95)
     hgt = _craters(rng, lat, lon, 300, 0.4, 5.0, 0.5) * (1 - np.clip((1.1 - heart) * 3, 0, 1))
     return col, hgt + f * 0.2
@@ -297,7 +300,7 @@ BODIES = {
     "titan":     dict(tex=tex_titan,     flat=1.0, rings=None, tilt=0,  spin=3.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), atmo=(240, 170, 80)),
     "europa":    dict(tex=tex_europa,    flat=1.0, rings=None, tilt=0,  spin=3.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=0.8),
     "io":        dict(tex=tex_io,        flat=1.0, rings=None, tilt=0,  spin=3.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=0.6),
-    "enceladus": dict(tex=tex_enceladus, flat=1.0, rings=None, tilt=40, spin=2.5, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=1.2),
+    "enceladus": dict(tex=tex_enceladus, flat=1.0, rings=None, tilt=-80, spin=2.5, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=1.2),
     "pluto":     dict(tex=tex_pluto,     flat=1.0, rings=None, tilt=0,  spin=2.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=1.0),
 }
 

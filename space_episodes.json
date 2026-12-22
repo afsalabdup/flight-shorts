@@ -1849,7 +1849,8 @@
      "text": "1/7",
      "label": "GRAVITY VS EARTH",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "lakes",
@@ -1863,7 +1864,8 @@
      "label": "SURFACE TEMP",
      "color": "cyan",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "size",
@@ -2020,7 +2022,8 @@
      "fmt": "{:.0f}×",
      "label": "EARTH'S OCEAN WATER",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "ice",
@@ -2033,7 +2036,8 @@
      "text": "CRACKS",
      "label": "RED-BROWN LINES",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "life",
@@ -2046,7 +2050,8 @@
      "text": "2030",
      "label": "ARRIVES AT JUPITER",
      "at": 1
-    }
+    },
+    "mid": ""
    }
   ],
   "hilite": [
@@ -2202,7 +2207,8 @@
      "text": "MELTED ROCK",
      "label": "TIDAL HEATING",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "lava",
@@ -2356,7 +2362,8 @@
      "label": "GEYSERS FOUND",
      "count": true,
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "bright",
@@ -2527,7 +2534,8 @@
      "text": "2178",
      "label": "FIRST ORBIT DONE",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "heart",
@@ -2540,7 +2548,8 @@
      "text": "NITROGEN ICE",
      "label": "THE HEART",
      "at": 1
-    }
+    },
+    "mid": ""
    },
    {
     "scene": "size",
