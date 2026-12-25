@@ -15,7 +15,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
 
-from .bodies import BODIES, texture
+from . import exotic
+from .bodies import BODIES, MAG_LAT, texture
 from .common import FONTS, FPS, H, SS, W, episode, scene_win
 
 
@@ -132,6 +133,10 @@ def camera(t):
     d0, d1 = b["dist"]
     dist = lerp(d0, d1, smooth(u * 1.1))
     if t < 3.0: dist = lerp(d0 * 0.81, d0, smooth(t / 3.0))
+    z = E.ep.get("zoom")   # move in close for one scene, then back out
+    if z:
+        s, e, _ = scene_win(E.script, z["scene"])
+        dist = lerp(dist, z["dist"], smooth((t - s + 0.5) / 1.6) * (1 - smooth((t - e) / 1.2)))
     pos = dist * np.array([math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)])
     fwd = -pos / np.linalg.norm(pos)
     right = np.cross(fwd, np.array([0, 0, 1.0])); right /= np.linalg.norm(right)
@@ -143,7 +148,8 @@ def camera(t):
 
 def render_scene(t):
     b = E.body
-    pos, fwd, right, up, focal = camera(t)
+    cam = pos, fwd, right, up, focal = camera(t)
+    if b.get("kind") == "hole": return exotic.black_hole(t, cam, GX, GY, E.bg)
     Dw = fwd * focal + right * GX[..., None] + up * GY[..., None]
     Dw /= np.linalg.norm(Dw, axis=-1, keepdims=True)
     RbT = E.Rb.T
@@ -175,7 +181,7 @@ def render_scene(t):
         mu = view
         pcol = col * (0.42 + 0.58 * mu ** 0.55)[..., None]
         out = np.clip(dmin - 1, 0, None)
-        glow = (np.exp(-out * 7) * 0.9 + np.exp(-out * 1.6) * 0.35)[..., None] * np.array([255, 160, 60])
+        glow = (np.exp(-out * 7) * 0.9 + np.exp(-out * 1.6) * 0.35)[..., None] * np.array(b.get("glow", (255, 160, 60)))
         img = img + np.where(hit[..., None], 0, glow)
     else:
         if E.grad is not None:   # bump shading from the height map
@@ -211,6 +217,11 @@ def render_scene(t):
         pcol = pcol * (1 - 0.97 * hide) + (np.array([120, 170, 255]) * rim[..., None]) * 0.8 * hide
     pa = np.where(hit, edge_a, 0.0)[..., None]
     img = img * (1 - pa) + pcol * pa
+
+    if b.get("beams"):
+        la, lo = math.radians(MAG_LAT), math.radians(-t * b["spin"] - E.lon_off)
+        axis = E.Rb @ np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
+        img = exotic.beams(img, hit, axis, cam, GX, GY, np.array(b["beams"]))
 
     if E.rings is not None:
         tr = np.where(np.abs(D[..., 2]) > 1e-6, -O[2] / D[..., 2], -1)
@@ -358,12 +369,38 @@ def pair_panel(d, t, p):
         if km > 0: d.text((W * SS / 2 - 10 * SS, y0 + 8 * SS), mid, font=F_LBL, fill=(255, 255, 255, int(A * km)), anchor="mm")
 
 
+def orbits_panel(d, t, p):
+    """The solar system drawn to scale inside a black hole's horizon (`ratio` = horizon / Neptune's orbit)."""
+    s, e, ss = panel_window(p)
+    e -= 0.6
+    if not (s < t < e + 0.4): return
+    a = smooth((t - s) / 0.5) * (1 - smooth((t - e) / 0.4))
+    pos, _, _, _, focal = camera(t)
+    rh = focal / np.linalg.norm(pos); cx, cy = W / 2, CY
+    def ring(r, col, al, wd): d.ellipse(((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS), outline=col + (int(255 * a * al),), width=int(wd * SS))
+    for k in range(0, 360, 10):
+        d.arc(((cx - rh) * SS, (cy - rh) * SS, (cx + rh) * SS, (cy + rh) * SS), k, k + 5, fill=WHITE + (int(170 * a),), width=3 * SS)
+    d.text((cx * SS, (cy - rh - 34) * SS), "EVENT HORIZON", font=F_SM, fill=(220, 225, 240, int(255 * a)), anchor="mm")
+    rn = rh / p["ratio"]
+    for au in (30.07, 19.19, 9.58, 5.20): ring(rn * au / 30.07, BLUE, 1.0, 2.5 if au > 30 else 1.5)
+    d.ellipse(((cx - 4) * SS, (cy - 4) * SS, (cx + 4) * SS, (cy + 4) * SS), fill=GOLD + (int(255 * a),))
+    d.text((cx * SS, (cy + rn + 36) * SS), p["label"], font=F_SM, fill=BLUE + (int(255 * a),), anchor="mm")
+
+
 def hook(d, t):
-    hend = E.segs[1]["start"] + 0.1
+    hend = E.segs[1]["start"] + (-0.35 if E.ep.get("hook_big") else 0.1)   # big hooks clear before the next caption
     if t > hend + 0.4: return
     a = 1 - smooth((t - hend) / 0.35); A = int(255 * a)          # on screen from the very first frame
     sc = 1 + 0.10 * (1 - smooth(t / 0.45))
     lines = E.ep["hook"]
+    if E.ep.get("hook_big"):   # first line is the shocking number: as large as the safe area allows
+        y = 1165 * SS
+        for i, (txt, c) in enumerate(lines):
+            f = fit_font(d, [txt], "InterDisplay-Black.otf", 230 if i == 0 else 96, (860 if i == 0 else 780) * SS)
+            f = font("InterDisplay-Black.otf", f.size / SS * (1 + (sc - 1) * 0.5))
+            d.text((W * SS / 2, y), txt, font=f, fill=colr(c, WHITE) + (A,), anchor="mm", stroke_width=9 * SS, stroke_fill=(0, 0, 0, A))
+            y += (150 if i == 0 else 110) * SS
+        return
     f0 = fit_font(d, [x[0] for x in lines], "InterDisplay-Black.otf", 104, 800 * SS)
     size = f0.size / SS * sc
     f = font("InterDisplay-Black.otf", size)
@@ -427,7 +464,8 @@ def badge(d, t):
     x0 = W * SS / 2 - tw / 2 - 26 * SS; y0 = 190 * SS
     d.rounded_rectangle((x0, y0, x0 + tw + 52 * SS, y0 + 58 * SS), radius=29 * SS, fill=GOLD + (A,))
     d.text((W * SS / 2, y0 + 29 * SS), txt, font=F_BADGE, fill=(20, 14, 4, A), anchor="mm")
-    d.text((W * SS / 2, y0 + 100 * SS), "ScienceTech2020", font=F_SM, fill=(230, 235, 245, int(A * 0.85)), anchor="mm")
+    d.text((W * SS / 2, y0 + 100 * SS), "ScienceTech2020", font=F_SM, fill=(230, 235, 245, int(A * 0.85)), anchor="mm",
+           stroke_width=4 * SS if E.body.get("kind") == "hole" else 0, stroke_fill=(0, 0, 0, 200))   # it sits on the bright disk
 
 
 GRAD = np.zeros((H, W, 4), np.uint8)
@@ -442,7 +480,7 @@ def frame(t):
     ov = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     badge(d, t); hook(d, t)
     for p in E.ep.get("panels", []):
-        (bars_panel if p["type"] == "bars" else pair_panel)(d, t, p)
+        dict(bars=bars_panel, orbits=orbits_panel).get(p["type"], pair_panel)(d, t, p)
     caption(d, t); quiz_overlay(d, t); end_card(d, t)
     base.alpha_composite(ov.resize((W, H), Image.LANCZOS))
     f = smooth((E.dur - t) / 0.6)   # no fade-in: frame 1 is the full picture (also the cover)
