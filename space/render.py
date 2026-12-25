@@ -388,7 +388,7 @@ def orbits_panel(d, t, p):
 
 
 def hook(d, t):
-    hend = E.segs[1]["start"] + 0.1
+    hend = E.segs[1]["start"] + (-0.35 if E.ep.get("hook_big") else 0.1)   # big hooks clear before the next caption
     if t > hend + 0.4: return
     a = 1 - smooth((t - hend) / 0.35); A = int(255 * a)          # on screen from the very first frame
     sc = 1 + 0.10 * (1 - smooth(t / 0.45))
