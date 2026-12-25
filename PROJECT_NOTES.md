@@ -140,7 +140,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 | File | Role |
 |---|---|
 | `toon.py` | Cairo vector kit: eyes, brows, mouths, sweat, octopus "Ollie", fish "Dr. Finn", drops, sea set, bubble wipe, labels. Font: Fredoka (OFL) |
-| `episodes/*.py` | One module per episode: `LINES`, `VOICES`, `WHO_COLORS`, `HILITE`, `HOOK`, `HOOK_UNTIL`, `setup`, `transitions`, `draw`, `sfx`. Current modules: octopus, honey (hamster explorer, mummy, germs, bee), banana (owl professor, Geiger counter), cleopatra (queen, astronaut, timeline) |
+| `episodes/*.py` | One module per episode: `LINES`, `VOICES`, `WHO_COLORS`, `HILITE`, `HOOK`, `HOOK_UNTIL`, `setup`, `transitions`, `draw`, `sfx`. Current modules: octopus, honey (hamster explorer, mummy, germs, bee), banana (owl professor, Geiger counter), cleopatra (queen, astronaut, timeline), cloud (cloud, elephant), wombat (wombat, gut cutaway), lightning (bolt, Sun, cat), shark (shark, tree, dinosaur) |
 | `voice.py` | Kokoro narrator `af_heart`; character voices are pitched up by resampling |
 | `audio.py` | Karplus-Strong ukulele strums, bass, shaker, glockenspiel, and a sound-effects kit (thump, boing, pop, whoosh, slide, ding, beep, bubbles, buzz, clicks, creak, sparkle) |
 | `render.py` | Badge, opening hook title, pop-in captions, follow card, bubble transitions, opening punch-in zoom |
@@ -248,9 +248,9 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - Queued: #4 Mars (12 Dec), #5 Neptune, #6 Uranus, #7 Mercury, #8 Moon, #9 Sun (Thu 24 Dec).
   - **Empty from Sat 26 Dec.**
 - **Cartoons:**
-  - Posted: #1 Octopus (10 Dec), #2 Honey (13 Dec).
-  - Queued: #3 Banana (20 Dec), #4 Cleopatra (27 Dec).
-  - **Empty from Sun 3 Jan.**
+  - Posted: #1 Octopus (10 Dec), #2 Honey (13 Dec), #3 Banana (20 Dec).
+  - Queued: #4 Cleopatra (27 Dec), #5 Cloud (3 Jan), #6 Wombat (10 Jan), #7 Lightning (17 Jan), #8 Shark (24 Jan).
+  - **Empty from Sun 31 Jan.**
 
 ---
 
@@ -259,7 +259,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 1. **Verify real flight times for routes #19–35** and fill `flight_min`. Afsal said he would ask when ready.
 2. **Next Space Facts batch, from 26 Dec.** Ideas: a Milky Way galaxy renderer (a warped disc that "flaps"; the galaxy moves about 600 km/s), Andromeda collision, Sgr A* black hole, a 230-million-year galactic orbit, Titan, Europa.
    - Every fact must be checked; use "about" for numbers that vary.
-3. **Next cartoon batch, from 3 Jan.**
+3. **Next cartoon batch, from 31 Jan.**
    - Each episode needs its own module and characters.
    - The hook must name the subject, and the key object must be visible on frame 1.
 4. **Analytics review after 1–2 weeks:** "Viewed vs. swiped away", average view duration and subscribers per series. Then double down on the best series.

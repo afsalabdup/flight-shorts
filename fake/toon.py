@@ -346,3 +346,40 @@ def label(c, s, x, y, tx, ty, a=1.0, size=40, col=hexc("#ffe066")):
     w = text_width(c, s, size) + 40
     rounded(c, x - w / 2, y - size * 0.8, w, size * 1.6, size * 0.8); fill_stroke(c, col, 5, alpha=a)
     text(c, s, x, y, size, INK, alpha=a)
+
+
+def card(c, x, y, lines, a=1.0, w=None, fill="#fff4d6"):
+    """Rounded fact card centred on (x, y).  lines: [(text, size, colour)]"""
+    if a <= 0: return
+    w = w or max(text_width(c, s, z) for s, z, _ in lines) + 70
+    h = sum(z * 1.25 for _, z, _ in lines) + 36
+    k = 0.8 + 0.2 * ease_out_back(a)
+    c.save(); c.translate(x, y); c.scale(k, k)
+    rounded(c, -w / 2, -h / 2, w, h, 34); fill_stroke(c, hexc(fill), 6, alpha=min(1, a))
+    yy = -h / 2 + 18
+    for s, z, col in lines:
+        text(c, s, 0, yy + z * 0.62, z, hexc(col) if isinstance(col, str) else col, alpha=min(1, a)); yy += z * 1.25
+    c.restore()
+
+
+def puffs(c, blobs, col, lw=7, alpha=1.0):
+    """One outlined shape made of overlapping ellipses [(x, y, rx, ry)]: clouds, treetops, smoke."""
+    if alpha < 1: c.push_group()
+    c.set_source_rgba(*INK, 1)
+    for x, y, rx, ry in blobs: ellipse(c, x, y, rx + lw, ry + lw); c.fill()
+    c.set_source_rgba(*col[:3], 1)
+    for x, y, rx, ry in blobs: ellipse(c, x, y, rx, ry); c.fill()
+    if alpha < 1: c.pop_group_to_source(); c.paint_with_alpha(alpha)
+
+
+def vgrad(c, stops, y0=0, y1=H):
+    """Fill the frame with a vertical gradient: stops [(offset, '#hex')]."""
+    g = cairo.LinearGradient(0, y0, 0, y1)
+    for o, h in stops: g.add_color_stop_rgb(o, *hexc(h)[:3])
+    c.set_source(g); c.paint()
+
+
+def ground(c, y, top, bottom, bump=30):
+    c.move_to(-20, y); c.curve_to(300, y - bump, 700, y + bump, W + 20, y - bump * 0.4); c.line_to(W + 20, H + 20); c.line_to(-20, H + 20); c.close_path()
+    g = cairo.LinearGradient(0, y, 0, H); g.add_color_stop_rgb(0, *hexc(top)[:3]); g.add_color_stop_rgb(1, *hexc(bottom)[:3])
+    c.set_source(g); c.fill_preserve(); c.set_source_rgba(*INK, 1); c.set_line_width(6); c.stroke()
