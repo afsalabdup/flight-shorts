@@ -397,7 +397,7 @@ def orbits_panel(d, t, p):
 def engulf_panel(d, t, p):
     """Planet orbits to scale on the face of a giant star (`items`: [label, orbit / star radius, line it appears on])."""
     s, e, ss = panel_window(p)
-    e -= 0.6
+    e += 0.5      # hold the last ring
     if not (s < t < e + 0.4): return
     out = 1 - smooth((t - e) / 0.4)
     pos, _, _, _, focal = camera(t)
@@ -405,7 +405,7 @@ def engulf_panel(d, t, p):
     d.ellipse(((cx - 5) * SS, (cy - 5) * SS, (cx + 5) * SS, (cy + 5) * SS), fill=WHITE + (int(255 * out),))
     for i, (label, k, line) in enumerate(p["items"]):
         n_before = sum(x[2] == line for x in p["items"][:i])      # same line: one after the other
-        a = int(255 * out * smooth((t - ss[line]["start"] - 0.2 - 0.8 * n_before) / 0.4)); r = R * k
+        a = int(255 * out * smooth((t - ss[line]["start"] - 0.2 - 0.6 * n_before) / 0.4)); r = R * k
         for col, wd in (((40, 5, 0), 8), (WHITE, 4)):
             d.ellipse(((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS), outline=col + (a if wd == 4 else a // 2,), width=wd * SS)
         y = cy - r - 28 if i else cy + R * p["items"][1][1] + 28    # the first label goes below the second ring
