@@ -130,6 +130,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 |---|---|
 | `bodies.py` | Procedural textures and settings for saturn, jupiter, neptune, uranus, venus, mars, mercury, moon and sun: bands, Great Red Spot, craters with bump maps, maria, sunspots, rings |
 | `render.py` | Ray-cast oblate planet, ring profile with mutual shadows, atmosphere halo, emissive Sun, starfield and nebula, karaoke captions, `bars` and `pair` panels, hook, end card. Feature-facing camera via the episode's `face` field |
+| `exotic.py` | Black hole (light paths traced around it, orbiting disk, bent starfield) and the neutron star's two beams |
 | `narrate.py` | Kokoro ONNX voice: blend of 0.6 `am_michael` + 0.4 `am_onyx`, short lines with pauses; downloads the model to `.cache/space/kokoro` |
 | `audio.py` | Synthesized choir ("aah/ooh" formants, one of 4 chord progressions per episode), shimmer, whooshes, pings, dry voice EQ, ducking |
 | `make.py`, `pipeline.py`, `common.py` | Episode build and job entry |

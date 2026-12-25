@@ -2614,5 +2614,354 @@
    "ScienceTech2020"
   ],
   "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
+ },
+ {
+  "n": 15,
+  "body": "black_hole",
+  "slug": "black_hole_3_million_earths_wide",
+  "status": "todo",
+  "title": "This Black Hole Is 3 Million Earths Wide?! 🕳️ #shorts #space",
+  "hook": [
+   [
+    "3 MILLION",
+    "gold"
+   ],
+   [
+    "EARTHS WIDE",
+    "white"
+   ],
+   [
+    "ONE BLACK HOLE",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "Three million Earths could line up across this black hole.",
+    "3 million Earths could line up across this black hole.",
+    0.35,
+    1.0
+   ],
+   [
+    "hook",
+    "And yes, it's real.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "mass",
+    "It has the mass of six and a half billion Suns.",
+    "It has the mass of 6.5 billion Suns.",
+    0.4,
+    0.95
+   ],
+   [
+    "mass",
+    "In a galaxy fifty-five million light-years away.",
+    "In a galaxy 55 million light-years away.",
+    0.85,
+    0.95
+   ],
+   [
+    "size",
+    "The orbit of every planet we know, out to Neptune, would fit inside.",
+    "Every planet's orbit, out to Neptune, would fit inside.",
+    0.4,
+    0.95
+   ],
+   [
+    "size",
+    "With plenty of room to spare.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "photo",
+    "In twenty nineteen, it became the first black hole ever pictured.",
+    "In 2019, it became the first black hole ever pictured.",
+    0.4,
+    0.95
+   ],
+   [
+    "photo",
+    "A dark shadow, inside a ring of glowing gas.",
+    null,
+    0.7,
+    0.95
+   ],
+   [
+    "photo",
+    "Cross its edge, and not even light gets out.",
+    null,
+    0.9,
+    0.92
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "mass",
+    "type": "pair",
+    "left": {
+     "value": 6.5,
+     "fmt": "{:.1f} billion",
+     "label": "TIMES THE SUN'S MASS",
+     "count": true
+    },
+    "right": {
+     "text": "55M ly",
+     "label": "FROM EARTH",
+     "at": 1
+    },
+    "mid": ""
+   },
+   {
+    "scene": "size",
+    "type": "orbits",
+    "ratio": 4.3,
+    "label": "NEPTUNE'S ORBIT"
+   },
+   {
+    "scene": "photo",
+    "type": "pair",
+    "left": {
+     "text": "M87*",
+     "label": "ITS NAME"
+    },
+    "right": {
+     "text": "2019",
+     "label": "FIRST PICTURE"
+    },
+    "mid": ""
+   }
+  ],
+  "zoom": {
+   "scene": "size",
+   "dist": 14.5
+  },
+  "hilite": [
+   "million",
+   "real.",
+   "billion",
+   "suns.",
+   "fit",
+   "inside.",
+   "room",
+   "first",
+   "shadow,",
+   "light",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "PULSAR",
+   "QUASAR",
+   "MILKY WAY",
+   "SUPERNOVA"
+  ],
+  "nebula": [
+   26,
+   16,
+   34
+  ],
+  "description": "M87*, the black hole at the centre of the galaxy M87, is just under 40 billion km across: about 3 million Earths side by side. It has 6.5 billion times the mass of our Sun and sits 55 million light-years away.\nThe orbits of all the planets, out to Neptune (about 9 billion km across), would fit inside it. In 2019 it became the first black hole ever pictured, by the Event Horizon Telescope.\nThe black hole here is an illustration; the bending of light is calculated.\n\nWhat should we explore next? 👇\n\n#blackhole #m87 #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "black hole",
+   "m87 black hole",
+   "event horizon",
+   "supermassive black hole",
+   "size comparison",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
+ },
+ {
+  "n": 16,
+  "body": "neutron_star",
+  "slug": "neutron_star_1_billion_tonnes",
+  "status": "todo",
+  "title": "A Sugar Cube That Weighs 1 BILLION Tonnes?! 🌟 #shorts #space",
+  "hook": [
+   [
+    "1 BILLION",
+    "gold"
+   ],
+   [
+    "TONNES",
+    "gold"
+   ],
+   [
+    "IN A SUGAR CUBE",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "One billion tonnes. That's a single sugar cube of this star.",
+    "1 billion tonnes. That's a single sugar cube of this star.",
+    0.35,
+    1.0
+   ],
+   [
+    "hook",
+    "About as heavy as a mountain.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "what",
+    "It's a neutron star.",
+    null,
+    0.3,
+    0.95
+   ],
+   [
+    "what",
+    "The crushed core left behind when a giant star explodes.",
+    null,
+    0.85,
+    0.95
+   ],
+   [
+    "size",
+    "It's only about twenty kilometres wide.",
+    "It's only about 20 km wide.",
+    0.4,
+    0.95
+   ],
+   [
+    "size",
+    "Yet it packs in the mass of half a million Earths.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "spin",
+    "The fastest one known spins seven hundred and sixteen times every second.",
+    "The fastest one known spins 716 times every second.",
+    0.4,
+    0.95
+   ],
+   [
+    "spin",
+    "That's faster than a kitchen blender.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "size",
+    "type": "bars",
+    "title": "END TO END, IN KM",
+    "items": [
+     {
+      "label": "Neutron star",
+      "value": 20
+     },
+     {
+      "label": "Manhattan",
+      "value": 21.6,
+      "fmt": "{:,.1f}"
+     }
+    ]
+   },
+   {
+    "scene": "spin",
+    "type": "pair",
+    "left": {
+     "value": 716,
+     "label": "SPINS PER SECOND",
+     "count": true
+    },
+    "right": {
+     "text": "43,000",
+     "label": "SPINS PER MINUTE",
+     "at": 1
+    },
+    "mid": ""
+   }
+  ],
+  "hilite": [
+   "billion",
+   "sugar",
+   "cube",
+   "mountain.",
+   "neutron",
+   "star.",
+   "crushed",
+   "half",
+   "million",
+   "blender.",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "MAGNETAR",
+   "QUASAR",
+   "MILKY WAY",
+   "SUPERNOVA"
+  ],
+  "nebula": [
+   14,
+   22,
+   44
+  ],
+  "description": "A sugar cube of neutron star material would weigh about 1 billion tonnes (1 trillion kg) on Earth, about as much as a mountain.\nA neutron star is the crushed core left when a massive star explodes: about 20 km across, with around half a million times Earth's mass. The fastest one known spins about 716 times every second (43,000 times a minute). The spin in this video is slowed down so you can see it.\n\nWhat should we explore next? 👇\n\n#neutronstar #pulsar #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "neutron star",
+   "pulsar",
+   "densest object",
+   "neutron star sugar cube",
+   "size comparison",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
  }
 ]

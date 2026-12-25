@@ -283,9 +283,28 @@ def tex_pluto(rng):
     return col, hgt + f * 0.2
 
 
+def tex_neutron(rng):
+    lat, lon = _grid()
+    f = _fbm(rng, cells=(64, 32, 16, 8, 4)); big = _noise(rng, 128, 1.5)
+    col = _mix((110, 175, 285), (225, 250, 300), 0.5 + 0.35 * f + 0.15 * big)
+    col = _mix(col, (250, 262, 290), _cracks(rng, 6, 0.03, 128) * 0.35)
+    w = np.clip((np.abs(lon) - 140) / 35, 0, 1)[..., None]                        # hide the seam where the map's ends meet
+    col = col * (1 - w) + np.roll(col, TW // 2, axis=1) * w
+    phi, lam = np.radians(lat), np.radians(lon); m = np.radians(MAG_LAT)
+    c = np.abs(np.sin(phi) * np.sin(m) + np.cos(phi) * np.cos(m) * np.cos(lam))   # 1 at both magnetic poles
+    return col + np.exp(-(1 - c) / 0.03)[..., None] * np.array([160, 150, 120]), None
+
+
+def tex_none(rng):   # drawn entirely by space/exotic.py
+    return np.zeros((2, 2, 3)), None
+
+
 # ---------------------------------------------------------------- body settings
+MAG_LAT = 50   # neutron star: latitude of the magnetic pole its beam leaves from
 # flat: polar/equatorial radius. tilt: axis tilt toward the camera's side (deg).
 # yaw: turns the tilted axis around the vertical (deg). emissive: glows instead of being lit.
+# glow: halo colour of an emissive body. beams: colour of a neutron star's two beams.
+# kind "hole": a black hole; dist is then in horizon radii.
 # rings: None | "saturn" | "uranus". spin: texture deg/s. dist: camera distance (start, end) in radii.
 BODIES = {
     "saturn":  dict(tex=tex_saturn,  flat=0.902, rings="saturn", tilt=0,   spin=4.0, dist=(8.6, 10.2), roll=-12, el=(24, 15)),
@@ -302,6 +321,9 @@ BODIES = {
     "io":        dict(tex=tex_io,        flat=1.0, rings=None, tilt=0,  spin=3.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=0.6),
     "enceladus": dict(tex=tex_enceladus, flat=1.0, rings=None, tilt=-80, spin=2.5, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=1.2),
     "pluto":     dict(tex=tex_pluto,     flat=1.0, rings=None, tilt=0,  spin=2.0, dist=(6.0, 6.8), roll=-5, el=(8, 4), bump=1.0),
+    "neutron_star": dict(tex=tex_neutron, flat=1.0, rings=None, tilt=8, spin=-100.0, dist=(8.6, 9.6), roll=-8, el=(12, 6), emissive=True,
+                         glow=(90, 150, 255), beams=(150, 200, 255)),
+    "black_hole":   dict(tex=tex_none, flat=1.0, rings=None, spin=0.0, dist=(25, 29), roll=-10, el=(13, 7), kind="hole"),
 }
 
 
