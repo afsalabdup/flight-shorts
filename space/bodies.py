@@ -295,6 +295,35 @@ def tex_neutron(rng):
     return col + np.exp(-(1 - c) / 0.03)[..., None] * np.array([160, 150, 120]), None
 
 
+def _hide_seam(col, lon):
+    w = np.clip((np.abs(lon) - 140) / 35, 0, 1)[..., None]
+    return col * (1 - w) + np.roll(col, TW // 2, axis=1) * w
+
+
+def tex_magnetar(rng):
+    col, _ = tex_neutron(rng)
+    return col @ np.array([[0.55, 0.05, 0.40], [0.35, 0.30, 0.45], [0.20, 0.15, 0.55]]), None      # violet-pink version
+
+
+def tex_giant(rng):
+    lat, lon = _grid()
+    big, mid, fine = _noise(rng, 128, 1.0), _noise(rng, 48, 0.9), _fbm(rng, (32, 16, 8, 4))
+    cell = 0.55 + 0.20 * big + 0.20 * mid + 0.24 * fine                                 # huge boiling cells
+    col = _mix((190, 34, 8), (330, 130, 36), cell)
+    col = _mix(col, (400, 285, 140), np.clip((cell - 0.70) * 1.8, 0, 1))
+    return _hide_seam(col, lon), None
+
+
+def tex_glass(rng):
+    lat, lon = _grid()
+    n, n2, n3 = _noise(rng, 64, 1.5), _noise(rng, 16, 1.0), _noise(rng, 6, 0.8)
+    lw = lat + n * 2.2 + n2 * 0.7
+    prof = 0.5 * np.sin(np.radians(lw) * 14) + 0.3 * np.sin(np.radians(lw) * 33 + 0.7) + 0.2 * np.sin(np.radians(lw) * 71)
+    col = _mix((8, 34, 120), (40, 110, 225), 0.5 + 0.5 * prof)
+    col = _mix(col, (190, 225, 255), np.clip(prof + 0.25 * n2 - 0.62, 0, 1) * 1.5)      # bright glassy cloud streaks
+    return _hide_seam(col + n3[..., None] * 4, lon), None
+
+
 def tex_none(rng):   # drawn entirely by space/exotic.py
     return np.zeros((2, 2, 3)), None
 
@@ -304,7 +333,7 @@ MAG_LAT = 50   # neutron star: latitude of the magnetic pole its beam leaves fro
 # flat: polar/equatorial radius. tilt: axis tilt toward the camera's side (deg).
 # yaw: turns the tilted axis around the vertical (deg). emissive: glows instead of being lit.
 # glow: halo colour of an emissive body. beams: colour of a neutron star's two beams.
-# kind "hole": a black hole; dist is then in horizon radii.
+# field: colour of a magnetar's field lines. kind: drawn whole by space/exotic.py (hole, galaxy, web); dist is in its radii.
 # rings: None | "saturn" | "uranus". spin: texture deg/s. dist: camera distance (start, end) in radii.
 BODIES = {
     "saturn":  dict(tex=tex_saturn,  flat=0.902, rings="saturn", tilt=0,   spin=4.0, dist=(8.6, 10.2), roll=-12, el=(24, 15)),
@@ -324,6 +353,12 @@ BODIES = {
     "neutron_star": dict(tex=tex_neutron, flat=1.0, rings=None, tilt=8, spin=-100.0, dist=(8.6, 9.6), roll=-8, el=(12, 6), emissive=True,
                          glow=(90, 150, 255), beams=(150, 200, 255)),
     "black_hole":   dict(tex=tex_none, flat=1.0, rings=None, spin=0.0, dist=(25, 29), roll=-10, el=(13, 7), kind="hole"),
+    "giant_star": dict(tex=tex_giant, flat=1.0, rings=None, tilt=5, spin=1.5, dist=(5.6, 6.9), roll=0, el=(8, 4), emissive=True, glow=(255, 85, 30)),
+    "glass_planet": dict(tex=tex_glass, flat=0.99, rings=None, tilt=4, spin=9.0, dist=(6.0, 6.8), roll=-6, el=(8, 4), atmo=(90, 150, 255)),
+    "magnetar":   dict(tex=tex_magnetar, flat=1.0, rings=None, tilt=8, spin=-45.0, dist=(11.5, 13), roll=-8, el=(14, 7), emissive=True,
+                       glow=(205, 80, 255), field=(200, 110, 255)),
+    "milky_way":  dict(tex=tex_none, flat=1.0, rings=None, spin=0.0, dist=(4.7, 5.3), roll=-14, el=(64, 36), kind="galaxy"),
+    "universe":   dict(tex=tex_none, flat=1.0, rings=None, spin=0.0, dist=(5.3, 6.0), roll=0, el=(12, 4), kind="web"),
 }
 
 

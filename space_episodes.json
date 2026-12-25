@@ -2963,5 +2963,807 @@
    "ScienceTech2020"
   ],
   "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
+ },
+ {
+  "n": 17,
+  "body": "giant_star",
+  "slug": "giant_star_300000_times_brighter",
+  "status": "todo",
+  "title": "This Star Would Swallow Jupiter?! 🔴 #shorts #space",
+  "hook": [
+   [
+    "300,000×",
+    "gold"
+   ],
+   [
+    "BRIGHTER THAN",
+    "white"
+   ],
+   [
+    "OUR SUN",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "Three hundred thousand times brighter than our Sun.",
+    "300,000 times brighter than our Sun.",
+    0.35,
+    1.0
+   ],
+   [
+    "hook",
+    "This is one single star.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "size",
+    "Put it where our Sun is, and it swallows Earth.",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "size",
+    "Then Mars. Then Jupiter.",
+    null,
+    1.7,
+    0.92
+   ],
+   [
+    "mass",
+    "It's called VY Canis Majoris, and it's tearing itself apart.",
+    null,
+    0.4,
+    0.95
+   ],
+   [
+    "mass",
+    "It may have already thrown off half of its mass.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "fate",
+    "One day, it could collapse straight into a black hole.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "size",
+    "type": "engulf",
+    "items": [
+     [
+      "EARTH",
+      0.151,
+      0
+     ],
+     [
+      "MARS",
+      0.231,
+      1
+     ],
+     [
+      "JUPITER",
+      0.788,
+      1
+     ]
+    ]
+   },
+   {
+    "scene": "mass",
+    "type": "pair",
+    "left": {
+     "text": "VY CMa",
+     "label": "ITS SHORT NAME"
+    },
+    "right": {
+     "text": "1/2",
+     "label": "OF ITS MASS, MAYBE GONE",
+     "at": 1
+    },
+    "mid": ""
+   }
+  ],
+  "hilite": [
+   "brighter",
+   "one",
+   "single",
+   "swallows",
+   "earth.",
+   "jupiter.",
+   "half",
+   "black",
+   "hole.",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "MAGNETAR",
+   "MILKY WAY",
+   "SUPERNOVA",
+   "PULSAR"
+  ],
+  "description": "VY Canis Majoris is a red hypergiant about 300,000 times brighter than our Sun. If it replaced the Sun, its surface would reach out between the orbits of Jupiter and Saturn, swallowing Mercury, Venus, Earth, Mars and Jupiter.\nIt has been throwing off huge clouds of gas and may have already shed half of its mass. It could end as a black hole.\nThe star here is an illustration; the planet orbits are drawn to scale.\n\nWhat should we explore next? 👇\n\n#vycanismajoris #biggeststar #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "biggest star",
+   "vy canis majoris",
+   "red hypergiant",
+   "size comparison",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "nebula": [
+   40,
+   14,
+   10
+  ]
+ },
+ {
+  "n": 18,
+  "body": "glass_planet",
+  "slug": "planet_where_it_rains_glass",
+  "status": "todo",
+  "title": "It May Rain GLASS on This Planet?! 💎 #shorts #space",
+  "hook": [
+   [
+    "8,700 KM/H",
+    "gold"
+   ],
+   [
+    "WINDS THAT MAY",
+    "white"
+   ],
+   [
+    "RAIN GLASS",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "Winds of eight thousand seven hundred kilometres an hour, that may carry glass.",
+    "Winds of 8,700 km/h, that may carry glass.",
+    0.35,
+    1.03
+   ],
+   [
+    "hook",
+    "Sideways.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "wind",
+    "That's about seven times the speed of sound.",
+    "That's about 7 times the speed of sound.",
+    0.85,
+    0.95
+   ],
+   [
+    "blue",
+    "It looks like a calm blue ocean world.",
+    null,
+    0.3,
+    0.95
+   ],
+   [
+    "blue",
+    "But there's no water. The blue comes from tiny glass particles in its hazy sky.",
+    "But the blue comes from tiny glass particles in its hazy sky.",
+    0.95,
+    0.97
+   ],
+   [
+    "heat",
+    "And by day, it's about a thousand degrees Celsius.",
+    "And by day, it's about 1,000°C.",
+    0.4,
+    0.95
+   ],
+   [
+    "heat",
+    "Luckily, it's sixty-three light-years away.",
+    "Luckily, it's 63 light-years away.",
+    0.95,
+    0.95
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "wind",
+    "type": "bars",
+    "title": "WIND SPEED (KM/H)",
+    "items": [
+     {
+      "label": "This planet",
+      "value": 8700
+     },
+     {
+      "label": "Earth's record",
+      "value": 408,
+      "color": "blue"
+     }
+    ]
+   },
+   {
+    "scene": "heat",
+    "type": "pair",
+    "left": {
+     "text": "~1,000°C",
+     "label": "DAYTIME",
+     "color": "orange"
+    },
+    "right": {
+     "text": "63 ly",
+     "label": "FROM EARTH",
+     "at": 1
+    },
+    "mid": ""
+   }
+  ],
+  "hilite": [
+   "winds",
+   "glass",
+   "glass.",
+   "sideways.",
+   "seven",
+   "sound.",
+   "blue",
+   "degrees",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "MAGNETAR",
+   "MILKY WAY",
+   "SUPERNOVA",
+   "TITAN"
+  ],
+  "description": "On the planet HD 189733 b, winds blow at up to 8,700 km/h, about seven times the speed of sound. Scientists think it may rain glass there, sideways.\nIts deep blue colour doesn't come from oceans. It comes from a hazy atmosphere with silicate (glass) particles. The daytime temperature is around 1,000°C, and it's 63 light-years away.\nFor comparison, the strongest wind gust measured on Earth outside a tornado is 408 km/h.\n\nWhat should we explore next? 👇\n\n#exoplanet #glassrain #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "exoplanet",
+   "hd 189733 b",
+   "glass rain planet",
+   "strange planets",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "nebula": [
+   14,
+   24,
+   50
+  ],
+  "glass": [
+   "hook",
+   "wind"
+  ]
+ },
+ {
+  "n": 19,
+  "body": "milky_way",
+  "slug": "milky_way_100_billion_stars",
+  "status": "todo",
+  "title": "Counting the Stars Would Take 3,000 Years?! 🌌 #shorts #space",
+  "hook": [
+   [
+    "100 BILLION",
+    "gold"
+   ],
+   [
+    "STARS IN",
+    "white"
+   ],
+   [
+    "ONE GALAXY",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "At least one hundred billion stars, in one galaxy.",
+    "At least 100 billion stars, in one galaxy.",
+    0.35,
+    1.0
+   ],
+   [
+    "hook",
+    "Ours.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "count",
+    "Count one star every second, and you'd need over three thousand years.",
+    "Count one star every second, and you'd need over 3,000 years.",
+    0.95,
+    0.95
+   ],
+   [
+    "home",
+    "Our Sun is just one of them. Right about here.",
+    null,
+    0.4,
+    0.95
+   ],
+   [
+    "home",
+    "One trip around the galaxy takes us two hundred and fifty million years.",
+    "One trip around the galaxy takes us 250 million years.",
+    0.4,
+    0.97
+   ],
+   [
+    "home",
+    "Last time we were here, dinosaurs were only just appearing.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "light",
+    "Even light needs a hundred thousand years to cross it.",
+    "Even light needs 100,000 years to cross it.",
+    0.95,
+    0.95
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "count",
+    "type": "pair",
+    "left": {
+     "text": "1 per second",
+     "label": "COUNTING STARS"
+    },
+    "right": {
+     "text": "3,000+ years",
+     "label": "TO FINISH"
+    },
+    "mid": ""
+   },
+   {
+    "scene": "home",
+    "type": "marker",
+    "at": [
+     0.5,
+     -1.05
+    ],
+    "label": "YOU ARE HERE"
+   },
+   {
+    "scene": "light",
+    "type": "pair",
+    "left": {
+     "value": 100000,
+     "label": "LIGHT-YEARS WIDE",
+     "count": true
+    },
+    "mid": "",
+    "right": {
+     "text": "25,000",
+     "label": "US TO THE CENTRE"
+    }
+   }
+  ],
+  "hilite": [
+   "billion",
+   "stars,",
+   "ours.",
+   "second,",
+   "years.",
+   "here.",
+   "dinosaurs",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "MAGNETAR",
+   "UNIVERSE",
+   "SUPERNOVA",
+   "QUASAR"
+  ],
+  "description": "Our galaxy, the Milky Way, holds at least 100 billion stars, and maybe as many as 400 billion. Counting them at one per second would take more than 3,000 years.\nIt's about 100,000 light-years across. Our Sun sits roughly halfway out from the centre and takes about 250 million years to go around once.\nThe galaxy here is an illustration: nobody has photographed the Milky Way from outside.\n\nWhat should we explore next? 👇\n\n#milkyway #galaxy #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "milky way",
+   "milky way galaxy",
+   "how many stars",
+   "our galaxy",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "nebula": [
+   14,
+   14,
+   30
+  ]
+ },
+ {
+  "n": 20,
+  "body": "magnetar",
+  "slug": "magnetar_trillion_times_earths_magnetism",
+  "status": "todo",
+  "title": "This Star Could Wipe Your Card From Space?! 🧲 #shorts #space",
+  "hook": [
+   [
+    "1 TRILLION×",
+    "gold"
+   ],
+   [
+    "EARTH'S MAGNETIC",
+    "white"
+   ],
+   [
+    "FIELD",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "Over a trillion times Earth's magnetic field.",
+    null,
+    0.35,
+    1.0
+   ],
+   [
+    "hook",
+    "This is a magnetar.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "card",
+    "It could wipe your bank card from halfway to the Moon.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "what",
+    "It's a dead star, only about twenty kilometres wide.",
+    "It's a dead star, only about 20 km wide.",
+    0.85,
+    0.95
+   ],
+   [
+    "flare",
+    "In two thousand and four, one of them flared.",
+    "In 2004, one of them flared.",
+    0.4,
+    0.95
+   ],
+   [
+    "flare",
+    "In a tenth of a second, it released more energy than our Sun does in a hundred and fifty thousand years.",
+    "0.1 seconds: more energy than 150,000 years of our Sun.",
+    0.45,
+    1.0
+   ],
+   [
+    "flare",
+    "We detected it from fifty thousand light-years away.",
+    "We detected it from 50,000 light-years away.",
+    0.95,
+    0.95
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "card",
+    "type": "pair",
+    "left": {
+     "text": "~190,000 km",
+     "label": "HALFWAY TO THE MOON"
+    },
+    "mid": "",
+    "right": {
+     "text": "~384,000 km",
+     "label": "ALL THE WAY"
+    }
+   },
+   {
+    "scene": "flare",
+    "type": "pair",
+    "from": 1,
+    "left": {
+     "text": "0.1 s",
+     "label": "OF THE FLARE"
+    },
+    "right": {
+     "text": "150,000 yrs",
+     "label": "OF SUNLIGHT"
+    },
+    "mid": ">"
+   }
+  ],
+  "hilite": [
+   "trillion",
+   "magnetar.",
+   "wipe",
+   "moon.",
+   "dead",
+   "flared.",
+   "energy",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "MILKY WAY",
+   "SUPERNOVA",
+   "QUASAR",
+   "UNIVERSE"
+  ],
+  "description": "A magnetar is a neutron star with a magnetic field well over a trillion times stronger than Earth's. It could wipe a bank card from halfway to the Moon.\nOn 27 December 2004, the magnetar SGR 1806-20 flared. In about a tenth of a second it released more energy than the Sun gives off in 150,000 years, and it was detected from about 50,000 light-years away.\nThe field lines here are an illustration.\n\nWhat should we explore next? 👇\n\n#magnetar #neutronstar #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "magnetar",
+   "sgr 1806-20",
+   "strongest magnet in the universe",
+   "neutron star",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "nebula": [
+   34,
+   14,
+   44
+  ],
+  "flare": {
+   "scene": "flare",
+   "from": 1
+  }
+ },
+ {
+  "n": 21,
+  "body": "universe",
+  "slug": "universe_92_billion_light_years",
+  "status": "todo",
+  "title": "The Universe Is 92 BILLION Light-Years Wide?! 🌌 #shorts #space",
+  "hook": [
+   [
+    "92 BILLION",
+    "gold"
+   ],
+   [
+    "LIGHT-YEARS",
+    "white"
+   ],
+   [
+    "WIDE",
+    "white"
+   ]
+  ],
+  "hook_big": true,
+  "lines": [
+   [
+    "hook",
+    "Ninety-two billion light-years wide.",
+    "92 billion light-years wide.",
+    0.3,
+    1.0
+   ],
+   [
+    "hook",
+    "And that's only the part we can see.",
+    null,
+    0.6,
+    1.0
+   ],
+   [
+    "age",
+    "But the universe is just thirteen point eight billion years old.",
+    "But the universe is just 13.8 billion years old.",
+    0.4,
+    0.97
+   ],
+   [
+    "age",
+    "So how? Space itself has been stretching all along.",
+    null,
+    0.95,
+    0.95
+   ],
+   [
+    "count",
+    "It holds at least a hundred billion galaxies. Maybe two trillion.",
+    "It holds at least 100 billion galaxies. Maybe 2 trillion.",
+    0.95,
+    0.95
+   ],
+   [
+    "home",
+    "Our whole Milky Way sits in the middle of this view.",
+    null,
+    0.4,
+    0.95
+   ],
+   [
+    "home",
+    "A speck far too small to see.",
+    null,
+    0.95,
+    0.92
+   ],
+   [
+    "end",
+    "What should we explore next?",
+    null,
+    0.3,
+    0.97
+   ],
+   [
+    "end",
+    "Drop it in the comments.",
+    null,
+    0.0,
+    0.97
+   ]
+  ],
+  "panels": [
+   {
+    "scene": "age",
+    "type": "pair",
+    "left": {
+     "text": "92 billion",
+     "label": "LIGHT-YEARS WIDE"
+    },
+    "right": {
+     "text": "13.8 billion",
+     "label": "YEARS OLD"
+    },
+    "mid": ""
+   },
+   {
+    "scene": "count",
+    "type": "pair",
+    "left": {
+     "text": "100 billion",
+     "label": "GALAXIES, AT LEAST"
+    },
+    "right": {
+     "text": "2 trillion",
+     "label": "GALAXIES, MAYBE"
+    },
+    "mid": "to"
+   },
+   {
+    "scene": "home",
+    "type": "marker",
+    "at": "centre",
+    "label": "OUR GALAXY"
+   }
+  ],
+  "hilite": [
+   "billion",
+   "see.",
+   "stretching",
+   "trillion.",
+   "milky",
+   "way",
+   "speck",
+   "small",
+   "next?",
+   "comments."
+  ],
+  "next": [
+   "SUPERNOVA",
+   "QUASAR",
+   "MULTIVERSE",
+   "BIG BANG"
+  ],
+  "description": "The observable universe is about 92 billion light-years across, even though the universe is only 13.8 billion years old. Space kept stretching while the light was on its way to us.\nIt holds somewhere between 100 billion and 2 trillion galaxies. We are at the centre of this view only because we can see equally far in every direction.\nThis is an illustration: each dot stands for many galaxies.\n\nWhat should we explore next? 👇\n\n#universe #cosmos #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "tags": [
+   "universe",
+   "observable universe",
+   "how big is the universe",
+   "galaxies",
+   "space facts",
+   "astronomy",
+   "science",
+   "space",
+   "shorts",
+   "ScienceTech2020"
+  ],
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "nebula": [
+   20,
+   12,
+   40
+  ],
+  "zoom": {
+   "scene": "home",
+   "dist": 2.6
+  }
  }
 ]

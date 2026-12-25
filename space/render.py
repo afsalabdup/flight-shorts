@@ -149,7 +149,7 @@ def camera(t):
 def render_scene(t):
     b = E.body
     cam = pos, fwd, right, up, focal = camera(t)
-    if b.get("kind") == "hole": return exotic.black_hole(t, cam, GX, GY, E.bg)
+    if b.get("kind"): return exotic.KINDS[b["kind"]](t, cam, GX, GY, E.bg)
     Dw = fwd * focal + right * GX[..., None] + up * GY[..., None]
     Dw /= np.linalg.norm(Dw, axis=-1, keepdims=True)
     RbT = E.Rb.T
@@ -218,10 +218,17 @@ def render_scene(t):
     pa = np.where(hit, edge_a, 0.0)[..., None]
     img = img * (1 - pa) + pcol * pa
 
-    if b.get("beams"):
+    if b.get("beams") or b.get("field"):
         la, lo = math.radians(MAG_LAT), math.radians(-t * b["spin"] - E.lon_off)
         axis = E.Rb @ np.array([math.cos(la) * math.cos(lo), math.cos(la) * math.sin(lo), math.sin(la)])
-        img = exotic.beams(img, hit, axis, cam, GX, GY, np.array(b["beams"]))
+        if b.get("beams"): img = exotic.beams(img, hit, axis, cam, GX, GY, np.array(b["beams"]))
+        if b.get("field"): img = exotic.field_lines(img, axis, t, cam, GX, GY, b["field"])
+    if E.ep.get("flare"):    # {"scene", "from"}: a burst when that line starts
+        dt = t - scene_win(E.script, E.ep["flare"]["scene"])[2][E.ep["flare"].get("from", 0)]["start"]
+        if dt > 0: img = exotic.flare(img, smooth(dt / 0.12) * math.exp(-dt * 0.9), GX, GY, b["glow"])
+    if E.ep.get("glass"):    # glass rain: strongest in the listed scenes
+        k = max(smooth((t - s + 0.4) / 0.6) * (1 - smooth((t - e) / 0.8)) for s, e, _ in (scene_win(E.script, x) for x in E.ep["glass"]))
+        img = exotic.glass_rain(img, t, k)
 
     if E.rings is not None:
         tr = np.where(np.abs(D[..., 2]) > 1e-6, -O[2] / D[..., 2], -1)
@@ -387,6 +394,39 @@ def orbits_panel(d, t, p):
     d.text((cx * SS, (cy + rn + 36) * SS), p["label"], font=F_SM, fill=BLUE + (int(255 * a),), anchor="mm")
 
 
+def engulf_panel(d, t, p):
+    """Planet orbits to scale on the face of a giant star (`items`: [label, orbit / star radius, line it appears on])."""
+    s, e, ss = panel_window(p)
+    e += 0.5      # hold the last ring
+    if not (s < t < e + 0.4): return
+    out = 1 - smooth((t - e) / 0.4)
+    pos, _, _, _, focal = camera(t)
+    R = focal / math.sqrt(float(pos @ pos) - 1); cx, cy = W / 2, CY
+    d.ellipse(((cx - 5) * SS, (cy - 5) * SS, (cx + 5) * SS, (cy + 5) * SS), fill=WHITE + (int(255 * out),))
+    for i, (label, k, line) in enumerate(p["items"]):
+        n_before = sum(x[2] == line for x in p["items"][:i])      # same line: one after the other
+        a = int(255 * out * smooth((t - ss[line]["start"] - 0.2 - 0.6 * n_before) / 0.4)); r = R * k
+        for col, wd in (((40, 5, 0), 8), (WHITE, 4)):
+            d.ellipse(((cx - r) * SS, (cy - r) * SS, (cx + r) * SS, (cy + r) * SS), outline=col + (a if wd == 4 else a // 2,), width=wd * SS)
+        y = cy - r - 28 if i else cy + R * p["items"][1][1] + 28    # the first label goes below the second ring
+        d.text((cx * SS, y * SS), label, font=F_SM, fill=WHITE + (a,), anchor="mm", stroke_width=5 * SS, stroke_fill=(40, 5, 0, a))
+
+
+def marker_panel(d, t, p):
+    """A labelled ring on one spot: `at` = "centre" or [radius, angle] in the galaxy's disk."""
+    s, e, ss = panel_window(p)
+    if not (s < t < e + 0.4): return
+    a = smooth((t - s) / 0.4) * (1 - smooth((t - e) / 0.4)); A = int(255 * a)
+    pos, fwd, right, up, focal = camera(t)
+    v = (np.zeros(3) if p["at"] == "centre" else exotic.galaxy_spot(t, *p["at"])) - pos
+    x = W / 2 + v @ right / (v @ fwd) * focal; y = CY - v @ up / (v @ fwd) * focal
+    r = 20 + 5 * math.sin(t * 5) + 40 * (1 - smooth((t - s) / 0.5))
+    d.ellipse(((x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS), outline=(0, 0, 0, A // 2), width=9 * SS)
+    d.ellipse(((x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS), outline=GOLD + (A,), width=5 * SS)
+    d.ellipse(((x - 4) * SS, (y - 4) * SS, (x + 4) * SS, (y + 4) * SS), fill=WHITE + (A,))
+    d.text((x * SS, (y - 58) * SS), p["label"], font=F_LBL, fill=GOLD + (A,), anchor="mm", stroke_width=6 * SS, stroke_fill=(0, 0, 0, A))
+
+
 def hook(d, t):
     hend = E.segs[1]["start"] + (-0.35 if E.ep.get("hook_big") else 0.1)   # big hooks clear before the next caption
     if t > hend + 0.4: return
@@ -465,7 +505,7 @@ def badge(d, t):
     d.rounded_rectangle((x0, y0, x0 + tw + 52 * SS, y0 + 58 * SS), radius=29 * SS, fill=GOLD + (A,))
     d.text((W * SS / 2, y0 + 29 * SS), txt, font=F_BADGE, fill=(20, 14, 4, A), anchor="mm")
     d.text((W * SS / 2, y0 + 100 * SS), "ScienceTech2020", font=F_SM, fill=(230, 235, 245, int(A * 0.85)), anchor="mm",
-           stroke_width=4 * SS if E.body.get("kind") == "hole" else 0, stroke_fill=(0, 0, 0, 200))   # it sits on the bright disk
+           stroke_width=4 * SS if E.body.get("kind") else 0, stroke_fill=(0, 0, 0, 200))   # these fill the frame behind it
 
 
 GRAD = np.zeros((H, W, 4), np.uint8)
@@ -480,7 +520,7 @@ def frame(t):
     ov = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     badge(d, t); hook(d, t)
     for p in E.ep.get("panels", []):
-        dict(bars=bars_panel, orbits=orbits_panel).get(p["type"], pair_panel)(d, t, p)
+        dict(bars=bars_panel, orbits=orbits_panel, engulf=engulf_panel, marker=marker_panel).get(p["type"], pair_panel)(d, t, p)
     caption(d, t); quiz_overlay(d, t); end_card(d, t)
     base.alpha_composite(ov.resize((W, H), Image.LANCZOS))
     f = smooth((E.dur - t) / 0.6)   # no fade-in: frame 1 is the full picture (also the cover)
