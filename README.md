@@ -145,11 +145,12 @@ Each run:
 
 Episodes are in `space_episodes.json`. Each one has:
 
-- `body`: any name in `BODIES` in `space/bodies.py`: the planets, moon, sun, five other moons and dwarf planets, `black_hole`, `neutron_star`.
+- `body`: any name in `BODIES` in `space/bodies.py`: the planets, moon, sun, five other moons and dwarf planets, `black_hole`, `neutron_star`, `giant_star`, `glass_planet`, `magnetar`, `milky_way`, `universe`.
 - `hook`: the opening title lines. Add `"hook_big": true` to print the first line (the shocking number) as large as fits, from the very first frame.
 - `zoom` (optional): `{"scene": ..., "dist": ...}` moves the camera in for one scene.
+- `flare`, `glass` (optional): a burst of light when a line starts (`{"scene", "from"}`), and glass rain (a list of scenes where it is strongest).
 - `lines`: `[scene, spoken text, caption (null = same as spoken), pause after, speed]`. Write numbers out in words in the spoken text and as digits in the caption.
-- `panels`: the fact graphics for each scene. `bars` compares values; `pair` shows two big numbers or words side by side; `orbits` draws the solar system to scale inside a black hole.
+- `panels`: the fact graphics for each scene. `bars` compares values; `pair` shows two big numbers or words side by side; `orbits` draws the solar system to scale inside a black hole, `engulf` draws planet orbits on a giant star, `marker` rings one spot ("you are here").
 - `title`, `description`, `tags`.
 
 To preview one on your computer: `python -m space.make 3` writes `out/space_03_<name>.mp4`.
