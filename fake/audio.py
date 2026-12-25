@@ -104,6 +104,16 @@ class Kit:
         x = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 23 * tt)))
         return signal.sosfilt(signal.butter(2, [300, 1800], "band", fs=SR, output="sos"), x) * self.env(n, 0.05, 0.2) * 0.4
 
+    def thunder(self, d=2.0):
+        n = int(d * SR); tt = np.arange(n) / SR; x = self.rng.standard_normal(n)
+        crack = signal.sosfilt(signal.butter(2, [300, 4000], "band", fs=SR, output="sos"), x) * np.exp(-tt * 14)
+        roll = signal.sosfilt(signal.butter(2, 180, "low", fs=SR, output="sos"), x) * 6 * np.exp(-tt * 2) * (0.7 + 0.3 * np.sin(2 * np.pi * 5 * tt))
+        return np.tanh(crack + roll) * self.env(n, 0.003, 0.3)
+
+    def rain(self, d=2.0):
+        n = int(d * SR)
+        return signal.sosfilt(signal.butter(2, [1500, 8000], "band", fs=SR, output="sos"), self.rng.standard_normal(n)) * self.env(n, 0.3, 0.4) * 0.5
+
     def sparkle(self):
         out = np.zeros(int(0.9 * SR))
         for k, m in enumerate((84, 88, 91, 96)):
