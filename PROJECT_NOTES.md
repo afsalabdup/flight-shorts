@@ -88,11 +88,12 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
   - Optional: `PUBLISH_TIME_IST` (default 19:30), `SYNTHETIC_MEDIA` (default false), `META_STORIES` (default true), `ALLOW_ESTIMATED_TIMES`.
 - **Never** paste tokens into chat. They go only into GitHub Secrets or cron-job.org headers.
 
-### Instagram comment replies (from 17 Dec 2026)
+### Comment replies: Instagram from 17 Dec 2026, Facebook + YouTube + first quiz comment from 18 Dec
 
 - `shorts/replies.py` + workflow `reply-comments.yml` (every 20 min, 7:30 AM to 1:10 AM IST; Afsal adds the workflow file himself). Replies to new comments on @daily_video5 with rotating fixed templates (free; Afsal chose no paid Claude API on 17 Dec): right / wrong quiz guesses name the answer, "What would you do?" answers and friendly comments get thanks. Word rules leave religious / political / negative words, questions, long or non-English-script comments for Afsal ("For Afsal to answer" in the run summary) and ignore spam.
 - Needs `META_PAGE_TOKEN` regenerated with `instagram_manage_comments` added (7 permissions; tick both Pages and both IG accounts). No other secret.
 - Variable `REPLY_MODE`: `draft` (default, posts nothing, only lists drafts) or `live`. Limits: 15 a run, 80 a day, comments under 48 h old on posts under 21 days old. State (comment ids only) in the Actions cache under `.reply-state/`.
+- 18 Dec: extended to the Facebook Page (needs `META_PAGE_ID` in the workflow env and `pages_manage_engagement` + `pages_read_user_content` on the token) and YouTube (new secret `YT_COMMENTS_REFRESH_TOKEN`, scope `youtube.force-ssl`, made in OAuth Playground; the upload token is untouched). Also posts the quiz question as our first comment on each platform (no API can pin). YouTube replies capped at 40/day for API quota.
 - Same code in stickonomics (`stick/replies.py`).
 
 ### One-off specials (from 17 Dec 2026)
