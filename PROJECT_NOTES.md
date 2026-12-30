@@ -105,7 +105,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 
 ### Playlists (from 30 Dec 2026)
 
-- `shorts/playlists.py`: after each upload, the flight / Space / Sounds Fake pipeline adds the new video and up to 25 older ones of that series (`"playlisted": true` marks done) to its playlist: "Flight Routes ✈️ Animated on a Real Map", "Space Facts 🪐 Guess the Planet", "Sounds Fake, But It's Real 🐙". Compilations go to "Flight Route Compilations ✈️ (Long Videos)". Playlists are found by exact title, or created (public) the first time.
+- `shorts/playlists.py`: after each upload, the flight / Space / Sounds Fake pipeline adds the new video and up to 25 older ones of that series (`"playlisted": true` marks done) to its playlist: "Flight Routes ✈️ Animated", "Space Facts 🪐", "Sounds Fake 🐙" (Afsal made these by hand on 30 Dec with all earlier videos in them). Compilations go to "Flight Route Compilations ✈️ (Long Videos)". Playlists are matched by how the title starts (ignoring emoji and case; see `KEYS`), or created (public) the first time. Videos already in a playlist are skipped, so nothing is added twice.
 - Needs a `YT_REFRESH_TOKEN` with the `youtube` scope. With the old upload-only token the step is skipped with a note in the run summary; uploads are never affected.
 
 ### Weekly long-form compilation (from 30 Dec 2026)

@@ -10,14 +10,17 @@ Quota: listing playlists costs 1 unit, adding a video 50 (an upload costs 1,600;
 """
 import os
 
+# Afsal made the first three by hand (30 Dec 2026): they're matched by the KEYS below (title start,
+# ignoring emoji, case and spacing), so renaming them later is fine as long as the start stays the same.
+KEYS = {"flights": "flight routes", "space": "space facts", "fake": "sounds fake", "compilations": "flight route compilations"}
 PLAYLISTS = {
-    "flights": ("Flight Routes ✈️ Animated on a Real Map",
+    "flights": ("Flight Routes ✈️ Animated",
                 "Animated flight routes on a real map, with cabin announcements and fun facts about each destination. "
                 "New routes every Monday, Wednesday and Friday."),
-    "space": ("Space Facts 🪐 Guess the Planet",
+    "space": ("Space Facts 🪐",
               "Short narrated space facts: guess the planet, the moon or the star before the reveal. "
               "New episodes every Tuesday, Thursday and Saturday."),
-    "fake": ("Sounds Fake, But It's Real 🐙",
+    "fake": ("Sounds Fake 🐙",
              "Cartoon facts that sound made up but are 100% true. New episode every Sunday."),
     "compilations": ("Flight Route Compilations ✈️ (Long Videos)",
                      "Several animated flight routes in one longer video, with chapters for every route."),
@@ -33,13 +36,20 @@ def _client():
     return build("youtube", "v3", credentials=credentials(), cache_discovery=False)
 
 
+def _norm(t):
+    return " ".join("".join(ch for ch in t.lower() if ch.isalnum() or ch == " ").split())
+
+
 def _playlist_id(yt, series):
     title, desc = PLAYLISTS[series]
+    key = KEYS[series]
+    others = [k for k in KEYS.values() if k != key and k.startswith(key)]   # "flight routes" vs "flight route compilations"
     req = yt.playlists().list(part="snippet", mine=True, maxResults=50)
     while req is not None:
         resp = req.execute()
         for p in resp.get("items", []):
-            if p["snippet"]["title"] == title:
+            t = _norm(p["snippet"]["title"])
+            if t.startswith(key) and not any(t.startswith(o) for o in others):
                 return p["id"]
         req = yt.playlists().list_next(req, resp)
     p = yt.playlists().insert(part="snippet,status", body={
@@ -66,12 +76,20 @@ def add(video_ids, series):
         if yt is None:
             return [], "skipped: no YouTube secrets in this environment."
         pid = _playlist_id(yt, series)
-        done = []
+        have = set()                       # skip videos already in the playlist (added by hand or earlier)
+        req = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50)
+        while req is not None:
+            resp = req.execute()
+            have |= {i["contentDetails"]["videoId"] for i in resp.get("items", [])}
+            req = yt.playlistItems().list_next(req, resp)
+        done = [v for v in video_ids if v in have]
         for vid in video_ids:
+            if vid in have: continue
             yt.playlistItems().insert(part="snippet", body={"snippet": {
                 "playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
             done.append(vid)
-        return done, f"added {len(done)} video(s) to “{PLAYLISTS[series][0]}”."
+        new = len(done) - len([v for v in video_ids if v in have])
+        return done, f"added {new} new video(s) to the {PLAYLISTS[series][0]} playlist ({len(done) - new} were already there)."
     except Exception as e:  # never let playlists break posting
         return (done if "done" in locals() else []), _explain(e)
 
