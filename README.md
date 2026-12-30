@@ -36,7 +36,7 @@ Do this *after* the app shows **In production**.
 
 1. Open [developers.google.com/oauthplayground](https://developers.google.com/oauthplayground).
 2. Click the ⚙️ gear (top right), tick **Use your own OAuth credentials**, and paste your Client ID and Client secret.
-3. In **Step 1**, type `https://www.googleapis.com/auth/youtube.upload` into the box and click **Authorize APIs**.
+3. In **Step 1**, type `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube` into the box (both scopes, separated by a space: upload + playlists) and click **Authorize APIs**.
 4. Sign in with your channel's Google account. Google warns that the app isn't verified; that's expected for your own private app. Click **Advanced → Go to Flight Shorts (unsafe)**, then **Allow**. If your channel is a Brand Account, pick the channel when asked.
 5. In **Step 2**, click **Exchange authorization code for tokens** and copy the **Refresh token**.
 
