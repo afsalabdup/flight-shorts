@@ -410,5 +410,114 @@
    "NewZealand"
   ],
   "fact": "Auckland is built on a volcanic field of around 50 volcanoes."
+ },
+ "PER": {
+  "display": "PERTH",
+  "name": "Perth",
+  "lat": -31.94,
+  "lon": 115.967,
+  "country": "Australia",
+  "tags": [
+   "Perth",
+   "Australia"
+  ],
+  "fact": "Perth is one of the most isolated big cities on Earth: Adelaide, the nearest city of a million people, is over 2,000 km away."
+ },
+ "LAX": {
+  "display": "LOS ANGELES",
+  "name": "Los Angeles",
+  "lat": 33.942,
+  "lon": -118.408,
+  "country": "United States",
+  "tags": [
+   "Los Angeles",
+   "California",
+   "USA"
+  ],
+  "fact": "The space-age Theme Building at the heart of LAX opened in 1961."
+ },
+ "CJU": {
+  "display": "JEJU",
+  "name": "Jeju",
+  "lat": 33.511,
+  "lon": 126.493,
+  "country": "South Korea",
+  "tags": [
+   "Jeju",
+   "South Korea"
+  ],
+  "fact": "Jeju's Hallasan is South Korea's highest mountain, at about 1,950 m."
+ },
+ "GMP": {
+  "display": "SEOUL",
+  "name": "Seoul",
+  "lat": 37.558,
+  "lon": 126.791,
+  "country": "South Korea",
+  "tags": [
+   "Seoul",
+   "South Korea"
+  ],
+  "fact": "Gimpo was Seoul's main international airport until Incheon opened in 2001."
+ },
+ "HND": {
+  "display": "TOKYO",
+  "name": "Tokyo",
+  "lat": 35.552,
+  "lon": 139.78,
+  "country": "Japan",
+  "tags": [
+   "Tokyo",
+   "Japan"
+  ],
+  "fact": "Haneda is one of the world's busiest airports, with over 80 million passengers a year."
+ },
+ "HNL": {
+  "display": "HONOLULU",
+  "name": "Honolulu",
+  "lat": 21.319,
+  "lon": -157.922,
+  "country": "United States",
+  "tags": [
+   "Honolulu",
+   "Hawaii",
+   "USA"
+  ],
+  "fact": "Hawaii is the only US state made up entirely of islands."
+ },
+ "SCL": {
+  "display": "SANTIAGO",
+  "name": "Santiago",
+  "lat": -33.393,
+  "lon": -70.786,
+  "country": "Chile",
+  "tags": [
+   "Santiago",
+   "Chile"
+  ],
+  "fact": "On clear days, Santiago has the snow-capped Andes as its backdrop."
+ },
+ "HKG": {
+  "display": "HONG KONG",
+  "name": "Hong Kong",
+  "lat": 22.308,
+  "lon": 113.918,
+  "country": "Hong Kong",
+  "tags": [
+   "Hong Kong"
+  ],
+  "fact": "Hong Kong's airport sits on a huge artificial platform, made largely by flattening two small islands."
+ },
+ "TPE": {
+  "display": "TAIPEI",
+  "name": "Taipei",
+  "lat": 25.077,
+  "lon": 121.233,
+  "country": "Taiwan",
+  "tags": [
+   "Taipei",
+   "Taiwan"
+  ],
+  "fact": "Taipei 101 was the world's tallest building from 2004 to 2010."
  }
 }

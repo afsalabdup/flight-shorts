@@ -355,34 +355,15 @@
   "shared_on": "2026-12-30"
  },
  {
-  "n": 22,
-  "group": "Scenic India",
-  "origin": "BOM",
-  "dest": "GOI",
-  "flight_min": 70,
-  "flight_time_source": "https://www.airportoverview.com/routes/BOM/GOI",
-  "subtitle": "THE BEACH RUN",
-  "status": "todo"
- },
- {
-  "n": 23,
-  "group": "Scenic India",
-  "origin": "MAA",
-  "dest": "IXZ",
-  "flight_min": 130,
-  "flight_time_source": "https://www.airportoverview.com/routes/MAA/IXZ",
-  "subtitle": "ACROSS THE BAY OF BENGAL",
-  "status": "todo"
- },
- {
-  "n": 24,
-  "group": "Scenic India",
-  "origin": "DEL",
-  "dest": "BOM",
-  "flight_min": 145,
-  "flight_time_source": "https://www.flightsfrom.com/DEL-BOM",
-  "subtitle": "INDIA'S BUSIEST ROUTE",
-  "status": "todo"
+  "n": 36,
+  "group": "Long-haul icons",
+  "origin": "SIN",
+  "dest": "JFK",
+  "flight_min": 1120,
+  "flight_time_source": "https://www.airportoverview.com/routes/SIN/JFK",
+  "subtitle": "WORLD'S LONGEST FLIGHT",
+  "status": "posted",
+  "posted_on": "2026-11-08"
  },
  {
   "n": 25,
@@ -392,56 +373,6 @@
   "flight_min": 85,
   "flight_time_source": "https://www.airportoverview.com/routes/COK/MLE",
   "subtitle": "TO THE MALDIVES",
-  "status": "todo"
- },
- {
-  "n": 26,
-  "group": "Neighbours & Southeast Asia",
-  "origin": "TRV",
-  "dest": "CMB",
-  "flight_min": 55,
-  "flight_time_source": "https://www.airportoverview.com/routes/TRV/CMB",
-  "subtitle": "QUICK HOP TO SRI LANKA",
-  "status": "todo"
- },
- {
-  "n": 27,
-  "group": "Neighbours & Southeast Asia",
-  "origin": "DEL",
-  "dest": "KTM",
-  "flight_min": 105,
-  "flight_time_source": "https://www.airportoverview.com/routes/DEL/KTM",
-  "subtitle": "DELHI TO NEPAL",
-  "status": "todo"
- },
- {
-  "n": 28,
-  "group": "Neighbours & Southeast Asia",
-  "origin": "COK",
-  "dest": "SIN",
-  "flight_min": 250,
-  "flight_time_source": "https://www.airportoverview.com/routes/COK/SIN",
-  "subtitle": "KERALA TO SINGAPORE",
-  "status": "todo"
- },
- {
-  "n": 29,
-  "group": "Neighbours & Southeast Asia",
-  "origin": "MAA",
-  "dest": "KUL",
-  "flight_min": 235,
-  "flight_time_source": "https://www.airportoverview.com/routes/MAA/KUL",
-  "subtitle": "CHENNAI TO MALAYSIA",
-  "status": "todo"
- },
- {
-  "n": 30,
-  "group": "Neighbours & Southeast Asia",
-  "origin": "DEL",
-  "dest": "BKK",
-  "flight_min": 255,
-  "flight_time_source": "https://www.airportoverview.com/routes/DEL/BKK",
-  "subtitle": "DELHI TO THAILAND",
   "status": "todo"
  },
  {
@@ -455,6 +386,156 @@
   "status": "todo"
  },
  {
+  "n": 22,
+  "group": "Scenic India",
+  "origin": "BOM",
+  "dest": "GOI",
+  "flight_min": 70,
+  "flight_time_source": "https://www.airportoverview.com/routes/BOM/GOI",
+  "subtitle": "THE BEACH RUN",
+  "status": "todo"
+ },
+ {
+  "n": 37,
+  "group": "World records & famous routes",
+  "origin": "JFK",
+  "dest": "SIN",
+  "flight_min": 1135,
+  "flight_time_source": "https://info.flightmapper.net/route/YY_JFK_SIN",
+  "subtitle": "THE WORLD'S LONGEST FLIGHT",
+  "status": "todo"
+ },
+ {
+  "n": 28,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "COK",
+  "dest": "SIN",
+  "flight_min": 250,
+  "flight_time_source": "https://www.airportoverview.com/routes/COK/SIN",
+  "subtitle": "KERALA TO SINGAPORE",
+  "status": "todo"
+ },
+ {
+  "n": 23,
+  "group": "Scenic India",
+  "origin": "MAA",
+  "dest": "IXZ",
+  "flight_min": 130,
+  "flight_time_source": "https://www.airportoverview.com/routes/MAA/IXZ",
+  "subtitle": "ACROSS THE BAY OF BENGAL",
+  "status": "todo"
+ },
+ {
+  "n": 42,
+  "group": "World records & famous routes",
+  "origin": "LHR",
+  "dest": "JFK",
+  "flight_min": 490,
+  "flight_time_source": "https://www.airportia.com/route/london-new-york-flights-lhr-jfk/",
+  "subtitle": "LONDON TO NEW YORK",
+  "status": "todo"
+ },
+ {
+  "n": 27,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "DEL",
+  "dest": "KTM",
+  "flight_min": 105,
+  "flight_time_source": "https://www.airportoverview.com/routes/DEL/KTM",
+  "subtitle": "DELHI TO NEPAL",
+  "status": "todo"
+ },
+ {
+  "n": 43,
+  "group": "World records & famous routes",
+  "origin": "CJU",
+  "dest": "GMP",
+  "flight_min": 80,
+  "flight_time_source": "https://www.flightsfrom.com/CJU-GMP",
+  "subtitle": "THE WORLD'S BUSIEST ROUTE",
+  "status": "todo"
+ },
+ {
+  "n": 24,
+  "group": "Scenic India",
+  "origin": "DEL",
+  "dest": "BOM",
+  "flight_min": 145,
+  "flight_time_source": "https://www.flightsfrom.com/DEL-BOM",
+  "subtitle": "INDIA'S BUSIEST ROUTE",
+  "status": "todo"
+ },
+ {
+  "n": 38,
+  "group": "World records & famous routes",
+  "origin": "LHR",
+  "dest": "PER",
+  "flight_min": 1000,
+  "flight_time_source": "https://info.flightmapper.net/flight/Qantas_QF_10",
+  "subtitle": "NONSTOP FROM EUROPE TO AUSTRALIA",
+  "status": "todo"
+ },
+ {
+  "n": 30,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "DEL",
+  "dest": "BKK",
+  "flight_min": 255,
+  "flight_time_source": "https://www.airportoverview.com/routes/DEL/BKK",
+  "subtitle": "DELHI TO THAILAND",
+  "status": "todo"
+ },
+ {
+  "n": 46,
+  "group": "World records & famous routes",
+  "origin": "HKG",
+  "dest": "TPE",
+  "flight_min": 105,
+  "flight_time_source": "https://flights.cathaypacific.com/destinations/en_HK/flights-from-hong-kong-to-taipei",
+  "subtitle": "THE BUSIEST INTERNATIONAL ROUTE",
+  "status": "todo"
+ },
+ {
+  "n": 26,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "TRV",
+  "dest": "CMB",
+  "flight_min": 55,
+  "flight_time_source": "https://www.airportoverview.com/routes/TRV/CMB",
+  "subtitle": "QUICK HOP TO SRI LANKA",
+  "status": "todo"
+ },
+ {
+  "n": 39,
+  "group": "World records & famous routes",
+  "origin": "LAX",
+  "dest": "SYD",
+  "flight_min": 900,
+  "flight_time_source": "https://info.flightmapper.net/flight/Qantas_QF_12",
+  "subtitle": "ACROSS THE PACIFIC",
+  "status": "todo"
+ },
+ {
+  "n": 29,
+  "group": "Neighbours & Southeast Asia",
+  "origin": "MAA",
+  "dest": "KUL",
+  "flight_min": 235,
+  "flight_time_source": "https://www.airportoverview.com/routes/MAA/KUL",
+  "subtitle": "CHENNAI TO MALAYSIA",
+  "status": "todo"
+ },
+ {
+  "n": 44,
+  "group": "World records & famous routes",
+  "origin": "HND",
+  "dest": "HNL",
+  "flight_min": 410,
+  "flight_time_source": "https://info.flightmapper.net/flight/ANA_NH_186",
+  "subtitle": "TOKYO TO HAWAII",
+  "status": "todo"
+ },
+ {
   "n": 32,
   "group": "Long-haul icons",
   "origin": "BOM",
@@ -465,6 +546,16 @@
   "status": "todo"
  },
  {
+  "n": 40,
+  "group": "World records & famous routes",
+  "origin": "DXB",
+  "dest": "AKL",
+  "flight_min": 970,
+  "flight_time_source": "https://www.emirates.com/english/destinations/DXB/AKL/flights-from-dubai-to-auckland/",
+  "subtitle": "EMIRATES' LONGEST ROUTE",
+  "status": "todo"
+ },
+ {
   "n": 33,
   "group": "Long-haul icons",
   "origin": "DEL",
@@ -472,6 +563,16 @@
   "flight_min": 1035,
   "flight_time_source": "https://www.airportoverview.com/routes/DEL/JFK",
   "subtitle": "OVER THE TOP OF THE WORLD",
+  "status": "todo"
+ },
+ {
+  "n": 45,
+  "group": "World records & famous routes",
+  "origin": "SYD",
+  "dest": "SCL",
+  "flight_min": 755,
+  "flight_time_source": "https://info.flightmapper.net/flight/Qantas_QF_27",
+  "subtitle": "ACROSS THE SOUTH PACIFIC",
   "status": "todo"
  },
  {
@@ -493,16 +594,5 @@
   "flight_time_source": "https://www.airportoverview.com/routes/DOH/AKL",
   "subtitle": "ACROSS THE INDIAN OCEAN",
   "status": "todo"
- },
- {
-  "n": 36,
-  "group": "Long-haul icons",
-  "origin": "SIN",
-  "dest": "JFK",
-  "flight_min": 1120,
-  "flight_time_source": "https://www.airportoverview.com/routes/SIN/JFK",
-  "subtitle": "WORLD'S LONGEST FLIGHT",
-  "status": "posted",
-  "posted_on": "2026-11-08"
  }
 ]

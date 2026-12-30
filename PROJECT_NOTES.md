@@ -116,6 +116,12 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 - Preview locally: `python -m shorts.compilation --dry-run --routes 16 17 18 19 20`.
 - Next idea (not built): 10–20 min horizontal "relaxing flight" videos (slow map crossing, cabin hum) for watch time.
 
+### Global routes and queue order (from 30 Dec 2026)
+
+- Afsal wanted more routes outside India. Added #37–46 ("World records & famous routes"), all with real flight times and sources in `routes.json`: JFK→SIN (world's longest), LHR→PER, LAX→SYD, DXB→AKL, LHR→JFK, CJU→GMP (world's busiest), HND→HNL, SYD→SCL, HKG→TPE. New airports: PER, LAX, CJU, GMP, HND, HNL, SCL, HKG, TPE (with facts).
+- The queue order in `routes.json` is the posting order (the first `todo` goes next). It now mixes about 2 international routes per domestic one: COK→MLE, DXB→LHR, BOM→GOI, JFK→SIN, COK→SIN, MAA→IXZ, LHR→JFK, …
+- **Westray → Papa Westray (world's shortest flight, 2.8 km) was tried and dropped:** the map can't zoom that far, so the islands render as blurry blobs and the plane barely moves. It would need a dedicated close-up renderer.
+
 ---
 
 ## 3. Code map
