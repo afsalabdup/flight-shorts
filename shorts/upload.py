@@ -11,7 +11,9 @@ import os
 import time
 from pathlib import Path
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# The refresh token decides what the bot may do. Don't pass scopes when refreshing: asking for just
+# youtube.upload would narrow a token that also allows playlists, and asking for more than it has fails.
+SCOPES = None
 
 
 def credentials():
@@ -20,7 +22,7 @@ def credentials():
     if missing:
         raise SystemExit("Missing secrets: " + ", ".join(missing) + ". Add them under Settings → Secrets and variables → Actions.")
     return Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
-                       client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"], scopes=SCOPES)
+                       client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"])
 
 
 def upload(mp4, meta, publish_at=None):

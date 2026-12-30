@@ -13,7 +13,10 @@ import sys
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# youtube.upload: upload videos.  youtube: manage playlists (and later pin comments).
+# Google may show "Google hasn't verified this app": you're the only user, so choose
+# Advanced → Go to (app name) → Continue.
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"]
 
 if len(sys.argv) != 2:
     raise SystemExit("Usage: python tools/get_token.py client_secret.json")

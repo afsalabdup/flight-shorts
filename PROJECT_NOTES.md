@@ -1,6 +1,6 @@
 # Flight Shorts / ScienceTech2020: project notes
 
-Hand-over notes for continuing this project in a new chat. Last updated **17 Dec 2026**.
+Hand-over notes for continuing this project in a new chat. Last updated **30 Dec 2026**.
 
 - **Owner:** Afsal (GitHub `afsalabdup`)
 - **YouTube channel:** **ScienceTech2020**
@@ -53,6 +53,7 @@ Each timer sends `POST https://api.github.com/repos/afsalabdup/flight-shorts/act
 | Space Facts | Tue / Thu / Sat 12:00 |
 | Sounds Fake | Sun 12:00 |
 | Share to FB/Insta | daily 19:35 |
+| Weekly compilation | Sun 12:15 · `post-short.yml` with body `{"ref":"main","inputs":{"route":"weekly"}}` (added 30 Dec 2026, if Afsal has set it up) |
 
 The PAT is fine-grained, limited to this repo, with **Actions: Read and write** only. It **expires 8 Dec 2027**.
 
@@ -78,7 +79,7 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 ### Secrets and variables (GitHub → Settings → Secrets and variables → Actions)
 
 - **Secrets:**
-  - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: Google OAuth with scope `youtube.upload`. The consent screen is in production and the audit form has been submitted.
+  - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: Google OAuth. Until 30 Dec 2026 the token had only `youtube.upload`; `tools/get_token.py` now also asks for `youtube` (playlists, later pinned comments). `shorts/upload.py` no longer passes scopes when refreshing, so whatever the token allows is used. The consent screen is in production and the audit form has been submitted.
   - `META_PAGE_ID`, `META_IG_USER_ID`, `META_PAGE_TOKEN`: a long-lived Page token from the Meta app **"Daily Videos Poster"**, which was switched to **Live (Published) on 14 Dec 2026**. Before that, posts were visible only to app admins.
     - App ID `1913392046485987`. Display name was mistyped "Daily Videos Poste"; corrected to "Daily Videos Poster" on 14 Dec (only shows in the developer dashboard).
     - App settings → Basic: privacy URL `…/flight-shorts/privacy.html`, terms URL `…/flight-shorts/terms.html`, data deletion instructions URL = the privacy page, category set, 1024 px "Daily Videos" icon uploaded.
@@ -101,6 +102,19 @@ The PAT is fine-grained, limited to this repo, with **Actions: Read and write** 
 - It goes to **Facebook and Instagram only** (no YouTube). `gh_run` just points at a recent run that still has an artifact (30-day retention), because `share-meta.yml` always downloads one; `social.post` then uses the repo `mp4` instead.
 - The share job's normal runs (19:33–20:43 IST) skip it while `publish_at` is in the future, so it needs a **one-off cron-job.org run of the Share workflow after `publish_at`**. If that fails, the next day's 19:35 run catches it up.
 - **Current special:** #900 "2027: a new me!!" cat Reel (`specials/cat_2027_new_me.mp4`, made by `specials/cat2027.py`): **31 Dec 2026 at 9 PM IST** (`publish_at` 20:55 IST) on Daily Videos + @daily_video5. Needs the one-off cron-job.org timer at 21:00 IST on 31 Dec.
+
+### Playlists (from 30 Dec 2026)
+
+- `shorts/playlists.py`: after each upload, the flight / Space / Sounds Fake pipeline adds the new video and up to 25 older ones of that series (`"playlisted": true` marks done) to its playlist: "Flight Routes ✈️ Animated on a Real Map", "Space Facts 🪐 Guess the Planet", "Sounds Fake, But It's Real 🐙". Compilations go to "Flight Route Compilations ✈️ (Long Videos)". Playlists are found by exact title, or created (public) the first time.
+- Needs a `YT_REFRESH_TOKEN` with the `youtube` scope. With the old upload-only token the step is skipped with a note in the run summary; uploads are never affected.
+
+### Weekly long-form compilation (from 30 Dec 2026)
+
+- Why: Shorts watch time doesn't count toward YPP watch hours; long-form (16:9) videos do. New YPP entry bar from 1 Feb 2027: 8,000 watch hours (365 days) or 20M Shorts views (90 days).
+- `shorts/compilation.py`, started by `post-short.yml` with input `route = weekly` (Sunday cron-job.org timer). It picks up to 6 posted routes without `compilation_video` (this week's first, then the oldest) and **waits until at least 5 exist**, so once the back catalogue is used up it runs about every other week. It re-renders each route, centres the vertical video on a blurred copy in 1920×1080, with route details left and series info right, plus intro (4 s), "next route" cards (2 s), and an end card (7 s, room for end screens). Chapters go in the description (first chapter at 0:00 includes the intro).
+- Uploads as a normal video, public at 18:00 IST (before the 19:30 cartoon Short), category Travel, then adds it to the compilations playlist and sets `compilation_video` / `compilation_on` on the routes. Guard: one compilation per 6 days. Not shared to Facebook/Instagram.
+- Preview locally: `python -m shorts.compilation --dry-run --routes 16 17 18 19 20`.
+- Next idea (not built): 10–20 min horizontal "relaxing flight" videos (slow map crossing, cabin hum) for watch time.
 
 ---
 

@@ -44,6 +44,8 @@ def main():
         e.update(gh_run=os.environ.get("GITHUB_RUN_ID", ""), share_title=meta["title"], share_text=meta["description"])
         if when: e["publish_at"] = when
         lines += ["", f"**Uploaded:** https://youtube.com/shorts/{vid}" + (f" · goes public {when}" if when else "")]
+        from shorts.playlists import sync
+        sync(eps, "space", lines)
     else:
         e.update(status="rendered", rendered_on=today)
         lines += ["", "Auto-upload is off, so this video was only rendered. Upload it in YouTube Studio."]

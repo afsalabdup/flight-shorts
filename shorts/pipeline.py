@@ -2,7 +2,8 @@
 and record progress in routes.json.
 
 Environment:
-  ROUTE             route number to make (blank = next 'todo' route in the list)
+  ROUTE             route number to make (blank = next 'todo' route in the list;
+                    "weekly" = make the long-form compilation, see shorts/compilation.py)
   AUTO_UPLOAD       'true' to upload to YouTube; anything else only renders
   PUBLISH_TIME_IST  time the upload goes public, e.g. 19:30 (blank = public immediately)
 """
@@ -52,6 +53,9 @@ def publish_at():
 
 
 def main():
+    if (os.environ.get("ROUTE") or "").strip().lower() in ("weekly", "compilation"):
+        from .compilation import main as weekly   # Sunday long-form compilation (route = weekly)
+        return weekly()
     if not in_window({0, 2, 4}, "flight"): return 0
     routes = load_routes()
     want = (os.environ.get("ROUTE") or "").strip()
@@ -89,6 +93,8 @@ def main():
         r.update(gh_run=os.environ.get("GITHUB_RUN_ID", ""), share_title=meta["title"], share_text=meta["description"])
         if when: r["publish_at"] = when
         lines += ["", f"**Uploaded:** https://youtube.com/shorts/{vid}" + (f" · goes public {when}" if when else "")]
+        from .playlists import sync
+        sync(routes, "flights", lines)
     else:
         r.update(status="rendered", rendered_on=today)
         lines += ["", "Auto-upload is off, so this video was only rendered. Upload it in YouTube Studio."]
