@@ -205,7 +205,8 @@
   "fb_story_id": "3851942918293363",
   "shared_on": "2026-12-08",
   "story_tries": 1,
-  "ig_story_id": "18180875458454032"
+  "ig_story_id": "18180875458454032",
+  "playlisted": true
  },
  {
   "n": 2,
@@ -408,7 +409,8 @@
   "fb_story_id": "1152733634210843",
   "story_tries": 1,
   "ig_story_id": "17947565427369102",
-  "shared_on": "2026-12-09"
+  "shared_on": "2026-12-09",
+  "playlisted": true
  },
  {
   "n": 3,
@@ -599,7 +601,8 @@
   "story_tries": 3,
   "ig_media_id": "17945501148385625",
   "shared_on": "2026-12-10",
-  "ig_story_id": "18134343586869850"
+  "ig_story_id": "18134343586869850",
+  "playlisted": true
  },
  {
   "n": 4,
@@ -803,7 +806,8 @@
   "fb_story_id": "1129440446582186",
   "story_tries": 1,
   "ig_story_id": "18101076800690008",
-  "shared_on": "2026-12-12"
+  "shared_on": "2026-12-12",
+  "playlisted": true
  },
  {
   "n": 5,
@@ -991,7 +995,8 @@
   "fb_story_id": "1783920316860716",
   "story_tries": 1,
   "ig_story_id": "17970734582984798",
-  "shared_on": "2026-12-15"
+  "shared_on": "2026-12-15",
+  "playlisted": true
  },
  {
   "n": 6,
@@ -1187,7 +1192,8 @@
   "ig_media_id": "18003428879829040",
   "fb_story_id": "1669061650822203",
   "ig_story_id": "18107060135549689",
-  "shared_on": "2026-12-17"
+  "shared_on": "2026-12-17",
+  "playlisted": true
  },
  {
   "n": 7,
@@ -1381,7 +1387,8 @@
   "fb_story_id": "1481459453954454",
   "story_tries": 1,
   "ig_story_id": "18356935789285206",
-  "shared_on": "2026-12-19"
+  "shared_on": "2026-12-19",
+  "playlisted": true
  },
  {
   "n": 8,
@@ -1567,7 +1574,8 @@
   "fb_story_id": "1036814568849096",
   "story_tries": 1,
   "ig_story_id": "18032442989703068",
-  "shared_on": "2026-12-22"
+  "shared_on": "2026-12-22",
+  "playlisted": true
  },
  {
   "n": 9,
@@ -1753,7 +1761,8 @@
   "fb_story_id": "1206656161892122",
   "story_tries": 1,
   "ig_story_id": "18082182359775117",
-  "shared_on": "2026-12-24"
+  "shared_on": "2026-12-24",
+  "playlisted": true
  },
  {
   "n": 15,
@@ -1947,7 +1956,8 @@
   "fb_story_id": "4704500783157743",
   "story_tries": 1,
   "ig_story_id": "17891728428501254",
-  "shared_on": "2026-12-26"
+  "shared_on": "2026-12-26",
+  "playlisted": true
  },
  {
   "n": 10,
@@ -2133,13 +2143,14 @@
   "fb_story_id": "1174933151820929",
   "story_tries": 1,
   "ig_story_id": "18137191114840440",
-  "shared_on": "2026-12-29"
+  "shared_on": "2026-12-29",
+  "playlisted": true
  },
  {
   "n": 11,
   "body": "europa",
   "slug": "europa_has_more_water_than_earth",
-  "status": "todo",
+  "status": "posted",
   "title": "This Moon Has More Water Than Earth?! 🌊 #shorts #space",
   "hook": [
    [
@@ -2304,7 +2315,14 @@
    "shorts",
    "ScienceTech2020"
   ],
-  "end_title": "WHAT SHOULD WE EXPLORE NEXT?"
+  "end_title": "WHAT SHOULD WE EXPLORE NEXT?",
+  "posted_on": "2026-12-31",
+  "video_id": "l1QdQZeIiGM",
+  "gh_run": "52916249380",
+  "share_title": "This Moon Has More Water Than Earth?! 🌊 #shorts #space",
+  "share_text": "Jupiter's moon Europa is smaller than our Moon, but it may hold about twice as much water as all of Earth's oceans.\nA salty ocean lies under an ice shell roughly 15 to 25 km thick. The red-brown lines on its surface are cracks where the ice shifts and refreezes. That makes Europa one of the best places to look for life, and NASA's Europa Clipper (launched 2024) arrives in 2030.\n\nWhat should we explore next? 👇\n\n#europa #jupiter #spacefacts #astronomy #science #space #shorts #ScienceTech2020",
+  "publish_at": "2026-12-31T14:00:00Z",
+  "playlisted": true
  },
  {
   "n": 12,
